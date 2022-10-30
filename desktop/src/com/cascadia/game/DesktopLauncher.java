@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.Color;
 // Please note that on macOS your application needs to be started with the -XstartOnFirstThread JVM argument
 public class DesktopLauncher {
 
-    public static final int CANVAS_WIDTH = 900;
+    public static final int CANVAS_WIDTH = 1500;
     public static final int CANVAS_HEIGHT = 900;
 
     public static void main(String[] arg) {

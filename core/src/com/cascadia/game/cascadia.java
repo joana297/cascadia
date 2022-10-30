@@ -51,9 +51,9 @@ public class cascadia extends Game {
         //ScreenUtils.clear(0, 0, 0, 1);
         batch.begin();
 
-        //batch.draw(img, (CANVAS_WIDTH / 2) - 250, (CANVAS_HEIGHT / 2) - 250, 500, 500);
-        batch.draw(img, (CANVAS_WIDTH / 2) - 50, (CANVAS_HEIGHT) - 110, 100, 100);
-        batch.draw(board, boardX, boardY, 500, 500);
+       // batch.draw(img, (CANVAS_WIDTH / 2) - 250, (CANVAS_HEIGHT / 2) - 250, 500, 500);
+         batch.draw(img, (CANVAS_WIDTH / 2) - 50, (CANVAS_HEIGHT) - 110, 100, 100);
+         batch.draw(board, boardX, boardY, 500, 500);
         stage.draw();
 
         batch.end();
@@ -95,25 +95,37 @@ public class cascadia extends Game {
 
     public Group addModus(char modus) {
         Group modusImg = new Group();
-
+        int height = 125;
+        int width = 125;
         Image bear = new Image(new Texture("bearA.jpg"));
+        setSize(bear, width, height);
 
         Image elk = new Image(new Texture("elkA.jpg"));
-
+        setSize(elk, width, height);
         Image fox = new Image(new Texture("foxA.jpg"));
-
+        setSize(fox, width, height);
         Image hawk = new Image(new Texture("hawkA.jpg"));
-
+        setSize(hawk, width, height);
         Image salmon = new Image(new Texture("salmonA.jpg"));
-
+        setSize(salmon, width, height);
 
         modusImg.addActor(bear);
+        bear.setPosition(0, 0);
         modusImg.addActor(elk);
+        elk.setPosition(0, height+5);
         modusImg.addActor(fox);
+        fox.setPosition(0, height*2+5);
         modusImg.addActor(hawk);
+        hawk.setPosition(0, height*3+5);
+
         modusImg.addActor(salmon);
-        modusImg.setPosition(boardX + 10, boardY + 10);
+        salmon.setPosition(0, height*4+5);
+        modusImg.setPosition(boardX+520, 10 );
         return modusImg;
 
+    }
+
+    public void setSize(Image img, int width, int height) {
+        img.setSize(width, height);
     }
 }
