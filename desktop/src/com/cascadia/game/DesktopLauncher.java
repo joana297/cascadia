@@ -20,8 +20,6 @@ public class DesktopLauncher {
         new Lwjgl3Application(new cascadia(), config);
     }
 
-    void setup() {
 
-    }
 }
 

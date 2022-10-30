@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.*;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.StretchViewport;
 
@@ -27,6 +28,7 @@ public class cascadia extends Game {
     // Texture
     int boardX, boardY;
 
+    int boardHeight, boardWidth;
 
     @Override
     public void create() {
@@ -38,8 +40,10 @@ public class cascadia extends Game {
 
         CANVAS_HEIGHT = Gdx.graphics.getHeight();
         CANVAS_WIDTH = Gdx.graphics.getWidth();
-        boardX = (CANVAS_WIDTH / 2) - 250;
-        boardY = (CANVAS_HEIGHT / 2) - 250;
+        boardHeight = 500;
+        boardWidth = 700;
+        boardX = (CANVAS_WIDTH / 2) - (boardWidth / 2);
+        boardY = (CANVAS_HEIGHT / 2) - (boardHeight / 2);
         modusCard = addModus('A');
         stage = new Stage(new ScreenViewport());
         stage.addActor(modusCard);
@@ -51,12 +55,12 @@ public class cascadia extends Game {
         //ScreenUtils.clear(0, 0, 0, 1);
         batch.begin();
 
-       // batch.draw(img, (CANVAS_WIDTH / 2) - 250, (CANVAS_HEIGHT / 2) - 250, 500, 500);
          batch.draw(img, (CANVAS_WIDTH / 2) - 50, (CANVAS_HEIGHT) - 110, 100, 100);
-         batch.draw(board, boardX, boardY, 500, 500);
+         batch.draw(board, boardX, boardY, boardWidth, boardHeight);
         stage.draw();
 
         batch.end();
+
     }
 
     @Override
@@ -67,24 +71,6 @@ public class cascadia extends Game {
 
     }
 
-    public static Texture createPixmapRoundCornerRect(Color color, int width,
-                                                      int height, int radius) {
-        //Pixmap pixmap = new Pixmap(width, height, Pixmap.Format.RGBA8888);
-        Pixmap pixmap = new Pixmap(width, height, Pixmap.Format.RGB565);
-        pixmap.setColor(color);
-
-        pixmap.fillCircle(radius, radius, radius);
-        pixmap.fillCircle(width - radius, radius, radius);
-        pixmap.fillCircle(width - radius, height - radius, radius);
-        pixmap.fillCircle(radius, height - radius, radius);
-
-        pixmap.fillRectangle(0, radius, width, height - (radius * 2));
-
-        pixmap.fillRectangle(radius, 0, width - (radius * 2), height);
-        Texture pixmaptex = new Texture(pixmap);
-        pixmap.dispose();
-        return pixmaptex;
-    }
 
     public Texture createBoard() {
         Pixmap pixmap = new Pixmap(500, 500, Pixmap.Format.RGB565);
@@ -112,15 +98,15 @@ public class cascadia extends Game {
         modusImg.addActor(bear);
         bear.setPosition(0, 0);
         modusImg.addActor(elk);
-        elk.setPosition(0, height+5);
+        elk.setPosition(0, height + 5);
         modusImg.addActor(fox);
-        fox.setPosition(0, height*2+5);
+        fox.setPosition(0, height * 2 + 5);
         modusImg.addActor(hawk);
-        hawk.setPosition(0, height*3+5);
+        hawk.setPosition(0, height * 3 + 5);
 
         modusImg.addActor(salmon);
-        salmon.setPosition(0, height*4+5);
-        modusImg.setPosition(boardX+520, 10 );
+        salmon.setPosition(0, height * 4 + 5);
+        modusImg.setPosition(boardX + boardWidth + 20, 10);
         return modusImg;
 
     }
