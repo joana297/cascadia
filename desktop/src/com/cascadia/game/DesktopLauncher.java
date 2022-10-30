@@ -2,15 +2,26 @@ package com.cascadia.game;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
-import com.cascadia.game.cascadia;
+import com.badlogic.gdx.graphics.Color;
 
 // Please note that on macOS your application needs to be started with the -XstartOnFirstThread JVM argument
 public class DesktopLauncher {
-	public static void main (String[] arg) {
-		Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-		config.setForegroundFPS(60);
-		config.setTitle("cascadia");
-		new Lwjgl3Application(new cascadia(), config);
-	}
+
+    public static final int CANVAS_WIDTH = 900;
+    public static final int CANVAS_HEIGHT = 900;
+
+    public static void main(String[] arg) {
+        Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
+        config.setForegroundFPS(60);
+        config.setTitle("Cascadia");
+        config.setWindowedMode(CANVAS_WIDTH, CANVAS_HEIGHT);
+        config.setInitialBackgroundColor(Color.WHITE);
+
+        new Lwjgl3Application(new cascadia(), config);
+    }
+
+    void setup() {
+
+    }
 }
 
