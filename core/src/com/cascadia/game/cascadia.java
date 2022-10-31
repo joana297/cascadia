@@ -28,8 +28,7 @@ public class cascadia extends Game {
     int CANVAS_WIDTH;
     Group modusCard;
     Texture board;
-    //Modus
-    // Texture
+
     int boardX, boardY;
     TextButton bt;
     int boardHeight, boardWidth;
@@ -39,68 +38,31 @@ public class cascadia extends Game {
         batch = new SpriteBatch();
 
         img = new Texture("cascadiaLogo.jpeg");
-        // board = createPixmapRoundCornerRect(Color.BLACK, 10, 10, 12);
-        board = createBoard();
-        System.out.println("testtt testst");
+
+
         CANVAS_HEIGHT = Gdx.graphics.getHeight();
         CANVAS_WIDTH = Gdx.graphics.getWidth();
-        boardHeight = 500;
-        boardWidth = 700;
-        boardX = (CANVAS_WIDTH / 2) - (boardWidth / 2);
-        boardY = (CANVAS_HEIGHT / 2) - (boardHeight / 2);
-        modusCard = addModus('A');
-        modusCardStage = new Stage(new ScreenViewport());
-        modusCardStage.addActor(modusCard);
-        Skin mySkin = new Skin(Gdx.files.internal("skin/glassy/skin/glassy-ui.json"));
-        bt = new TextButton("testings", mySkin);
+        board = createBoard();
 
-        buttonStage = new Stage(new ScreenViewport());
 
-        buttonStage.addActor(bt);
+        AddModusCard();
+        AddButton();
 
 
     }
 
     @Override
     public void render() {
-        //RGBA
-        //ScreenUtils.clear(0, 0, 0, 1);
+
         batch.begin();
 
         batch.draw(img, (CANVAS_WIDTH / 2) - 50, (CANVAS_HEIGHT) - 110, 100, 100);
         batch.draw(board, boardX, boardY, boardWidth, boardHeight);
         modusCardStage.draw();
         buttonStage.draw();
-
-        bt.addListener(new EventListener() {
-            @Override
-            public boolean handle(Event event) {
-                if (event.isStopped()) {
-                    System.out.println("skjalh");
-                }
-                Gdx.input.setInputProcessor(new InputAdapter() {
-                    @Override
-                    public boolean touchDown(int x, int y, int pointer, int button) {
-
-                        System.out.println("dljkhf");
-                        return true; // return true  to indicate the event was handled
-                    }
-                });
-                return false;
-            }
+        AddButtonEvent();
 
 
-        });
-        Gdx.input.setInputProcessor(new InputAdapter() {
-            @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
-                if((x >= bt.getOriginX() && x <= bt.getWidth())&&(y >= CANVAS_HEIGHT-bt.getHeight() && y <= CANVAS_HEIGHT)) System.out.println("Im on Button");
-                System.out.println("Button x " + bt.getOriginX() + " X is " + x+" width "+bt.getWidth());
-                System.out.println("Button y " + bt.getOriginY() + " Y is " + y+" heigth "+bt.getHeight());
-                System.out.println(CANVAS_HEIGHT-bt.getHeight());
-                return true; // return true  to indicate the event was handled
-            }
-        });
         batch.end();
 
     }
@@ -113,11 +75,39 @@ public class cascadia extends Game {
 
     }
 
+    public void AddButtonEvent() {
+        Gdx.input.setInputProcessor(new InputAdapter() {
+            @Override
+            public boolean touchDown(int x, int y, int pointer, int button) {
+                if ((x >= bt.getOriginX() && x <= bt.getWidth()) && (y >= CANVAS_HEIGHT - bt.getHeight() && y <= CANVAS_HEIGHT))
+                    System.out.println("Im on Button");
+
+                return true;
+            }
+        });
+    }
+
+    public void AddButton() {
+        Skin mySkin = new Skin(Gdx.files.internal("skin/glassy/skin/glassy-ui.json"));
+        bt = new TextButton("testings", mySkin);
+        buttonStage = new Stage(new ScreenViewport());
+        buttonStage.addActor(bt);
+    }
+
+    public void AddModusCard() {
+        modusCard = addModus('A');
+        modusCardStage = new Stage(new ScreenViewport());
+        modusCardStage.addActor(modusCard);
+    }
 
     public Texture createBoard() {
         Pixmap pixmap = new Pixmap(500, 500, Pixmap.Format.RGB565);
         pixmap.setColor(Color.BLACK);
         Texture pixmaptex = new Texture(pixmap);
+        boardHeight = 500;
+        boardWidth = 700;
+        boardX = (CANVAS_WIDTH / 2) - (boardWidth / 2);
+        boardY = (CANVAS_HEIGHT / 2) - (boardHeight / 2);
         return pixmaptex;
     }
 
