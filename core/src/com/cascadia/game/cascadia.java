@@ -40,8 +40,14 @@ public class cascadia extends Game {
         board = createBoard();
 
 
+
+
+        //buttonStage.getViewport().update(boardX+boardWidth+10,10, false);
+        buttonStage = new Stage(new ScreenViewport());
+        buttonStage.getRoot().setSize(100,100);
+        buttonStage.getRoot().setPosition(boardX+boardWidth+20,CANVAS_HEIGHT-150);
         AddModusCard();
-        AddButton();
+        AddButtons();
 
 
     }
@@ -55,8 +61,7 @@ public class cascadia extends Game {
         batch.draw(board, boardX, boardY, boardWidth, boardHeight);
         modusCardStage.draw();
         buttonStage.draw();
-       // AddButtonEvent();
-        AddButtons();
+
 
         batch.end();
 
@@ -67,6 +72,7 @@ public class cascadia extends Game {
         batch.dispose();
         img.dispose();
         modusCardStage.dispose();
+        buttonStage.dispose();
 
     }
 
@@ -86,7 +92,11 @@ public void AddButtons()
     TextButton speichernButton=addButton("Speichern");
 
     TextButton einstellungenButton=addButton("Einstellungen");
+
     TextButton beendenButton=addButton("Beenden");
+    beendenButton.setPosition(0,0);
+    einstellungenButton.setPosition(0,beendenButton.getHeight()+10);
+    speichernButton.setPosition(0,beendenButton.getHeight()+einstellungenButton.getHeight()+20);
 }
 public TextButton addButton(String label)
 {
@@ -98,14 +108,18 @@ public TextButton addButton(String label)
     public void AddButton() {
         Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
         bt = new TextButton("testings", mySkin);
-        buttonStage = new Stage(new ScreenViewport());
+
         buttonStage.addActor(bt);
     }
 
     public void AddModusCard() {
+
         modusCard = addModus('A');
         modusCardStage = new Stage(new ScreenViewport());
+        //boardX + boardWidth + 20, buttonStage.getRoot().getY()+buttonStage.getHeight()+10
+
         modusCardStage.addActor(modusCard);
+        modusCardStage.getRoot().setPosition(boardX+boardWidth+20,buttonStage.getRoot().getY()-buttonStage.getHeight()+140);
     }
 
     public Texture createBoard() {
@@ -146,7 +160,7 @@ public TextButton addButton(String label)
 
         modusImg.addActor(salmon);
         salmon.setPosition(0, height * 4 + 5);
-        modusImg.setPosition(boardX + boardWidth + 20, 10);
+        modusImg.setPosition(0,0);
         return modusImg;
 
     }
