@@ -28,6 +28,7 @@ public class cascadia extends Game {
     TextButton bt;
     int boardHeight, boardWidth;
 
+    //modus get smaller picture
     @Override
     public void create() {
         batch = new SpriteBatch();
@@ -119,34 +120,34 @@ public TextButton addButton(String label)
         //boardX + boardWidth + 20, buttonStage.getRoot().getY()+buttonStage.getHeight()+10
 
         modusCardStage.addActor(modusCard);
-        modusCardStage.getRoot().setPosition(boardX+boardWidth+20,buttonStage.getRoot().getY()-buttonStage.getHeight()+140);
+        modusCardStage.getRoot().setPosition(boardX+boardWidth+20,buttonStage.getRoot().getY()-buttonStage.getHeight()+200);
     }
 
     public Texture createBoard() {
-        Pixmap pixmap = new Pixmap(500, 500, Pixmap.Format.RGB565);
-        pixmap.setColor(Color.BLACK);
-        Texture pixmaptex = new Texture(pixmap);
+//        Pixmap pixmap = new Pixmap(500, 500, Pixmap.Format.RGB565);
+//        pixmap.setColor(Color.BLACK);
+        Texture map = new Texture("map.jpg");
         boardHeight = 500;
         boardWidth = 700;
         boardX = (CANVAS_WIDTH / 2) - (boardWidth / 2);
         boardY = (CANVAS_HEIGHT / 2) - (boardHeight / 2);
-        return pixmaptex;
+        return map;
     }
 
     public Group addModus(char modus) {
         Group modusImg = new Group();
-        int height = 125;
-        int width = 125;
-        Image bear = new Image(new Texture("bearA.jpg"));
+        int height = 100;
+        int width = 100;
+        Image bear = new Image(new Texture("scoring/ModusA/bearASmall.jpg"));
         setSize(bear, width, height);
 
-        Image elk = new Image(new Texture("elkA.jpg"));
+        Image elk = new Image(new Texture("scoring/ModusA/elkASmall.jpg"));
         setSize(elk, width, height);
-        Image fox = new Image(new Texture("foxA.jpg"));
+        Image fox = new Image(new Texture("scoring/ModusA/foxASmall.jpg"));
         setSize(fox, width, height);
-        Image hawk = new Image(new Texture("hawkA.jpg"));
+        Image hawk = new Image(new Texture("scoring/ModusA/hawkASmall.jpg"));
         setSize(hawk, width, height);
-        Image salmon = new Image(new Texture("salmonA.jpg"));
+        Image salmon = new Image(new Texture("scoring/ModusA/salmonASmall.jpg"));
         setSize(salmon, width, height);
 
         modusImg.addActor(bear);
@@ -154,12 +155,12 @@ public TextButton addButton(String label)
         modusImg.addActor(elk);
         elk.setPosition(0, height + 5);
         modusImg.addActor(fox);
-        fox.setPosition(0, height * 2 + 5);
+        fox.setPosition(0, (height * 2) + 10);
         modusImg.addActor(hawk);
-        hawk.setPosition(0, height * 3 + 5);
+        hawk.setPosition(0, height * 3 + 15);
 
         modusImg.addActor(salmon);
-        salmon.setPosition(0, height * 4 + 5);
+        salmon.setPosition(0, height * 4 + 20);
         modusImg.setPosition(0,0);
         return modusImg;
 
