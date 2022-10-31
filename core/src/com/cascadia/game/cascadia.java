@@ -1,23 +1,18 @@
 package com.cascadia.game;
 
 import com.badlogic.gdx.*;
-import com.badlogic.gdx.files.FileHandle;
+
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.*;
-import com.badlogic.gdx.scenes.scene2d.Event;
+
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
-import com.badlogic.gdx.utils.viewport.StretchViewport;
 
-import javax.swing.*;
-import java.awt.*;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+
 
 public class cascadia extends Game {
     Stage modusCardStage;
@@ -60,8 +55,8 @@ public class cascadia extends Game {
         batch.draw(board, boardX, boardY, boardWidth, boardHeight);
         modusCardStage.draw();
         buttonStage.draw();
-        AddButtonEvent();
-
+       // AddButtonEvent();
+        AddButtons();
 
         batch.end();
 
@@ -86,9 +81,22 @@ public class cascadia extends Game {
             }
         });
     }
+public void AddButtons()
+{
+    TextButton speichernButton=addButton("Speichern");
 
+    TextButton einstellungenButton=addButton("Einstellungen");
+    TextButton beendenButton=addButton("Beenden");
+}
+public TextButton addButton(String label)
+{
+    Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
+    TextButton bt=new TextButton(label,mySkin);
+    buttonStage.addActor(bt);
+    return bt;
+}
     public void AddButton() {
-        Skin mySkin = new Skin(Gdx.files.internal("skin/glassy/skin/glassy-ui.json"));
+        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
         bt = new TextButton("testings", mySkin);
         buttonStage = new Stage(new ScreenViewport());
         buttonStage.addActor(bt);
