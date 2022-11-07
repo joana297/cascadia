@@ -29,6 +29,9 @@ public class cascadia extends Game {
     int boardHeight, boardWidth;
 
     //modus get smaller picture
+
+    Stage spielButtonStage;
+
     @Override
     public void create() {
         batch = new SpriteBatch();
@@ -41,16 +44,14 @@ public class cascadia extends Game {
         board = createBoard();
 
 
-
-
         //buttonStage.getViewport().update(boardX+boardWidth+10,10, false);
         buttonStage = new Stage(new ScreenViewport());
-        buttonStage.getRoot().setSize(100,100);
-        buttonStage.getRoot().setPosition(boardX+boardWidth+20,CANVAS_HEIGHT-150);
+        buttonStage.getRoot().setSize(100, 100);
+        buttonStage.getRoot().setPosition(boardX + boardWidth + 20, CANVAS_HEIGHT - 150);
         AddModusCard();
         AddButtons();
 
-
+        spielButtonStage = spielButton();
     }
 
     @Override
@@ -63,7 +64,7 @@ public class cascadia extends Game {
         modusCardStage.draw();
         buttonStage.draw();
 
-
+        spielButtonStage.draw();
         batch.end();
 
     }
@@ -74,6 +75,7 @@ public class cascadia extends Game {
         img.dispose();
         modusCardStage.dispose();
         buttonStage.dispose();
+        spielButtonStage.dispose();
 
     }
 
@@ -88,24 +90,25 @@ public class cascadia extends Game {
             }
         });
     }
-public void AddButtons()
-{
-    TextButton speichernButton=addButton("Speichern");
 
-    TextButton einstellungenButton=addButton("Einstellungen");
+    public void AddButtons() {
+        TextButton speichernButton = addButton("Speichern");
 
-    TextButton beendenButton=addButton("Beenden");
-    beendenButton.setPosition(0,0);
-    einstellungenButton.setPosition(0,beendenButton.getHeight()+10);
-    speichernButton.setPosition(0,beendenButton.getHeight()+einstellungenButton.getHeight()+20);
-}
-public TextButton addButton(String label)
-{
-    Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
-    TextButton bt=new TextButton(label,mySkin);
-    buttonStage.addActor(bt);
-    return bt;
-}
+        TextButton einstellungenButton = addButton("Einstellungen");
+
+        TextButton beendenButton = addButton("Beenden");
+        beendenButton.setPosition(0, 0);
+        einstellungenButton.setPosition(0, beendenButton.getHeight() + 10);
+        speichernButton.setPosition(0, beendenButton.getHeight() + einstellungenButton.getHeight() + 20);
+    }
+
+    public TextButton addButton(String label) {
+        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
+        TextButton bt = new TextButton(label, mySkin);
+        buttonStage.addActor(bt);
+        return bt;
+    }
+
     public void AddButton() {
         Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
         bt = new TextButton("testings", mySkin);
@@ -120,7 +123,7 @@ public TextButton addButton(String label)
         //boardX + boardWidth + 20, buttonStage.getRoot().getY()+buttonStage.getHeight()+10
 
         modusCardStage.addActor(modusCard);
-        modusCardStage.getRoot().setPosition(boardX+boardWidth+20,buttonStage.getRoot().getY()-buttonStage.getHeight()+200);
+        modusCardStage.getRoot().setPosition(boardX + boardWidth + 20, buttonStage.getRoot().getY() - buttonStage.getHeight() + 200);
     }
 
     public Texture createBoard() {
@@ -161,12 +164,35 @@ public TextButton addButton(String label)
 
         modusImg.addActor(salmon);
         salmon.setPosition(0, height * 4 + 20);
-        modusImg.setPosition(0,0);
+        modusImg.setPosition(0, 0);
         return modusImg;
 
     }
 
     public void setSize(Image img, int width, int height) {
         img.setSize(width, height);
+    }
+
+    public Stage spielButton() {
+
+        Stage spielButtonStage = new Stage(new ScreenViewport());
+        spielButtonStage.getRoot().setSize(100, 100);
+        spielButtonStage.getRoot().setPosition(boardX, boardY -50);
+
+        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
+
+        TextButton tierAbgeben = new TextButton("Tier abgeben", mySkin);
+        tierAbgeben.setPosition(0,0);
+        TextButton undoStep = new TextButton("Undo Step", mySkin);
+        undoStep.setPosition(tierAbgeben.getWidth()+10,0);
+        TextButton zapfen = new TextButton("Zapfen: 20", mySkin);
+        zapfen.setPosition(tierAbgeben.getWidth()*2+20,0);
+        TextButton nextPlayer = new TextButton("Next Player", mySkin);
+        nextPlayer.setPosition(tierAbgeben.getWidth()*3+30,0);
+        spielButtonStage.addActor(tierAbgeben);
+        spielButtonStage.addActor(undoStep);
+        spielButtonStage.addActor(zapfen);
+        spielButtonStage.addActor(nextPlayer);
+        return spielButtonStage;
     }
 }
