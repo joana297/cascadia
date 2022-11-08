@@ -13,6 +13,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
+import java.awt.image.ImageProducer;
+
 
 public class cascadia extends Game {
     Stage modusCardStage;
@@ -130,13 +132,19 @@ public class cascadia extends Game {
 //        Pixmap pixmap = new Pixmap(500, 500, Pixmap.Format.RGB565);
 //        pixmap.setColor(Color.BLACK);
         Texture map = new Texture("map.jpg");
-        boardHeight = 500;
+        boardHeight = 400;
         boardWidth = 700;
         boardX = (CANVAS_WIDTH / 2) - (boardWidth / 2);
         boardY = (CANVAS_HEIGHT / 2) - (boardHeight / 2);
         return map;
     }
+    //TODO create the next players board
+public Stage createBoardStage()
+{
+    Stage st=new Stage();
 
+    return st;
+}
     public Group addModus(char modus) {
         Group modusImg = new Group();
         int height = 100;
@@ -177,7 +185,7 @@ public class cascadia extends Game {
 
         Stage spielButtonStage = new Stage(new ScreenViewport());
         spielButtonStage.getRoot().setSize(100, 100);
-        spielButtonStage.getRoot().setPosition(boardX, boardY -50);
+        spielButtonStage.getRoot().setPosition(boardX, boardY+boardHeight+10);
 
         Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
 
