@@ -17,7 +17,8 @@ public class DesktopLauncher {
         config.setWindowedMode(CANVAS_WIDTH, CANVAS_HEIGHT);
         config.setInitialBackgroundColor(Color.WHITE);
 
-        new Lwjgl3Application(new cascadia(), config);
+        new Lwjgl3Application(new Cascadia(), config);
+       // new Lwjgl3Application(new intro(), config);
     }
 
 

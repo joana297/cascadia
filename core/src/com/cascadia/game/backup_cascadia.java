@@ -1,3 +1,4 @@
+
 package com.cascadia.game;
 
 import com.badlogic.gdx.*;
@@ -16,7 +17,7 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import java.awt.image.ImageProducer;
 
 
-public class cascadia extends Game {
+public class backup_cascadia extends Game {
     Stage modusCardStage;
     Stage buttonStage;
     SpriteBatch batch;
@@ -34,6 +35,9 @@ public class cascadia extends Game {
 
     Stage spielButtonStage;
 
+    //TODO
+    // viewport
+    //resize
     @Override
     public void create() {
         batch = new SpriteBatch();
@@ -60,6 +64,7 @@ public class cascadia extends Game {
     public void render() {
 
         batch.begin();
+
 
         batch.draw(img, (CANVAS_WIDTH / 2) - 50, (CANVAS_HEIGHT) - 110, 100, 100);
         batch.draw(board, boardX, boardY, boardWidth, boardHeight);
@@ -138,13 +143,14 @@ public class cascadia extends Game {
         boardY = (CANVAS_HEIGHT / 2) - (boardHeight / 2);
         return map;
     }
-    //TODO create the next players board
-public Stage createBoardStage()
-{
-    Stage st=new Stage();
 
-    return st;
-}
+    //TODO create the next players board
+    public Stage createBoardStage() {
+        Stage st = new Stage();
+
+        return st;
+    }
+
     public Group addModus(char modus) {
         Group modusImg = new Group();
         int height = 100;
@@ -185,18 +191,18 @@ public Stage createBoardStage()
 
         Stage spielButtonStage = new Stage(new ScreenViewport());
         spielButtonStage.getRoot().setSize(100, 100);
-        spielButtonStage.getRoot().setPosition(boardX, boardY+boardHeight+10);
+        spielButtonStage.getRoot().setPosition(boardX, boardY + boardHeight + 10);
 
         Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
 
         TextButton tierAbgeben = new TextButton("Tier abgeben", mySkin);
-        tierAbgeben.setPosition(0,0);
+        tierAbgeben.setPosition(0, 0);
         TextButton undoStep = new TextButton("Undo Step", mySkin);
-        undoStep.setPosition(tierAbgeben.getWidth()+10,0);
+        undoStep.setPosition(tierAbgeben.getWidth() + 10, 0);
         TextButton zapfen = new TextButton("Zapfen: 20", mySkin);
-        zapfen.setPosition(tierAbgeben.getWidth()*2+20,0);
+        zapfen.setPosition(tierAbgeben.getWidth() * 2 + 20, 0);
         TextButton nextPlayer = new TextButton("Next Player", mySkin);
-        nextPlayer.setPosition(tierAbgeben.getWidth()*3+30,0);
+        nextPlayer.setPosition(tierAbgeben.getWidth() * 3 + 30, 0);
         spielButtonStage.addActor(tierAbgeben);
         spielButtonStage.addActor(undoStep);
         spielButtonStage.addActor(zapfen);
@@ -204,3 +210,4 @@ public Stage createBoardStage()
         return spielButtonStage;
     }
 }
+
