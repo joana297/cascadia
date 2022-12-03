@@ -12,12 +12,13 @@ public class Cascadia extends Game {
     public SpriteBatch batch;
 
     public BitmapFont font;
-
+public int CANVAS_HEIGHT,CANVAS_WIDTH;
     @Override
     public void create() {
-
+        CANVAS_HEIGHT = Gdx.graphics.getHeight();
+        CANVAS_WIDTH = Gdx.graphics.getWidth();
          batch = new SpriteBatch();
-        batch = new SpriteBatch();
+
         font = new BitmapFont(); // use libGDX's default Arial font
         this.setScreen(new IntroView(this));
 
