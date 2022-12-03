@@ -1,14 +1,14 @@
 package com.cascadia.game.GameViewClassesRelated;
 
 import com.badlogic.gdx.Game;
-import com.cascadia.game.views.GameView;
+import com.cascadia.game.views.GameScreen;
 
 public class Player {
     String name;
     int rounds, spikes;
     Board board;
 
-    private GameView startNewGame() {
+    private GameScreen startNewGame() {
         return null;
     }
 
