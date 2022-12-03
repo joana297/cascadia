@@ -2,6 +2,7 @@ package com.cascadia.game;
 
 import com.badlogic.gdx.*;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.cascadia.game.views.IntroView;
@@ -14,6 +15,7 @@ public class Cascadia extends Game {
 
     @Override
     public void create() {
+
          batch = new SpriteBatch();
         batch = new SpriteBatch();
         font = new BitmapFont(); // use libGDX's default Arial font
@@ -22,11 +24,7 @@ public class Cascadia extends Game {
     }
     @Override
     public void render() {
-        super.render(); // important!
-//        batch.begin();
-//
-//        batch.end();
-
+        super.render();
     }
 
     @Override

@@ -3,18 +3,22 @@ package com.cascadia.game.views;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
 
 public class IntroView implements Screen {
     final Cascadia cascadia;
-    OrthographicCamera camera;
+    float time = 0;
+
+    Texture logo;
+
     public IntroView(Cascadia cascadia) {
         this.cascadia = cascadia;
 
-        camera = new OrthographicCamera();
-        camera.setToOrtho(false, 800, 480);
+
+        logo = new Texture("cascadiaLogo.jpeg");
     }
 
     @Override
@@ -24,20 +28,19 @@ public class IntroView implements Screen {
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0, 0, 0.2f, 1);
-
-        camera.update();
-        cascadia.batch.setProjectionMatrix(camera.combined);
 
         cascadia.batch.begin();
-        cascadia.font.draw(cascadia.batch, "Welcome to Drop!!! ", 100, 150);
-        cascadia.font.draw(cascadia.batch, "Tap anywhere to begin!", 100, 100);
+        time += Gdx.graphics.getDeltaTime();
+        cascadia.batch.draw(logo, 100, 100);
         cascadia.batch.end();
+        if (time > 5) {
 
-        if (Gdx.input.isTouched()) {
             cascadia.setScreen(new MenuView(cascadia));
             dispose();
+
         }
+
+
     }
 
     @Override
