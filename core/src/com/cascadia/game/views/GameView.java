@@ -1,12 +1,16 @@
 package com.cascadia.game.views;
 
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.ScreenUtils;
+import com.cascadia.game.Cascadia;
 import com.cascadia.game.GameViewClassesRelated.Animal;
 import com.cascadia.game.GameViewClassesRelated.Board;
 import com.cascadia.game.GameViewClassesRelated.Player;
 import com.cascadia.game.GameViewClassesRelated.WildCard;
 
-public class GameView extends View{
+public class GameView implements Screen {
+    final Cascadia cascadia;
     Board mainBoard;
     Board[] boards=new Board[3];
     Player[] players=new Player[4];
@@ -16,14 +20,10 @@ public class GameView extends View{
     int spike;
     //rules:Rule[5]
 
-    GameView(){
+    GameView(Cascadia cascadia){
+this.cascadia=cascadia;
+    }
 
-    }
-    @Override
-    public Stage createView() {
-        this.view=new Stage();
-        return null;
-    }
     private Player getPlayers(){
         return null;
     }
@@ -43,4 +43,41 @@ public class GameView extends View{
         return null;
     }
     private void switchBoards(){}
+
+    @Override
+    public void show() {
+
+    }
+
+    @Override
+    public void render(float delta) {
+        ScreenUtils.clear(0, 0, 0.2f, 1);
+        cascadia.batch.begin();
+        cascadia.batch.end();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+
+    }
+
+    @Override
+    public void pause() {
+
+    }
+
+    @Override
+    public void resume() {
+
+    }
+
+    @Override
+    public void hide() {
+
+    }
+
+    @Override
+    public void dispose() {
+
+    }
 }

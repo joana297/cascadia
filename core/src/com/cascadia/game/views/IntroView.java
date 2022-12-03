@@ -33,7 +33,7 @@ public class IntroView implements Screen {
         time += Gdx.graphics.getDeltaTime();
         cascadia.batch.draw(logo, 100, 100);
         cascadia.batch.end();
-        if (time > 5) {
+        if (time > 2) {
 
             cascadia.setScreen(new MenuView(cascadia));
             dispose();

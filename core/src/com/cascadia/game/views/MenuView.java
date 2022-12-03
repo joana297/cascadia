@@ -6,6 +6,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -32,18 +33,17 @@ public class MenuView implements Screen {
         settings.setPosition(0, 0);
         play = addButton("Play");
         play.setPosition(0, settings.getHeight() + 10);
-
         resumeGame = addButton("Resume Game");
         resumeGame.setPosition(0, play.getHeight() * 2 + 20);
-
         menu.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2 - settings.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2);
+
+    }
+
+    public void addEvents() {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                // your touch down code here
-                if (button == play.getZIndex())
-
-                    cascadia.setScreen(new PlayerNumberView(cascadia));
+                cascadia.setScreen(new PlayerNumberView(cascadia));
                 dispose();
                 return true; // return true to indicate the event was handled
             }
@@ -55,6 +55,8 @@ public class MenuView implements Screen {
         this.cascadia = cascadia;
         menu = new Stage(new ScreenViewport());
         initializeVariable();
+        addEvents();
+
     }
 
     @Override
@@ -67,13 +69,10 @@ public class MenuView implements Screen {
         ScreenUtils.clear(0, 0, 0.2f, 1);
 
         cascadia.batch.begin();
-        //  cascadia.batch.draw(logo, 100, 100);
         menu.draw();
         cascadia.batch.end();
-        if (Gdx.input.isTouched()) {
-            cascadia.setScreen(new PlayerNumberView(cascadia));
-            dispose();
-        }
+
+
     }
 
     public TextButton addButton(String label) {

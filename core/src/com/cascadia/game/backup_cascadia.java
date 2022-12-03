@@ -92,7 +92,6 @@ public class backup_cascadia extends Game {
             public boolean touchDown(int x, int y, int pointer, int button) {
                 if ((x >= bt.getOriginX() && x <= bt.getWidth()) && (y >= CANVAS_HEIGHT - bt.getHeight() && y <= CANVAS_HEIGHT))
                     System.out.println("Im on Button");
-
                 return true;
             }
         });
