@@ -64,7 +64,9 @@ GameView view;
     public void render(float delta) {
         ScreenUtils.clear(0, 0, 0.2f, 1);
         cascadia.batch.begin();
+        cascadia.batch.draw(view.board,view.boardX, view.boardY, view.boardWidth,view. boardHeight);
         view.buttonsStage.draw();
+        view.modusStage.draw();
         cascadia.batch.end();
     }
 

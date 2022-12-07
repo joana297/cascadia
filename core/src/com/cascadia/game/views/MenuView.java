@@ -15,12 +15,13 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.views.MenuViews.impressumView;
 
 public class MenuView implements Screen {
     TextButton settings;
+    TextButton impressum;
     TextButton play;
     TextButton resumeGame;
-    SpriteBatch batch;
     Stage menu;
     Texture logo;
     final Cascadia cascadia;
@@ -29,12 +30,18 @@ public class MenuView implements Screen {
     public void initializeVariable() {
 
         logo = new Texture("map.jpg");
+        //Setting button
         settings = addButton("Settings");
         settings.setPosition(0, 0);
+        //play button
         play = addButton("Play");
         play.setPosition(0, settings.getHeight() + 10);
+        //resum button
         resumeGame = addButton("Resume Game");
-        resumeGame.setPosition(0, play.getHeight() * 2 + 20);
+        resumeGame.setPosition(0, settings.getHeight() * 2 + 20);
+        //impressium button
+        impressum=addButton("Impressum");
+        impressum.setPosition(0, settings.getHeight() * 3 + 30);
         menu.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2 - settings.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2);
 
     }
@@ -44,6 +51,7 @@ public class MenuView implements Screen {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
                 cascadia.setScreen(new PlayerNumberView(cascadia));
+              //  cascadia.setScreen(new impressumView(cascadia));
                 dispose();
                 return true; // return true to indicate the event was handled
             }
