@@ -15,6 +15,7 @@ public class Cascadia extends Game {
 public int CANVAS_HEIGHT,CANVAS_WIDTH;
 //player[]
     //number of players
+
     @Override
     public void create() {
         CANVAS_HEIGHT = Gdx.graphics.getHeight();

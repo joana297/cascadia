@@ -1,7 +1,9 @@
 package com.cascadia.game.views;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -30,6 +32,7 @@ public class GameView {
     //consctructor
     GameView(Cascadia cascadia) {
         this.cascadia = cascadia;
+
         board = createBoard();
         buttonsStage.getRoot().setPosition(boardX + boardWidth + 20, cascadia.CANVAS_HEIGHT - 150);
         AddButtons();
@@ -43,8 +46,6 @@ public class GameView {
 
     //create the board area
     public Texture createBoard() {
-//        Pixmap pixmap = new Pixmap(500, 500, Pixmap.Format.RGB565);
-//        pixmap.setColor(Color.BLACK);
         Texture map = new Texture("map.jpg");
         boardHeight = 400;
         boardWidth = 700;

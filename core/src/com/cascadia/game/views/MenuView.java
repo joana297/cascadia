@@ -19,7 +19,7 @@ public class MenuView implements Screen {
     TextButton resumeGame;
     Stage menu;
     Texture logo;
-    final Cascadia cascadia;
+   final   Cascadia cascadia;
 Button test;
 
     public void initializeVariable() {

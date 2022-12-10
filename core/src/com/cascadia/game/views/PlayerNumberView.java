@@ -16,7 +16,7 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 
 public class PlayerNumberView implements Screen {
-    Cascadia cascadia;
+   final Cascadia cascadia;
     Stage number;
     TextButton b2, b3, b4;
 
@@ -37,6 +37,8 @@ public void initializeVariables(){
 }
 public void addEvents(){
     Gdx.input.setInputProcessor(new InputAdapter() {
+
+
         @Override
         public boolean touchDown(int x, int y, int pointer, int button) {
             cascadia.setScreen(new PlayerNameView(cascadia,4));
