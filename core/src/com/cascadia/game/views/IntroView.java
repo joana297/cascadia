@@ -11,7 +11,6 @@ import com.cascadia.game.Cascadia;
 public class IntroView implements Screen {
     final Cascadia cascadia;
     float time = 0;
-
     Texture logo;
 
     public IntroView(Cascadia cascadia) {

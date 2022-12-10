@@ -25,10 +25,10 @@ public class MenuView implements Screen {
     Stage menu;
     Texture logo;
     final Cascadia cascadia;
-
+Button test;
 
     public void initializeVariable() {
-
+test=new Button();
         logo = new Texture("map.jpg");
         //Setting button
         settings = addButton("Settings");
