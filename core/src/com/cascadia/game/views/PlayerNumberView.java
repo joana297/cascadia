@@ -16,7 +16,7 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 
 public class PlayerNumberView implements Screen {
-   final Cascadia cascadia;
+    final Cascadia cascadia;
     Stage number;
     TextButton b2, b3, b4;
 
@@ -26,36 +26,52 @@ public class PlayerNumberView implements Screen {
         number.addActor(bt);
         return bt;
     }
-public void initializeVariables(){
-    number.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2, cascadia.CANVAS_HEIGHT / 2);
-    b2 = addButton("2");
-    b3 = addButton("3");
-    b4 = addButton("4");
-    b2.setPosition(0, b2.getHeight() * 2 + 20);
-    b3.setPosition(0, b2.getHeight() + 10);
-    b4.setPosition(0, 0);
-}
-public void addEvents(){
-    Gdx.input.setInputProcessor(new InputAdapter() {
+
+    public void initializeVariables() {
+        number.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2, cascadia.CANVAS_HEIGHT / 2);
+        b2 = addButton("2");
+        b3 = addButton("3");
+        b4 = addButton("4");
+        b2.setPosition(0, b2.getHeight() * 2 + 20);
+        b3.setPosition(0, b2.getHeight() + 10);
+        b4.setPosition(0, 0);
+    }
+
+    public void addEvents() {
+        Gdx.input.setInputProcessor(new InputAdapter() {
 
 
-        @Override
-        public boolean touchDown(int x, int y, int pointer, int button) {
-            cascadia.setScreen(new PlayerNameView(cascadia,4));
-            dispose();
-            return true; // return true to indicate the event was handled
-        }
+            @Override
+            public boolean touchDown(int x, int y, int pointer, int button) {
 
-    });
-}
+                if ((x >= number.getRoot().getX()) && (x <= number.getRoot().getX() + b2.getWidth())) {
+                    if ((y <= number.getRoot().getY()) && (y >= number.getRoot().getY() - b4.getHeight())) {
+                        cascadia.setScreen(new PlayerNameView(cascadia, 4));
+
+                    }
+                    if ((y <= number.getRoot().getY() - b4.getHeight() - 10) && (y >= number.getRoot().getY() - b4.getHeight() - 10 - b3.getHeight())) {
+                        cascadia.setScreen(new PlayerNameView(cascadia, 3));
+                    }
+                    if ((y <= number.getRoot().getY() - b4.getHeight() - b3.getHeight() - 20) && (y >= number.getRoot().getY() - b4.getHeight() - b3.getHeight() - 20 - b2.getHeight())) {
+                        cascadia.setScreen(new PlayerNameView(cascadia, 2));
+                    }
+
+                }
+
+                dispose();
+                return true; // return true to indicate the event was handled
+
+
+            }
+        });
+    }
+
     PlayerNumberView(final Cascadia cascadia) {
 
         this.cascadia = cascadia;
         number = new Stage(new ScreenViewport());
         initializeVariables();
         addEvents();
-
-
 
 
     }
