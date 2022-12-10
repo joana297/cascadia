@@ -15,14 +15,19 @@ public class GameView {
     //Variables
     final Cascadia cascadia;
     Stage buttonsStage = new Stage(new ScreenViewport());
-    ;
+    Stage menuButtonsStage;
+    int menuButtonsHeight,getMenuButtonsWidth;
     //Board Variables
     int boardHeight, boardWidth;
     int boardX, boardY;
     Texture board;
     //Modus Stage variables
     Stage modusStage = new Stage(new ScreenViewport());
-
+    Stage wildCardsStage;
+    int wildCardsStageHeight,getWildCardsStageWidth;
+    Stage playersStage;
+    int playersStageHeight,playersStageWidth;
+    Stage logo;
     //consctructor
     GameView(Cascadia cascadia) {
         this.cascadia = cascadia;
@@ -31,6 +36,10 @@ public class GameView {
         AddButtons();
         modusStage.getRoot().setPosition(boardX + boardWidth + 20, buttonsStage.getRoot().getY()-buttonsStage.getHeight()+200);
         addModus('A');
+        menuButtonsStage=menuButton();
+        wildCardsStage=wildCards();
+        playersStage=playersBoard();
+        logo=logoStage();
     }
 
     //create the board area
@@ -42,6 +51,7 @@ public class GameView {
         boardWidth = 700;
         boardX = (cascadia.CANVAS_WIDTH / 2) - (boardWidth / 2);
         boardY = (cascadia.CANVAS_HEIGHT / 2) - (boardHeight / 2);
+        System.out.println("X: "+boardX+" Y: "+boardY);
         return map;
     }
 
@@ -102,4 +112,100 @@ public class GameView {
 
 
     }
-}
+    public Stage menuButton() {
+
+        Stage spielButtonStage = new Stage(new ScreenViewport());
+        spielButtonStage.getRoot().setSize(100, 100);
+
+        spielButtonStage.getRoot().setPosition(boardX, boardY + boardHeight + 10);
+
+        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
+
+        TextButton tierAbgeben = new TextButton("Tier abgeben", mySkin);
+        tierAbgeben.setPosition(0, 0);
+        TextButton undoStep = new TextButton("Undo Step", mySkin);
+        undoStep.setPosition(tierAbgeben.getWidth() + 10, 0);
+        TextButton zapfen = new TextButton("Zapfen: 20", mySkin);
+        zapfen.setPosition(tierAbgeben.getWidth() * 2 + 20, 0);
+        TextButton nextPlayer = new TextButton("Next Player", mySkin);
+        nextPlayer.setPosition(tierAbgeben.getWidth() * 3 + 30, 0);
+        spielButtonStage.addActor(tierAbgeben);
+        spielButtonStage.addActor(undoStep);
+        spielButtonStage.addActor(zapfen);
+        spielButtonStage.addActor(nextPlayer);
+        menuButtonsHeight= (int) tierAbgeben.getHeight();
+        return spielButtonStage;
+    }
+    public Stage wildCards()
+    {
+        Stage stage=new Stage(new ScreenViewport());
+
+
+        int logoHeight=(boardHeight-30)/4;
+        int logoWidth=150;
+        Image logo=new Image(new Texture("map.jpg"));
+        logo.setHeight(logoHeight);
+        logo.setWidth(logoWidth);
+        stage.addActor(logo);
+        logo.setPosition(0,0);
+        Image logo2=new Image(new Texture("map.jpg"));
+        logo2.setHeight(logoHeight);
+        logo2.setWidth(logoWidth);
+        stage.addActor(logo2);
+        logo2.setPosition(0,logoHeight+10);
+        Image logo3=new Image(new Texture("map.jpg"));
+        logo3.setHeight(logoHeight);
+        logo3.setWidth(logoWidth);
+        logo3.setPosition(0,logoHeight*2+20);
+        stage.addActor(logo3);
+        Image logo4=new Image(new Texture("map.jpg"));
+        logo4.setHeight(logoHeight);
+        logo4.setWidth(logoWidth);
+        logo4.setPosition(0,logoHeight*3+30);
+        stage.addActor(logo4);
+wildCardsStageHeight=logoHeight*4+30;
+getWildCardsStageWidth=logoWidth;
+        stage.getRoot().setPosition(boardX-logo.getWidth()-10, boardY);
+        return stage;
+    }
+    public Stage playersBoard() {
+        Stage stage = new Stage(new ScreenViewport());
+
+        int logoWidth=(boardWidth-20)/3;
+        int logoHeight=150;
+        Image logo=new Image(new Texture("map.jpg"));
+        logo.setHeight(logoHeight);
+        logo.setWidth(logoWidth);
+        stage.addActor(logo);
+        logo.setPosition(0,0);
+        Image logo2=new Image(new Texture("map.jpg"));
+        logo2.setHeight(logoHeight);
+        logo2.setWidth(logoWidth);
+        stage.addActor(logo2);
+        logo2.setPosition(logo.getWidth()+10,0);
+        Image logo3=new Image(new Texture("map.jpg"));
+        logo3.setHeight(logoHeight);
+        logo3.setWidth(logoWidth);
+        logo3.setPosition(logo.getWidth()*2+20,0);
+        stage.addActor(logo3);
+
+        stage.getRoot().setSize(logoWidth*3+20,logoHeight);
+
+        playersStageWidth=logoWidth*3+20;
+        playersStageHeight=logoHeight;
+        stage.getRoot().setPosition(boardX, boardY-logo.getHeight()-10);
+        return stage;
+
+    }
+    public Stage logoStage()
+    {
+        Stage stage = new Stage(new ScreenViewport());
+        Image logo=new Image(new Texture("cascadiaLogo.jpeg"));
+        logo.setWidth(100);
+        logo.setHeight(100);
+        stage.addActor(logo);
+        stage.getRoot().setPosition(wildCardsStage.getRoot().getX(),wildCardsStage.getRoot().getY()+wildCardsStageHeight+10+menuButtonsHeight);
+        return stage;
+
+    }
+    }

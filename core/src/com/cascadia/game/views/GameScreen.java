@@ -67,6 +67,10 @@ GameView view;
         cascadia.batch.draw(view.board,view.boardX, view.boardY, view.boardWidth,view. boardHeight);
         view.buttonsStage.draw();
         view.modusStage.draw();
+        view.menuButtonsStage.draw();
+        view.wildCardsStage.draw();
+        view.playersStage.draw();
+        view.logo.draw();
         cascadia.batch.end();
     }
 
