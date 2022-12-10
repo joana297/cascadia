@@ -5,9 +5,12 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.GameViewClassesRelated.Player;
 
 public class GameScreen implements Screen {
     final Cascadia cascadia;
+    char mode;
+    Player players[];
 
     GameView view;
     public void addEvents() {
@@ -22,9 +25,11 @@ public class GameScreen implements Screen {
 
         });
     }
-    GameScreen(Cascadia cascadia) {
+    GameScreen(Cascadia cascadia, char mode, Player players[]) {
         this.cascadia = cascadia;
-        view = new GameView(cascadia);
+        this.mode=mode;
+        this.players=players;
+        view = new GameView(cascadia,mode,players);
         addEvents();
     }
 

@@ -4,9 +4,10 @@ import com.badlogic.gdx.Game;
 import com.cascadia.game.views.GameScreen;
 
 public class Player {
-    String name;
-    int rounds, spikes;
-    Board board;
+   public String name;
+  public int rounds, spikes;
+   public Board board;
+public int id;
 
     private GameScreen startNewGame() {
         return null;

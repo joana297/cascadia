@@ -9,14 +9,17 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.GameViewClassesRelated.Player;
 
 public class ModeView implements Screen {
     final Cascadia cascadia;
+    Player players[];
     Stage stage;
     TextButton modeA;
     TextButton modeB;
     TextButton modeC;
     TextButton modeD;
+    char mode;
 
     public TextButton addButton(String label) {
         Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
@@ -43,7 +46,7 @@ public class ModeView implements Screen {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                cascadia.setScreen(new GameScreen(cascadia));
+                cascadia.setScreen(new GameScreen(cascadia, mode, players));
                 dispose();
                 return true; // return true to indicate the event was handled
             }
@@ -51,8 +54,9 @@ public class ModeView implements Screen {
         });
     }
 
-    ModeView(Cascadia cascadia) {
+    ModeView(Cascadia cascadia, Player players[]) {
         this.cascadia = cascadia;
+        this.players = players;
         stage = new Stage(new ScreenViewport());
         initializeVariables();
         addEvents();
