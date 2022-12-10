@@ -19,11 +19,18 @@ public class MenuView implements Screen {
     TextButton resumeGame;
     Stage menu;
     Texture logo;
-   final   Cascadia cascadia;
-Button test;
+    final Cascadia cascadia;
+    Button test;
+
+    public TextButton addButton(String label) {
+        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
+        TextButton bt = new TextButton(label, mySkin);
+        menu.addActor(bt);
+        return bt;
+    }
 
     public void initializeVariable() {
-test=new Button();
+        test = new Button();
         logo = new Texture("map.jpg");
         //Setting button
         settings = addButton("Settings");
@@ -35,7 +42,7 @@ test=new Button();
         resumeGame = addButton("Resume Game");
         resumeGame.setPosition(0, settings.getHeight() * 2 + 20);
         //impressium button
-        impressum=addButton("Impressum");
+        impressum = addButton("Impressum");
         impressum.setPosition(0, settings.getHeight() * 3 + 30);
         menu.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2 - settings.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2);
 
@@ -45,10 +52,36 @@ test=new Button();
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                cascadia.setScreen(new PlayerNumberView(cascadia));
-              //  cascadia.setScreen(new impressumView(cascadia));
+                //on Click Settings Event
+                if ((x >= menu.getRoot().getX()) && (x < menu.getRoot().getX() + settings.getWidth())) {
+                    if ((y <= menu.getRoot().getY()) && (y >= menu.getRoot().getY() - settings.getHeight()))
+                    {
+                        System.out.println("You Clicked On Settings");
+                    }
+                }
+                //on Click Play Event
+                if ((x >= menu.getRoot().getX()) && (x < menu.getRoot().getX() + play.getWidth())) {
+                    if ((y <= menu.getRoot().getY() - settings.getHeight() - 10) && (y >= menu.getRoot().getY() - settings.getHeight() - 10 - play.getHeight()))
+                    {cascadia.setScreen(new PlayerNumberView(cascadia));}
+                }
+                //on Click Resume Game Event
+                if ((x >= menu.getRoot().getX()) && (x < menu.getRoot().getX() + resumeGame.getWidth())) {
+                    if ((y <= menu.getRoot().getY()-settings.getHeight()-play.getHeight()-20) && (y >= menu.getRoot().getY() -settings.getHeight()-play.getHeight()-20-resumeGame.getHeight()))
+                    {
+                        System.out.println("You Clicked On Resume Game");
+                    }
+                }
+                //on Click Impressum Event
+                if ((x >= menu.getRoot().getX()) && (x < menu.getRoot().getX() + impressum.getWidth())) {
+                    if ((y <= menu.getRoot().getY()-settings.getHeight()-play.getHeight()-resumeGame.getHeight()-30) && (y >= menu.getRoot().getY()-settings.getHeight()-play.getHeight()-resumeGame.getHeight()-30-impressum.getHeight()))
+                    {
+                        System.out.println("You Clicked On Impressum");
+                    }
+                }
+
+
                 dispose();
-                return true; // return true to indicate the event was handled
+                return true;
             }
 
         });
@@ -78,12 +111,6 @@ test=new Button();
 
     }
 
-    public TextButton addButton(String label) {
-        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
-        TextButton bt = new TextButton(label, mySkin);
-        menu.addActor(bt);
-        return bt;
-    }
 
     @Override
     public void resize(int width, int height) {

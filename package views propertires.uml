@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>JAVA</ID>
+  <OriginalElement>com.cascadia.game.views</OriginalElement>
+  <nodes>
+    <node x="533.0" y="711.0">com.cascadia.game.views.IntroView</node>
+    <node x="249.0" y="711.0">com.cascadia.game.views.PlayerNumberView</node>
+    <node x="0.0" y="0.0">com.cascadia.game.views.GameView</node>
+    <node x="780.0" y="711.0">com.cascadia.game.views.ScoringScreen</node>
+    <node x="319.0" y="0.0">com.cascadia.game.views.ScoringView</node>
+    <node x="615.0" y="0.0">com.cascadia.game.views.MenuView</node>
+    <node x="0.0" y="711.0">com.cascadia.game.views.ModeView</node>
+    <node x="908.0" y="0.0">com.cascadia.game.views.PlayerNameView</node>
+    <node x="247.0" y="1002.0">com.cascadia.game.views.MenuViews</node>
+    <node x="0.0" y="1002.0">com.cascadia.game.views.GameScreen</node>
+  </nodes>
+  <notes />
+  <edges />
+  <settings layout="Hierarchic" zoom="0.4051418439716312" showDependencies="false" x="563.5" y="554.0" />
+  <SelectedNodes>
+    <node>com.cascadia.game.views.MenuViews</node>
+  </SelectedNodes>
+  <Categories>
+    <Category>Fields</Category>
+  </Categories>
+  <SCOPE>All</SCOPE>
+  <VISIBILITY>private</VISIBILITY>
+</Diagram>
+
