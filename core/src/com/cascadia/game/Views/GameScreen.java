@@ -1,16 +1,15 @@
-package com.cascadia.game.views;
+package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.GameViewClassesRelated.Player;
 
 public class GameScreen implements Screen {
     final Cascadia cascadia;
     char mode;
-    Player players[];
+
 
     GameView view;
     public void addEvents() {
@@ -25,11 +24,11 @@ public class GameScreen implements Screen {
 
         });
     }
-    GameScreen(Cascadia cascadia, char mode, Player players[]) {
+    GameScreen(Cascadia cascadia, char mode) {
         this.cascadia = cascadia;
         this.mode=mode;
-        this.players=players;
-        view = new GameView(cascadia,mode,players);
+
+        view = new GameView(cascadia,mode);
         addEvents();
     }
 

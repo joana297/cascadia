@@ -1,8 +1,7 @@
-package com.cascadia.game.views;
+package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
-import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -13,9 +12,7 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.GameViewClassesRelated.Player;
 
-import javax.swing.*;
-
-public class PlayerNameView implements Screen {
+public class PlayerNameScreen implements Screen {
     final Cascadia cascadia;
     int playersNumber;
     Stage stage;
@@ -181,7 +178,7 @@ public class PlayerNameView implements Screen {
                     if ((y >= stage.getRoot().getY() + 20) && (y <= stage.getRoot().getY() + 20 + next.getHeight())) {
 
                         createPlayersArray(cascadia.players);
-                        cascadia.setScreen(new ModeView(cascadia));
+                        cascadia.setScreen(new ModeScreen(cascadia));
                     }
                 }
                 if ((x >= stage.getRoot().getX()) && (x <= stage.getRoot().getX() + player1.getWidth())) {
@@ -196,7 +193,7 @@ public class PlayerNameView implements Screen {
         });
     }
 
-    PlayerNameView(Cascadia cascadia, int playersNumber) {
+    PlayerNameScreen(Cascadia cascadia, int playersNumber) {
         this.cascadia = cascadia;
         this.playersNumber = playersNumber;
         cascadia.players=new Player[playersNumber];

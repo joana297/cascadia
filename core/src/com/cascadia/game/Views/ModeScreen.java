@@ -1,4 +1,4 @@
-package com.cascadia.game.views;
+package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
@@ -9,11 +9,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.GameViewClassesRelated.Player;
 
-public class ModeView implements Screen {
+public class ModeScreen implements Screen {
     final Cascadia cascadia;
-    Player players[];
     Stage stage;
     TextButton modeA;
     TextButton modeB;
@@ -46,7 +44,7 @@ public class ModeView implements Screen {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                cascadia.setScreen(new GameScreen(cascadia, mode, players));
+                cascadia.setScreen(new GameScreen(cascadia, 'A'));
                 dispose();
                 return true; // return true to indicate the event was handled
             }
@@ -54,9 +52,9 @@ public class ModeView implements Screen {
         });
     }
 
-    ModeView(Cascadia cascadia) {
+    ModeScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-        this.players =cascadia.players;
+
         stage = new Stage(new ScreenViewport());
         initializeVariables();
         addEvents();

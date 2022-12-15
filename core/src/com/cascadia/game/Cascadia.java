@@ -1,30 +1,48 @@
 package com.cascadia.game;
 
-import com.badlogic.gdx.*;
-
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.cascadia.game.GameViewClassesRelated.Player;
-import com.cascadia.game.views.IntroView;
+import com.cascadia.game.Views.IntroScreen;
 
 
 public class Cascadia extends Game {
     public SpriteBatch batch;
-public Player[] players;
-    public BitmapFont font;
-public int CANVAS_HEIGHT,CANVAS_WIDTH;
 
+    public BitmapFont font;
+    public int CANVAS_HEIGHT, CANVAS_WIDTH;
+
+    public Player[] players;
+    public char mode;
+    public Texture cascadiaLogo;
+
+    public Music gameMusic;
+    public Sound clickSound;
+
+    /**
+     * Initialize Global Variables
+     * go To introduction Screen
+     */
     @Override
     public void create() {
+
         CANVAS_HEIGHT = Gdx.graphics.getHeight();
         CANVAS_WIDTH = Gdx.graphics.getWidth();
-         batch = new SpriteBatch();
-
+        batch = new SpriteBatch();
         font = new BitmapFont(); // use libGDX's default Arial font
-        this.setScreen(new IntroView(this));
+        cascadiaLogo=new Texture("cascadiaLogo.jpeg");
+        this.setScreen(new IntroScreen(this));
 
     }
+
     @Override
     public void render() {
         super.render();
@@ -53,4 +71,18 @@ public int CANVAS_HEIGHT,CANVAS_WIDTH;
         super.resume();
     }
 
+    //Function most used
+
+    /**
+     *
+     * @param label Text displayed in the view
+     * @param stage TextButton is attached to stage
+     * @return TextButton
+     */
+    public TextButton createButton(String label, Stage stage) {
+        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
+        TextButton button = new TextButton(label, mySkin);
+        stage.addActor(button);
+        return button;
+    }
 }

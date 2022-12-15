@@ -1,4 +1,4 @@
-package com.cascadia.game.views;
+package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;

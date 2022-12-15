@@ -1,21 +1,16 @@
-package com.cascadia.game.views;
+package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.Event;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.List;
-import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 
-public class PlayerNumberView implements Screen {
+public class PlayerNumberScreen implements Screen {
     final Cascadia cascadia;
     Stage number;
     TextButton b2, b3, b4;
@@ -46,14 +41,14 @@ public class PlayerNumberView implements Screen {
 
                 if ((x >= number.getRoot().getX()) && (x <= number.getRoot().getX() + b2.getWidth())) {
                     if ((y <= number.getRoot().getY()) && (y >= number.getRoot().getY() - b4.getHeight())) {
-                        cascadia.setScreen(new PlayerNameView(cascadia, 4));
+                        cascadia.setScreen(new PlayerNameScreen(cascadia, 4));
 
                     }
                     if ((y <= number.getRoot().getY() - b4.getHeight() - 10) && (y >= number.getRoot().getY() - b4.getHeight() - 10 - b3.getHeight())) {
-                        cascadia.setScreen(new PlayerNameView(cascadia, 3));
+                        cascadia.setScreen(new PlayerNameScreen(cascadia, 3));
                     }
                     if ((y <= number.getRoot().getY() - b4.getHeight() - b3.getHeight() - 20) && (y >= number.getRoot().getY() - b4.getHeight() - b3.getHeight() - 20 - b2.getHeight())) {
-                        cascadia.setScreen(new PlayerNameView(cascadia, 2));
+                        cascadia.setScreen(new PlayerNameScreen(cascadia, 2));
                     }
 
                 }
@@ -67,7 +62,7 @@ public class PlayerNumberView implements Screen {
         });
     }
 
-    PlayerNumberView(final Cascadia cascadia) {
+    PlayerNumberScreen(final Cascadia cascadia) {
 
         this.cascadia = cascadia;
         number = new Stage(new ScreenViewport());

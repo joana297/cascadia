@@ -1,23 +1,16 @@
-package com.cascadia.game.views;
+package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
 
-public class IntroView implements Screen {
+public class IntroScreen implements Screen {
     final Cascadia cascadia;
-    float time = 0;
-    Texture logo;
+    float introTimeOut = 0;
 
-    public IntroView(Cascadia cascadia) {
+
+    public IntroScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-
-
-        logo = new Texture("cascadiaLogo.jpeg");
     }
 
     @Override
@@ -29,17 +22,15 @@ public class IntroView implements Screen {
     public void render(float delta) {
 
         cascadia.batch.begin();
-        time += Gdx.graphics.getDeltaTime();
-        cascadia.batch.draw(logo, 100, 100);
+        introTimeOut += Gdx.graphics.getDeltaTime();
+        cascadia.batch.draw(cascadia.cascadiaLogo, 100, 100);
         cascadia.batch.end();
-        if (time > 2) {
+        if (introTimeOut > 2) {
 
-            cascadia.setScreen(new MenuView(cascadia));
+            cascadia.setScreen(new MainMenuScreen(cascadia));
             dispose();
 
         }
-
-
     }
 
     @Override

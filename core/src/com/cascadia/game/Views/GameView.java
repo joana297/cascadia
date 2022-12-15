@@ -1,22 +1,19 @@
-package com.cascadia.game.views;
+package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.GameViewClassesRelated.Player;
 
 public class GameView {
     //Variables
     final Cascadia cascadia;
     char mode;
-    Player players[];
+
     Stage buttonsStage = new Stage(new ScreenViewport());
     Stage menuButtonsStage;
     int menuButtonsHeight, getMenuButtonsWidth;
@@ -33,14 +30,14 @@ public class GameView {
     Stage logo;
 
     //consctructor
-    GameView(Cascadia cascadia, char mode, Player players[]) {
+    GameView(Cascadia cascadia, char mode) {
         this.cascadia = cascadia;
         this.mode=mode;
         if(Character.isWhitespace(this.mode)) {
           this.mode='A';
         }
 
-        this.players=players;
+
         board = createBoard();
         buttonsStage.getRoot().setPosition(boardX + boardWidth + 20, cascadia.CANVAS_HEIGHT - 150);
         AddButtons();
