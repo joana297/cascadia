@@ -13,6 +13,8 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.GameViewClassesRelated.Player;
 
+import javax.swing.*;
+
 public class PlayerNameView implements Screen {
     final Cascadia cascadia;
     int playersNumber;
@@ -60,7 +62,9 @@ public class PlayerNameView implements Screen {
             default:
                 System.out.println("nothing else matters");
         }
-
+        //TODO
+        //click next
+        // cascadia.players[1]= bt.getTex
         //next button initialize
         next = new TextButton("Next", mySkin);
         nextButtonStage = new Stage(new ScreenViewport());
@@ -130,7 +134,7 @@ public class PlayerNameView implements Screen {
             player2.setText("");
             keyboardInputListner(player2);
         }
-        if ((y <= stage.getRoot().getY() - player4.getHeight() - player3.getHeight()-player2.getHeight() - 30) && (y >= stage.getRoot().getY() - player4.getHeight() - player3.getHeight()-player2.getHeight() - 30 - player1.getHeight())) {
+        if ((y <= stage.getRoot().getY() - player4.getHeight() - player3.getHeight() - player2.getHeight() - 30) && (y >= stage.getRoot().getY() - player4.getHeight() - player3.getHeight() - player2.getHeight() - 30 - player1.getHeight())) {
 
             player1.setText("");
             keyboardInputListner(player1);
@@ -155,15 +159,14 @@ public class PlayerNameView implements Screen {
     }
 
     //TODO set up players Name
-public void createPlayersArray(Player players[])
-{
+    public void createPlayersArray(Player players[]) {
 
-for(int i=0;i<players.length;i++)
-{
-    players[i].name="mouna";
-    players[i].id=i++;
-}
-}
+        for (int i = 0; i < players.length; i++) {
+            players[i].name = "mouna";
+            players[i].id = i++;
+        }
+    }
+
     public void addEvents() {
 
         Gdx.input.setInputProcessor(new InputAdapter() {
@@ -171,9 +174,9 @@ for(int i=0;i<players.length;i++)
             public boolean touchDown(int x, int y, int pointer, int button) {
                 if ((x >= nextButtonStage.getRoot().getX()) && (x <= nextButtonStage.getRoot().getX() + next.getWidth())) {
                     if ((y >= stage.getRoot().getY() + 20) && (y <= stage.getRoot().getY() + 20 + next.getHeight())) {
-                        Player players[]=new Player[playersNumber];
+                        Player players[] = new Player[playersNumber];
                         createPlayersArray(players);
-                        cascadia.setScreen(new ModeView(cascadia,players));
+                        cascadia.setScreen(new ModeView(cascadia, players));
                     }
                 }
                 if ((x >= stage.getRoot().getX()) && (x <= stage.getRoot().getX() + player1.getWidth())) {
@@ -197,6 +200,7 @@ for(int i=0;i<players.length;i++)
         stage.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2 - player1.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2);
         nextButtonStage.getRoot().setPosition(stage.getRoot().getX(), stage.getRoot().getY() - next.getHeight() - 20);
 
+
     }
 
 
@@ -210,6 +214,7 @@ for(int i=0;i<players.length;i++)
         ScreenUtils.clear(0, 0, 0.2f, 1);
 
         cascadia.batch.begin();
+
         stage.draw();
         nextButtonStage.draw();
         addEvents();

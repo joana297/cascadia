@@ -9,8 +9,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 
+import javax.swing.*;
+
 public class ScoringView {
     Cascadia cascadia;
+
     Stage buttonsStage;
     Stage rulesStage;
     Stage mainBoardStage;
@@ -19,6 +22,7 @@ public class ScoringView {
     Stage playersBoardStage;
     Stage logoStage;
     Stage scoringstage;
+
 Stage menuStage;
     ScoringView(Cascadia cascadia) {
         this.cascadia = cascadia;
@@ -29,6 +33,8 @@ Stage menuStage;
         buttonsStage = addButtonStage();
         rulesStage = addRulesStage('A');
         menuStage=addMenuStage();
+
+
 
 
     }

@@ -58,6 +58,7 @@ public class PlayerNumberView implements Screen {
 
                 }
 
+
                 dispose();
                 return true; // return true to indicate the event was handled
 
