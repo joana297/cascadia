@@ -159,24 +159,29 @@ public class PlayerNameView implements Screen {
     }
 
     //TODO set up players Name
-    public void createPlayersArray(Player players[]) {
+    public void createPlayersArray(Player[] players) {
+
 
         for (int i = 0; i < players.length; i++) {
+            cascadia.players[i]=new Player();
             players[i].name = "mouna";
-            players[i].id = i++;
+            players[i].id = i+1;
         }
     }
+
 
     public void addEvents() {
 
         Gdx.input.setInputProcessor(new InputAdapter() {
+
+
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
                 if ((x >= nextButtonStage.getRoot().getX()) && (x <= nextButtonStage.getRoot().getX() + next.getWidth())) {
                     if ((y >= stage.getRoot().getY() + 20) && (y <= stage.getRoot().getY() + 20 + next.getHeight())) {
-                        Player players[] = new Player[playersNumber];
-                        createPlayersArray(players);
-                        cascadia.setScreen(new ModeView(cascadia, players));
+
+                        createPlayersArray(cascadia.players);
+                        cascadia.setScreen(new ModeView(cascadia));
                     }
                 }
                 if ((x >= stage.getRoot().getX()) && (x <= stage.getRoot().getX() + player1.getWidth())) {
@@ -194,6 +199,8 @@ public class PlayerNameView implements Screen {
     PlayerNameView(Cascadia cascadia, int playersNumber) {
         this.cascadia = cascadia;
         this.playersNumber = playersNumber;
+        cascadia.players=new Player[playersNumber];
+
         stage = new Stage(new ScreenViewport());
 
         initializeVariables();

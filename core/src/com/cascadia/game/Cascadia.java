@@ -5,16 +5,15 @@ import com.badlogic.gdx.*;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.cascadia.game.GameViewClassesRelated.Player;
 import com.cascadia.game.views.IntroView;
 
 
 public class Cascadia extends Game {
     public SpriteBatch batch;
-
+public Player[] players;
     public BitmapFont font;
 public int CANVAS_HEIGHT,CANVAS_WIDTH;
-//player[]
-    //number of players
 
     @Override
     public void create() {

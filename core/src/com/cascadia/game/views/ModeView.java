@@ -54,9 +54,9 @@ public class ModeView implements Screen {
         });
     }
 
-    ModeView(Cascadia cascadia, Player players[]) {
+    ModeView(Cascadia cascadia) {
         this.cascadia = cascadia;
-        this.players = players;
+        this.players =cascadia.players;
         stage = new Stage(new ScreenViewport());
         initializeVariables();
         addEvents();
