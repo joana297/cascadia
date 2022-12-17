@@ -1,4 +1,4 @@
-package com.cascadia.game.Views;
+package com.cascadia.game.Views.NewGameScreens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
@@ -59,10 +59,7 @@ public class PlayerNameScreen implements Screen {
             default:
                 System.out.println("nothing else matters");
         }
-        //TODO
-        //click next
-        // cascadia.players[1]= bt.getTex
-        //next button initialize
+
         next = new TextButton("Next", mySkin);
         nextButtonStage = new Stage(new ScreenViewport());
         nextButtonStage.addActor(next);
@@ -193,7 +190,7 @@ public class PlayerNameScreen implements Screen {
         });
     }
 
-    PlayerNameScreen(Cascadia cascadia, int playersNumber) {
+    public PlayerNameScreen(Cascadia cascadia, int playersNumber) {
         this.cascadia = cascadia;
         this.playersNumber = playersNumber;
         cascadia.players=new Player[playersNumber];

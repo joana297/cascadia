@@ -9,6 +9,9 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.MainMenuScreens.CreditsScreen;
+import com.cascadia.game.Views.MainMenuScreens.ResumeGameScreen;
+import com.cascadia.game.Views.MainMenuScreens.SettingsScreen;
+import com.cascadia.game.Views.NewGameScreens.PlayerNumberScreen;
 
 public class MainMenuScreen implements Screen {
     final Cascadia cascadia;
@@ -42,7 +45,7 @@ public class MainMenuScreen implements Screen {
 
     }
 
-    //TODO set the new screens
+
     public void addEvents() {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
@@ -50,7 +53,7 @@ public class MainMenuScreen implements Screen {
                 //on Click go to Settings Screen
                 if ((x >= menu.getRoot().getX()) && (x < menu.getRoot().getX() + settings.getWidth())) {
                     if ((y <= menu.getRoot().getY()) && (y >= menu.getRoot().getY() - settings.getHeight())) {
-                        System.out.println("You Clicked On Settings");
+                        cascadia.setScreen(new SettingsScreen(cascadia));
                     }
                 }
                 //on Click lunch  newGame (go to input player number screen )
@@ -62,7 +65,7 @@ public class MainMenuScreen implements Screen {
                 //on Click go to resume Game Screen
                 if ((x >= menu.getRoot().getX()) && (x < menu.getRoot().getX() + resumeGame.getWidth())) {
                     if ((y <= menu.getRoot().getY() - settings.getHeight() - newGame.getHeight() - distanceBetweenButtons * 2) && (y >= menu.getRoot().getY() - settings.getHeight() - newGame.getHeight() - distanceBetweenButtons * 2 - resumeGame.getHeight())) {
-                        System.out.println("You Clicked On Resume Game");
+                        cascadia.setScreen(new ResumeGameScreen(cascadia));
                     }
                 }
                 //on Click go to credits Screen

@@ -1,4 +1,4 @@
-package com.cascadia.game.Views;
+package com.cascadia.game.Views.NewGameScreens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Views.NewGameScreens.PlayerNameScreen;
 
 public class PlayerNumberScreen implements Screen {
     final Cascadia cascadia;
@@ -62,7 +63,7 @@ public class PlayerNumberScreen implements Screen {
         });
     }
 
-    PlayerNumberScreen(final Cascadia cascadia) {
+    public PlayerNumberScreen(final Cascadia cascadia) {
 
         this.cascadia = cascadia;
         number = new Stage(new ScreenViewport());
