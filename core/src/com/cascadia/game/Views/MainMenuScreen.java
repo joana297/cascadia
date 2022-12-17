@@ -83,7 +83,7 @@ public class MainMenuScreen implements Screen {
         });
     }
 
-    MainMenuScreen(Cascadia cascadia) {
+    public MainMenuScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
         menu = new Stage(new ScreenViewport());
         createMainMenu();

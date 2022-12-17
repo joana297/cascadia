@@ -7,8 +7,9 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.GameStages.*;
 
-public class GameScreen implements Screen {
+public  class GameScreen implements Screen {
     final Cascadia cascadia;
+
     //parameters needed to centrelize all stages responsivly to the main board
     public int boardHeight;
     public int boardWidth;

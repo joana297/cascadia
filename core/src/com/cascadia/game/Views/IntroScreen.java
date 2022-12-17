@@ -3,6 +3,7 @@ package com.cascadia.game.Views;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
 
 public class IntroScreen implements Screen {
@@ -22,11 +23,11 @@ public class IntroScreen implements Screen {
 
     @Override
     public void render(float delta) {
-
+        ScreenUtils.clear(0, 0, 0.2f, 1);
         cascadia.batch.begin();
         introTimeOut += Gdx.graphics.getDeltaTime();
 
-        cascadia.batch.draw(cascadia.cascadiaLogo, cascadia.CANVAS_WIDTH / 2 - cascadia.cascadiaLogo.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2);
+        cascadia.batch.draw(cascadia.cascadiaLogo, cascadia.CANVAS_WIDTH / 2 - cascadia.cascadiaLogo.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2-cascadia.cascadiaLogo.getHeight()/2);
         cascadia.batch.end();
         if (introTimeOut > 2) {
 
