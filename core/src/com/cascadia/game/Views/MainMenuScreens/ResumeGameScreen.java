@@ -5,10 +5,15 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.MainMenuScreen;
+
+import java.util.ArrayList;
+
+import static com.badlogic.gdx.net.HttpRequestBuilder.json;
 
 public class ResumeGameScreen implements Screen {
     public final Cascadia cascadia;
@@ -16,6 +21,14 @@ public class ResumeGameScreen implements Screen {
     TextButton backButton;
     TextButton[] games;
 
+    public void readJsonFile()
+    {
+        ArrayList<String> list = json.fromJson(ArrayList.class,
+                Gdx.files.internal("SavedGames/games.json"));
+        for (String v : list) {
+            System.out.println(list);
+        }
+    }
     public ResumeGameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
 
@@ -26,6 +39,7 @@ public class ResumeGameScreen implements Screen {
         games = new TextButton[2];
         createGames();
         addEvent();
+        readJsonFile();
     }
 
     private void addEvent() {
