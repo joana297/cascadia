@@ -1,0 +1,90 @@
+package com.cascadia.game;
+
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.cascadia.game.GameViewClassesRelated.Player;
+import com.cascadia.game.Views.IntroScreen;
+
+
+public class Cascadia extends Game {
+    public SpriteBatch batch;
+
+    public BitmapFont font;
+    public int CANVAS_HEIGHT, CANVAS_WIDTH;
+    Skin skin ;
+
+    public Player[] players;
+    public char mode;
+    public Texture cascadiaLogo;
+
+    public Music gameMusic;
+    public Sound clickSound;
+
+    /**
+     * Initialize Global Variables
+     * go To introduction Screen
+     */
+    @Override
+    public void create() {
+
+        CANVAS_HEIGHT = Gdx.graphics.getHeight();
+        CANVAS_WIDTH = Gdx.graphics.getWidth();
+        batch = new SpriteBatch();
+        font = new BitmapFont(); // use libGDX's default Arial font
+        cascadiaLogo=new Texture("cascadiaLogo.png");
+        this.setScreen(new IntroScreen(this));
+        skin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
+
+    }
+
+    @Override
+    public void render() {
+        super.render();
+    }
+
+    @Override
+    public void dispose() {
+        batch.dispose();
+        font.dispose();
+
+    }
+
+
+    @Override
+    public void resize(int width, int height) {
+        super.resize(width, height);
+    }
+
+    @Override
+    public void pause() {
+        super.pause();
+    }
+
+    @Override
+    public void resume() {
+        super.resume();
+    }
+
+    //Function most used
+
+    /**
+     *
+     * @param label Text displayed in the view
+     * @param stage TextButton is attached to stage
+     * @return TextButton
+     */
+    public TextButton createButton(String label, Stage stage) {
+
+        TextButton button = new TextButton(label, skin);
+        stage.addActor(button);
+        return button;
+    }
+}

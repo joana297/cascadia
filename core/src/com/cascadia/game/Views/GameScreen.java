@@ -1,0 +1,105 @@
+package com.cascadia.game.Views;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.utils.ScreenUtils;
+import com.cascadia.game.Cascadia;
+import com.cascadia.game.Views.GameStages.*;
+
+public  class GameScreen implements Screen {
+    final Cascadia cascadia;
+
+    //parameters needed to centrelize all stages responsivly to the main board
+    public int boardHeight;
+    public int boardWidth;
+    public int boardX;
+    public int boardY;
+
+    //Stages
+    MainBoardStage mainBoardStage;
+    CombinationsStage combinationsStage;
+    public MenuStage menuStage;
+    RuleCardsStage ruleCardsStage;
+    PlayMenuStage playMenuStage;
+    PlayersBoardsStage playersBoardsStage;
+    CascadiaLogoStage cascadiaLogoStage;
+
+    public void addEvents() {
+        Gdx.input.setInputProcessor(new InputAdapter() {
+            @Override
+            public boolean touchDown(int x, int y, int pointer, int button) {
+                menuStage.addEvent(x,y);
+                playMenuStage.addEvent(x,y);
+                return true;
+            }
+
+        });
+    }
+
+    /**
+     * initialiaze stages
+     * @param cascadia
+     */
+    public GameScreen(Cascadia cascadia) {
+        this.cascadia = cascadia;
+       // getStages
+        mainBoardStage = new MainBoardStage(cascadia, this);
+        combinationsStage = new CombinationsStage(cascadia, this);
+        menuStage = new MenuStage(cascadia, this);
+        ruleCardsStage = new RuleCardsStage(cascadia, this);
+        playMenuStage = new PlayMenuStage(cascadia, this);
+        playersBoardsStage = new PlayersBoardsStage(cascadia, this);
+        cascadiaLogoStage=new CascadiaLogoStage(cascadia);
+        addEvents();
+    }
+
+
+    @Override
+    public void show() {
+
+    }
+
+    /**
+     * draw stages
+     * @param delta
+     */
+    @Override
+    public void render(float delta) {
+        ScreenUtils.clear(0, 0, 0.2f, 1);
+        cascadia.batch.begin();
+        mainBoardStage.stage.draw();
+        combinationsStage.stage.draw();
+        menuStage.stage.draw();
+        ruleCardsStage.stage.draw();
+        playMenuStage.stage.draw();
+        playersBoardsStage.stage.draw();
+        cascadiaLogoStage.stage.draw();
+        cascadia.batch.end();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+
+    }
+
+    @Override
+    public void pause() {
+
+    }
+
+    @Override
+    public void resume() {
+
+    }
+
+    @Override
+    public void hide() {
+
+    }
+
+    @Override
+    public void dispose() {
+
+    }
+}
