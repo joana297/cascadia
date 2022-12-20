@@ -5,6 +5,8 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.GameStages.*;
+import com.cascadia.game.Views.ScoringStages.NextPlayerStage;
+import com.cascadia.game.Views.ScoringStages.ScoringTableStage;
 
 public class ScoringScreen implements Screen {
     final Cascadia cascadia;
@@ -15,6 +17,8 @@ public class ScoringScreen implements Screen {
     PlayersBoardsStage playersBoardsStage;
     RuleCardsStage ruleCardsStage;
     CascadiaLogoStage cascadiaLogoStage;
+    NextPlayerStage nextPlayerStage;
+    ScoringTableStage scoringTableStage;
 
     // ScoringView view;
 
@@ -26,7 +30,9 @@ public class ScoringScreen implements Screen {
         menuStage = new MenuStage(cascadia, gameScreen);
         playersBoardsStage = new PlayersBoardsStage(cascadia, gameScreen);
         ruleCardsStage = new RuleCardsStage(cascadia, gameScreen);
-        cascadiaLogoStage=new CascadiaLogoStage(cascadia);
+        cascadiaLogoStage = new CascadiaLogoStage(cascadia);
+        nextPlayerStage = new NextPlayerStage(cascadia, gameScreen);
+        scoringTableStage=new ScoringTableStage(cascadia,gameScreen);
     }
 
     @Override
@@ -44,7 +50,8 @@ public class ScoringScreen implements Screen {
         ruleCardsStage.stage.draw();
         playersBoardsStage.stage.draw();
         cascadiaLogoStage.stage.draw();
-
+        nextPlayerStage.stage.draw();
+        scoringTableStage.stage.draw();
         cascadia.batch.end();
     }
 
