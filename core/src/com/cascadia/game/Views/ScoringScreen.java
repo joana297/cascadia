@@ -4,23 +4,29 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.Views.GameStages.MainBoardStage;
-import com.cascadia.game.Views.GameStages.MenuStage;
-import com.cascadia.game.Views.GameStages.PlayersBoardsStage;
-import com.cascadia.game.Views.GameStages.RuleCardsStage;
+import com.cascadia.game.Views.GameStages.*;
 
 public class ScoringScreen implements Screen {
     final Cascadia cascadia;
+    GameScreen gameScreen;
+
     MainBoardStage mainBoardStage;
     MenuStage menuStage;
     PlayersBoardsStage playersBoardsStage;
     RuleCardsStage ruleCardsStage;
-    GameScreen gameScreen;
-    ScoringView view;
+    CascadiaLogoStage cascadiaLogoStage;
 
-    public ScoringScreen(Cascadia cascadia) {
+    // ScoringView view;
+
+    public ScoringScreen(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
-        view=new ScoringView(cascadia);
+        this.gameScreen = gameScreen;
+
+        mainBoardStage = new MainBoardStage(cascadia, gameScreen);
+        menuStage = new MenuStage(cascadia, gameScreen);
+        playersBoardsStage = new PlayersBoardsStage(cascadia, gameScreen);
+        ruleCardsStage = new RuleCardsStage(cascadia, gameScreen);
+        cascadiaLogoStage=new CascadiaLogoStage(cascadia);
     }
 
     @Override
@@ -32,14 +38,12 @@ public class ScoringScreen implements Screen {
     public void render(float delta) {
         ScreenUtils.clear(0, 0, 0.2f, 1);
         cascadia.batch.begin();
-        view.mainBoardStage.draw();
-        view.scoringstage.draw();
-        view.logoStage.draw();
-        view.playersBoardStage.draw();
-        view.buttonsStage.draw();
-        view.rulesStage.draw();
-        view.menuStage.draw();
 
+        mainBoardStage.stage.draw();
+        menuStage.stage.draw();
+        ruleCardsStage.stage.draw();
+        playersBoardsStage.stage.draw();
+        cascadiaLogoStage.stage.draw();
 
         cascadia.batch.end();
     }

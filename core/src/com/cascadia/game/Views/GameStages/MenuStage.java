@@ -47,7 +47,7 @@ public class MenuStage {
         {
            if((y<=actuallStageY)&&(y>=actuallStageY-beendenButton.getHeight()))
                System.out.println("u clicked on beenden");
-            cascadia.setScreen(new ScoringScreen(cascadia));
+            cascadia.setScreen(new ScoringScreen(cascadia,gameScreen));
         }
         if((x>=stage.getRoot().getX())&&(x<=stage.getRoot().getX()+einstellungenButton.getWidth()))
         {

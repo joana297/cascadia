@@ -23,6 +23,7 @@ public  class GameScreen implements Screen {
     RuleCardsStage ruleCardsStage;
     PlayMenuStage playMenuStage;
     PlayersBoardsStage playersBoardsStage;
+    CascadiaLogoStage cascadiaLogoStage;
 
     public void addEvents() {
         Gdx.input.setInputProcessor(new InputAdapter() {
@@ -49,6 +50,7 @@ public  class GameScreen implements Screen {
         ruleCardsStage = new RuleCardsStage(cascadia, this);
         playMenuStage = new PlayMenuStage(cascadia, this);
         playersBoardsStage = new PlayersBoardsStage(cascadia, this);
+        cascadiaLogoStage=new CascadiaLogoStage(cascadia);
         addEvents();
     }
 
@@ -72,6 +74,7 @@ public  class GameScreen implements Screen {
         ruleCardsStage.stage.draw();
         playMenuStage.stage.draw();
         playersBoardsStage.stage.draw();
+        cascadiaLogoStage.stage.draw();
         cascadia.batch.end();
     }
 

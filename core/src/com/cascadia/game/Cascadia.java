@@ -39,7 +39,7 @@ public class Cascadia extends Game {
         CANVAS_WIDTH = Gdx.graphics.getWidth();
         batch = new SpriteBatch();
         font = new BitmapFont(); // use libGDX's default Arial font
-        cascadiaLogo=new Texture("cascadiaLogo.jpeg");
+        cascadiaLogo=new Texture("cascadiaLogo.png");
         this.setScreen(new IntroScreen(this));
         skin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
 
