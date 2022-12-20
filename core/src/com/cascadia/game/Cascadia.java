@@ -19,6 +19,7 @@ public class Cascadia extends Game {
 
     public BitmapFont font;
     public int CANVAS_HEIGHT, CANVAS_WIDTH;
+    Skin skin ;
 
     public Player[] players;
     public char mode;
@@ -40,6 +41,7 @@ public class Cascadia extends Game {
         font = new BitmapFont(); // use libGDX's default Arial font
         cascadiaLogo=new Texture("cascadiaLogo.jpeg");
         this.setScreen(new IntroScreen(this));
+        skin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
 
     }
 
@@ -80,8 +82,8 @@ public class Cascadia extends Game {
      * @return TextButton
      */
     public TextButton createButton(String label, Stage stage) {
-        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
-        TextButton button = new TextButton(label, mySkin);
+
+        TextButton button = new TextButton(label, skin);
         stage.addActor(button);
         return button;
     }

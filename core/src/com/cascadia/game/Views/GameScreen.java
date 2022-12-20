@@ -29,9 +29,7 @@ public  class GameScreen implements Screen {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
                 menuStage.addEvent(x,y);
-//                cascadia.setScreen(new ScoringScreen(cascadia));
-
-                //dispose();
+                playMenuStage.addEvent(x,y);
                 return true;
             }
 

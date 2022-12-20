@@ -1,14 +1,10 @@
 package com.cascadia.game.Views.GameStages;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.GameScreen;
-import com.cascadia.game.Views.MainMenuScreens.SettingsScreen;
 
 public class PlayMenuStage {
     Cascadia cascadia;
@@ -23,7 +19,7 @@ public class PlayMenuStage {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
         createPlayMenu();
-        addEvent();
+
     }
 
     public void createPlayMenu() {
@@ -46,19 +42,25 @@ public class PlayMenuStage {
         int menuButtonsHeight = (int) tierAbgeben.getHeight();
 
     }
-//TODO fix event
-    public void addEvent() {
-        Gdx.input.setInputProcessor(new InputAdapter() {
-            @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
 
-                if((y<=stage.getRoot().getY())&&(y>=stage.getRoot().getY()- undoStep.getHeight()))
-                {
-                    System.out.println("Playmenu");
-                }
-                //cascadia.setScreen(new SettingsScreen(cascadia));
-                return true;
+    public void addEvent(int x, int y) {
+        int actuallStageY = (int) (stage.getHeight() - stage.getRoot().getY());
+
+        if ((y <= actuallStageY) && (y >= actuallStageY - undoStep.getHeight())) {
+            if ((x >= stage.getRoot().getX()) && (x <= stage.getRoot().getX() + tierAbgeben.getWidth())) {
+                System.out.println("u clicked on tier Abgeben");
             }
-        });
+            if ((x >= stage.getRoot().getX() + tierAbgeben.getWidth() + 10) && (x <= stage.getRoot().getX() + tierAbgeben.getWidth() + 10 + undoStep.getWidth())) {
+                System.out.println("u clicked on undo step");
+            }
+            if((x>=stage.getRoot().getX()+tierAbgeben.getWidth()+20+undoStep.getWidth())&&(x<=stage.getRoot().getX()+tierAbgeben.getWidth()+20+undoStep.getWidth()+zapfen.getWidth())) {
+                System.out.println("u clicked on zapfen");
+            }
+            if((x>=stage.getRoot().getX()+tierAbgeben.getWidth()+30+undoStep.getWidth()+zapfen.getWidth())&&(x<=stage.getRoot().getX()+tierAbgeben.getWidth()+30+undoStep.getWidth()+zapfen.getWidth()+nextPlayer.getWidth())) {
+                System.out.println("u clicked on next player");
+            }
+        }
+
+
     }
 }
