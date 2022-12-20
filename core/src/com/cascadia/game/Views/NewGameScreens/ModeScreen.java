@@ -40,23 +40,25 @@ public class ModeScreen implements Screen {
                 if((x>=stage.getRoot().getX())&&(x<=stage.getRoot().getX()+modeA.getWidth())) {
                     if((y<=stage.getRoot().getY())&&(y>=stage.getRoot().getY()-modeD.getHeight())) {
 
-                        System.out.println("mode D");
-                       // cascadia.setScreen(new GameScreen(cascadia, 'D'));
+
+                        cascadia.mode='D';
+                        cascadia.setScreen(new GameScreen(cascadia));
 
                     }
                     if((y<=stage.getRoot().getY()-modeD.getHeight()-10)&&(y>=stage.getRoot().getY()-modeD.getHeight()-10-modeC.getHeight())) {
-                        System.out.println("mode C");
-                        // cascadia.setScreen(new GameScreen(cascadia, 'C'));
+
+                        cascadia.mode='C';
+                        cascadia.setScreen(new GameScreen(cascadia));
 
                     }
                     if((y<=stage.getRoot().getY()-modeD.getHeight()-modeC.getHeight()-20)&&(y>=stage.getRoot().getY()-modeD.getHeight()-modeC.getHeight()-20-modeB.getHeight())) {
-                        System.out.println("mode B");
-                        // cascadia.setScreen(new GameScreen(cascadia, 'B'));
+                        cascadia.mode='B';
+                        cascadia.setScreen(new GameScreen(cascadia ));
 
                     }
                     if((y<=stage.getRoot().getY()-modeD.getHeight()-modeC.getHeight()-modeB.getHeight()-30)&&(y>=stage.getRoot().getY()-modeD.getHeight()-modeC.getHeight()-modeB.getHeight()-30-modeA.getHeight())) {
-                        System.out.println("mode A");
-                         cascadia.setScreen(new GameScreen(cascadia, 'A'));
+                        cascadia.mode='A';
+                         cascadia.setScreen(new GameScreen(cascadia));
 
                     }
                 }

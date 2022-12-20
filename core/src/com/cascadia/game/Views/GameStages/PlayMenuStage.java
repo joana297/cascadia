@@ -1,45 +1,64 @@
 package com.cascadia.game.Views.GameStages;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.GameScreen;
+import com.cascadia.game.Views.MainMenuScreens.SettingsScreen;
 
 public class PlayMenuStage {
     Cascadia cascadia;
     GameScreen gameScreen;
-    public Stage stage=new Stage(new ScreenViewport());
-    public PlayMenuStage(Cascadia cascadia, GameScreen gameScreen)
-    {
-        this.cascadia=cascadia;
-        this.gameScreen=gameScreen;
+    public Stage stage = new Stage(new ScreenViewport());
+    TextButton tierAbgeben;
+    TextButton undoStep;
+    TextButton zapfen;
+    TextButton nextPlayer;
+
+    public PlayMenuStage(Cascadia cascadia, GameScreen gameScreen) {
+        this.cascadia = cascadia;
+        this.gameScreen = gameScreen;
         createPlayMenu();
+        addEvent();
     }
+
     public void createPlayMenu() {
 
-
         stage.getRoot().setSize(100, 100);
-
         stage.getRoot().setPosition(gameScreen.boardX, gameScreen.boardY + gameScreen.boardHeight + 10);
 
-        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
-
-        TextButton tierAbgeben = new TextButton("Tier abgeben", mySkin);
+        tierAbgeben = cascadia.createButton("Tier Abgeben", stage);
         tierAbgeben.setPosition(0, 0);
-        TextButton undoStep = new TextButton("Undo Step", mySkin);
+
+        undoStep = cascadia.createButton("Undo Step", stage);
         undoStep.setPosition(tierAbgeben.getWidth() + 10, 0);
-        TextButton zapfen = new TextButton("Zapfen: 20", mySkin);
-        zapfen.setPosition(tierAbgeben.getWidth() * 2 + 20, 0);
-        TextButton nextPlayer = new TextButton("Next Player", mySkin);
-        nextPlayer.setPosition(tierAbgeben.getWidth() * 3 + 30, 0);
-        stage.addActor(tierAbgeben);
-        stage.addActor(undoStep);
-        stage.addActor(zapfen);
-        stage.addActor(nextPlayer);
+
+        zapfen = cascadia.createButton("Zapfen", stage);
+        zapfen.setPosition(tierAbgeben.getWidth() + undoStep.getWidth() + 20, 0);
+
+        nextPlayer = cascadia.createButton("Next Player", stage);
+        nextPlayer.setPosition(tierAbgeben.getWidth() + undoStep.getWidth() + zapfen.getWidth() + 30, 0);
+
         int menuButtonsHeight = (int) tierAbgeben.getHeight();
 
+    }
+//TODO fix event
+    public void addEvent() {
+        Gdx.input.setInputProcessor(new InputAdapter() {
+            @Override
+            public boolean touchDown(int x, int y, int pointer, int button) {
+
+                if((y<=stage.getRoot().getY())&&(y>=stage.getRoot().getY()- undoStep.getHeight()))
+                {
+                    System.out.println("Playmenu");
+                }
+                //cascadia.setScreen(new SettingsScreen(cascadia));
+                return true;
+            }
+        });
     }
 }

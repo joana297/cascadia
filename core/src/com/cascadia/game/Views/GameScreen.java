@@ -28,20 +28,23 @@ public  class GameScreen implements Screen {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                cascadia.setScreen(new ScoringScreen(cascadia));
+                menuStage.addEvent(x,y);
+//                cascadia.setScreen(new ScoringScreen(cascadia));
 
-                dispose();
+                //dispose();
                 return true;
             }
 
         });
     }
 
-    public GameScreen(Cascadia cascadia, char mode) {
+    /**
+     * initialiaze stages
+     * @param cascadia
+     */
+    public GameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-        cascadia.mode = mode;
-
-
+       // getStages
         mainBoardStage = new MainBoardStage(cascadia, this);
         combinationsStage = new CombinationsStage(cascadia, this);
         menuStage = new MenuStage(cascadia, this);
@@ -57,6 +60,10 @@ public  class GameScreen implements Screen {
 
     }
 
+    /**
+     * draw stages
+     * @param delta
+     */
     @Override
     public void render(float delta) {
         ScreenUtils.clear(0, 0, 0.2f, 1);

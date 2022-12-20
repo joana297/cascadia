@@ -48,8 +48,10 @@ public class CreditsScreen implements Screen {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-
-                cascadia.setScreen(new MainMenuScreen(cascadia));
+                if ((x <= stage.getRoot().getX() + backButton.getWidth()) && (x>=stage.getRoot().getX() )) {
+                    if ((y <= stage.getRoot().getY()) && (y >= stage.getRoot().getY() - backButton.getHeight()))
+                        cascadia.setScreen(new MainMenuScreen(cascadia));
+                }
                 dispose();
                 return true;
             }

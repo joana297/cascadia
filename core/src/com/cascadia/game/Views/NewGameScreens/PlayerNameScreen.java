@@ -57,7 +57,7 @@ public class PlayerNameScreen implements Screen {
                 player4.setPosition(0, 0);
                 break;
             default:
-                System.out.println("nothing else matters");
+                System.out.println("no matching players number");
         }
 
         next = new TextButton("Next", mySkin);
@@ -71,7 +71,7 @@ public class PlayerNameScreen implements Screen {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean keyTyped(char character) {
-                System.out.println(character);
+                System.out.println("typed key"+character);
                 player.setText(player.getText() + character);
                 return true;
             }
@@ -148,7 +148,7 @@ public class PlayerNameScreen implements Screen {
                 fourPlayer(x, y);
                 break;
             default:
-                System.out.println("nothing to do ");
+                System.out.println("no matching player number ");
         }
     }
 

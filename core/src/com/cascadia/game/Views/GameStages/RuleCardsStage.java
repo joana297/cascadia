@@ -15,18 +15,18 @@ public class RuleCardsStage {
     {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
-        createRuleCard('A');
+        createRuleCard(cascadia.mode);
 
     }
     public void createRuleCard(char modus) {
 
         int width = 100;
         int height = (gameScreen.boardHeight) / 4;
-        Image bear = setModusCard(width, height, "bear", modus,stage);
-        Image elk = setModusCard(width, height, "elk", modus,stage);
-        Image fox = setModusCard(width, height, "fox", modus,stage);
-        Image hawk = setModusCard(width, height, "hawk", modus,stage);
-        Image salmon = setModusCard(width, height, "salmon", modus,stage);
+        Image bear = setModusCard(width, height, "Bear", modus,stage);
+        Image elk = setModusCard(width, height, "Elk", modus,stage);
+        Image fox = setModusCard(width, height, "Fox", modus,stage);
+        Image hawk = setModusCard(width, height, "Hawk", modus,stage);
+        Image salmon = setModusCard(width, height, "Salmon", modus,stage);
 
         bear.setPosition(0, 0);
         elk.setPosition(0, height + 5);
@@ -38,7 +38,7 @@ public class RuleCardsStage {
 
     }
     public Image setModusCard(int width, int height, String name, Character mode,Stage stage) {
-        Image img = new Image(new Texture("scoring/ModusA/" + name + mode + "Small.jpg"));
+        Image img = new Image(new Texture("Animals/"+name+"/mode"+mode+"/RuleCardSmall.jpeg"));
         img.setSize(width, height);
         stage.addActor(img);
         return img;

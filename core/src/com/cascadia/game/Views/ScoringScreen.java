@@ -18,7 +18,7 @@ public class ScoringScreen implements Screen {
     GameScreen gameScreen;
     ScoringView view;
 
-    ScoringScreen(Cascadia cascadia) {
+    public ScoringScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
         view=new ScoringView(cascadia);
     }
