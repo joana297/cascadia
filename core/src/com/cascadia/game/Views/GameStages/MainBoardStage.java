@@ -19,7 +19,7 @@ public class MainBoardStage {
     GameScreen gameScreen;
 
     //TODO
-    OrthographicCamera camera;
+    public OrthographicCamera camera;
     public OrthoCachedTiledMapRenderer tmr;
     public TiledMap mapTest;
 
@@ -47,12 +47,12 @@ public class MainBoardStage {
         camera=new OrthographicCamera();
         OrthographicCamera camera = new OrthographicCamera();
         camera.setToOrtho(false,  gameScreen.boardWidth ,  gameScreen.boardHeight);
-
+        camera.update();
         mapTest=new TmxMapLoader().load("CascadiaMap.tmx");
         tmr=new OrthoCachedTiledMapRenderer(mapTest);
 
         tmr.setView(camera);
-//        TiledMapTileSet tileset =  mapTest.getTileSets().getTileSet("tile2");
+        TiledMapTileSet tileset =  mapTest.getTileSets().getTileSet("tile2");
 
     }
 

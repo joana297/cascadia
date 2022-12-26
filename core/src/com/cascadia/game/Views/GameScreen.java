@@ -80,8 +80,9 @@ public class GameScreen implements Screen {
 
 
         //TODO
-
-        mainBoardStage.tmr.render();
+        mainBoardStage.camera.update();
+        mainBoardStage.tmr.setView(mainBoardStage.camera);
+       // mainBoardStage.tmr.render();
         cascadia.batch.end();
     }
 
