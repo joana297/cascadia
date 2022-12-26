@@ -7,7 +7,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.GameStages.*;
 
-public  class GameScreen implements Screen {
+public class GameScreen implements Screen {
     final Cascadia cascadia;
 
     //parameters needed to centrelize all stages responsivly to the main board
@@ -29,8 +29,8 @@ public  class GameScreen implements Screen {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                menuStage.addEvent(x,y);
-                playMenuStage.addEvent(x,y);
+                menuStage.addEvent(x, y);
+                playMenuStage.addEvent(x, y);
                 return true;
             }
 
@@ -39,18 +39,19 @@ public  class GameScreen implements Screen {
 
     /**
      * initialiaze stages
+     *
      * @param cascadia
      */
     public GameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-       // getStages
+        // getStages
         mainBoardStage = new MainBoardStage(cascadia, this);
         combinationsStage = new CombinationsStage(cascadia, this);
         menuStage = new MenuStage(cascadia, this);
         ruleCardsStage = new RuleCardsStage(cascadia, this);
         playMenuStage = new PlayMenuStage(cascadia, this);
         playersBoardsStage = new PlayersBoardsStage(cascadia, this);
-        cascadiaLogoStage=new CascadiaLogoStage(cascadia);
+        cascadiaLogoStage = new CascadiaLogoStage(cascadia);
         addEvents();
     }
 
@@ -62,19 +63,25 @@ public  class GameScreen implements Screen {
 
     /**
      * draw stages
+     *
      * @param delta
      */
     @Override
     public void render(float delta) {
         ScreenUtils.clear(0, 0, 0.2f, 1);
         cascadia.batch.begin();
-        mainBoardStage.stage.draw();
-        combinationsStage.stage.draw();
-        menuStage.stage.draw();
-        ruleCardsStage.stage.draw();
-        playMenuStage.stage.draw();
-        playersBoardsStage.stage.draw();
-        cascadiaLogoStage.stage.draw();
+//        mainBoardStage.stage.draw();
+//        combinationsStage.stage.draw();
+//        menuStage.stage.draw();
+//        ruleCardsStage.stage.draw();
+//        playMenuStage.stage.draw();
+//        playersBoardsStage.stage.draw();
+//        cascadiaLogoStage.stage.draw();
+
+
+        //TODO
+
+        mainBoardStage.tmr.render();
         cascadia.batch.end();
     }
 
@@ -100,6 +107,7 @@ public  class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-
+        mainBoardStage.tmr.dispose();
+        mainBoardStage.mapTest.dispose();
     }
 }

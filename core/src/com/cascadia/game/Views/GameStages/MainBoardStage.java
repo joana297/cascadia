@@ -1,6 +1,11 @@
 package com.cascadia.game.Views.GameStages;
 
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTileSet;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.badlogic.gdx.maps.tiled.renderers.OrthoCachedTiledMapRenderer;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
@@ -12,6 +17,11 @@ public class MainBoardStage {
 
     Cascadia cascadia;
     GameScreen gameScreen;
+
+    //TODO
+    OrthographicCamera camera;
+    public OrthoCachedTiledMapRenderer tmr;
+    public TiledMap mapTest;
 
     public MainBoardStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
@@ -31,5 +41,19 @@ public class MainBoardStage {
         stage.getRoot().setPosition(gameScreen.boardX, gameScreen.boardY);
         stage.getRoot().setSize(gameScreen.boardWidth,gameScreen.boardHeight);
         stage.addActor(map);
+
+        //TODO
+
+        camera=new OrthographicCamera();
+        OrthographicCamera camera = new OrthographicCamera();
+        camera.setToOrtho(false,  gameScreen.boardWidth ,  gameScreen.boardHeight);
+
+        mapTest=new TmxMapLoader().load("CascadiaMap.tmx");
+        tmr=new OrthoCachedTiledMapRenderer(mapTest);
+
+        tmr.setView(camera);
+//        TiledMapTileSet tileset =  mapTest.getTileSets().getTileSet("tile2");
+
     }
+
 }
