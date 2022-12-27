@@ -1,6 +1,7 @@
 package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -17,7 +18,7 @@ public class GameScreen implements Screen {
     public int boardY;
 
     //Stages
-   public MainBoardStage mainBoardStage;
+    public MainBoardStage mainBoardStage;
     CombinationsStage combinationsStage;
     public MenuStage menuStage;
     RuleCardsStage ruleCardsStage;
@@ -31,11 +32,24 @@ public class GameScreen implements Screen {
             public boolean touchDown(int x, int y, int pointer, int button) {
                 menuStage.addEvent(x, y);
                 playMenuStage.addEvent(x, y);
-                combinationsStage.addEvent(x,y);
+                combinationsStage.addEvent(x, y);
+                return true;
+            }
+            @Override
+            public boolean keyTyped (char character){
+
+                if(character=='i')
+                {
+                    System.out.println(character);
+                    mainBoardStage.mainPlayer.zoomIN();
+                }
                 return true;
             }
 
+
         });
+
+
     }
 
     /**
@@ -58,12 +72,12 @@ public class GameScreen implements Screen {
         addEvents();
         addStartCard();
     }
-void addStartCard()
-{
-    for(int i=0;i<cascadia.players.length;i++){
-        cascadia.players[i].addStartCard();
+
+    void addStartCard() {
+        for (int i = 0; i < cascadia.players.length; i++) {
+            cascadia.players[i].addStartCard();
+        }
     }
-}
 
     @Override
     public void show() {
@@ -87,12 +101,12 @@ void addStartCard()
         ruleCardsStage.stage.draw();
         playMenuStage.stage.draw();
 
-        for (int i = 0; i < cascadia.players.length ; i++) {
-            if(!cascadia.players[i].isMain)
-            cascadia.players[i].board.render();
+        for (int i = 0; i < cascadia.players.length; i++) {
+            if (!cascadia.players[i].isMain)
+                cascadia.players[i].board.render();
         }
         cascadiaLogoStage.stage.draw();
-
+mainBoardStage.mainPlayer.camera.update();
 
         cascadia.batch.end();
     }

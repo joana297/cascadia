@@ -52,6 +52,7 @@ public class MainBoardStage {
         mainPlayer = getMainPlayer();
         mainPlayer.board=mainPlayer.getMap(x,y,width,height);
 
+
     }
 
     Player getMainPlayer() {
