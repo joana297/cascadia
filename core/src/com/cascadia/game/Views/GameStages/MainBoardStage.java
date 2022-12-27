@@ -28,7 +28,7 @@ public class MainBoardStage {
     //TODO
     public OrthographicCamera camera;
     public HexagonalTiledMapRenderer tmr;
-    public TiledMap map;
+
     int width, height, x, y;
     public Player mainPlayer;
 
@@ -43,6 +43,7 @@ public class MainBoardStage {
         y = gameScreen.boardY + (gameScreen.boardHeight / 2);
 
        createMainBoard();
+       setTile();
 
     }
 
@@ -63,8 +64,8 @@ public class MainBoardStage {
 
     private void setTile() {
 
-//        TiledMapTileLayer layer = (TiledMapTileLayer) map.getLayers().get(0);
-//        TiledMapTileLayer.Cell cell = layer.getCell(layer.getWidth() / 2, layer.getHeight() / 2);
+//        TiledMapTileLayer layer = (TiledMapTileLayer) mainPlayer.map.getLayers().get(0);
+//        TiledMapTileLayer.Cell cell = layer.getCell(0, 0);
 //
 //        cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
 //

@@ -31,6 +31,7 @@ public class GameScreen implements Screen {
             public boolean touchDown(int x, int y, int pointer, int button) {
                 menuStage.addEvent(x, y);
                 playMenuStage.addEvent(x, y);
+                combinationsStage.addEvent(x,y);
                 return true;
             }
 
@@ -113,6 +114,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         mainBoardStage.tmr.dispose();
-        mainBoardStage.map.dispose();
+        //mainBoardStage.map.dispose();
     }
 }

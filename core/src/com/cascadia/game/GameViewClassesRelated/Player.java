@@ -12,14 +12,16 @@ public class Player {
     public String name;
     public HexagonalTiledMapRenderer board;
     public boolean isMain;
+    public TiledMap map;
 
     public HexagonalTiledMapRenderer getMap(int x, int y, int width, int height) {
         OrthographicCamera camera = new OrthographicCamera();
         HexagonalTiledMapRenderer tmr;
         camera.setToOrtho(false, width, height);
         camera.position.set(x, y, 0);
+
         camera.update();
-        TiledMap map = new TmxMapLoader().load("CascadiaMap.tmx");
+         map = new TmxMapLoader().load("CascadiaMap.tmx");
         tmr = new HexagonalTiledMapRenderer(map);
         tmr.setView(camera);
         return tmr;
