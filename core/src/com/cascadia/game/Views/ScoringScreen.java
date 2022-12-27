@@ -46,12 +46,17 @@ public class ScoringScreen implements Screen {
         cascadia.batch.begin();
 
 
-        mainBoardStage.tmr.render();
+       mainBoardStage.mainPlayer.board.render();
         menuStage.stage.draw();
         ruleCardsStage.stage.draw();
         cascadiaLogoStage.stage.draw();
         nextPlayerStage.stage.draw();
         scoringTableStage.stage.draw();
+
+        for (int i = 0; i < cascadia.players.length ; i++) {
+            if(!cascadia.players[i].isMain)
+                cascadia.players[i].board.render();
+        }
         cascadia.batch.end();
     }
 
