@@ -98,7 +98,7 @@ public class MainMenuScreen implements Screen {
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0, 0, 0.2f, 1);
+       cascadia.setBackground();
         cascadia.batch.begin();
         menu.draw();
         cascadia.batch.end();

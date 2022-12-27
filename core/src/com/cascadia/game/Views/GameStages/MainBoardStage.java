@@ -15,7 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.GameViewClassesRelated.Player;
-import com.cascadia.game.GameViewClassesRelated.WildCard;
+//import com.cascadia.game.GameViewClassesRelated.WildCard;
 import com.cascadia.game.Views.GameScreen;
 
 public class MainBoardStage {

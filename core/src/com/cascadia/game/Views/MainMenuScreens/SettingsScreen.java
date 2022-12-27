@@ -45,7 +45,7 @@ public class SettingsScreen implements Screen {
 
     @Override
     public void render(float v) {
-        ScreenUtils.clear(0, 0, 0.2f, 1);
+        cascadia.setBackground();
         cascadia.batch.begin();
         stage.draw();
         cascadia.batch.end();
