@@ -17,6 +17,9 @@ public class CombinationsStage {
 
     int combinationHeight;
     int combinationWidth;
+     Image wildCard=new Image(new Texture("WildCard/tile.png"));
+     Image animalTile=new Image(new Texture("Animals/Bear/tile.png"));
+    Image[][] compinationNew=new Image[4][2];
 
 
     public CombinationsStage(Cascadia cascadia, GameScreen gameScreen) {
@@ -28,7 +31,7 @@ public class CombinationsStage {
         combinationWidth = 150;
         stage.getRoot().setPosition(gameScreen.boardX - combinationWidth - 10, gameScreen.boardY);
 
-        createCombination();
+        createCombinationNew();
 
 
     }
@@ -43,6 +46,24 @@ public class CombinationsStage {
             compination[i].setPosition(0,y);
             stage.addActor(compination[i]);
             y+=combinationHeight+10;
+        }
+    }
+    public void createCombinationNew()
+    {
+        int wildCardY=0;
+        int animalTileX=70;
+        for (int i=0;i<4;i++)
+        {
+            compinationNew[i][0]=new Image(new Texture("WildCard/tile.png"));
+            compinationNew[i][0].setPosition(0,wildCardY);
+            stage.addActor(compinationNew[i][0]);
+
+
+            compinationNew[i][1]=new Image(new Texture("Animals/Bear/tile.png"));
+            compinationNew[i][1].setSize(62,62);
+            compinationNew[i][1].setPosition(animalTileX,wildCardY);
+            stage.addActor(compinationNew[i][1]);
+            wildCardY+=combinationHeight+10;
         }
     }
 
