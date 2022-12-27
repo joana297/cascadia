@@ -73,13 +73,12 @@ public class GameScreen implements Screen {
         ScreenUtils.clear(0, 0, 0.2f, 1);
         cascadia.batch.begin();
        mainBoardStage.tmr.render();
-
         combinationsStage.stage.draw();
         menuStage.stage.draw();
         ruleCardsStage.stage.draw();
         playMenuStage.stage.draw();
 
-        playersBoardsStage.stage.draw();
+       // playersBoardsStage.stage.draw();
         playersBoardsStage.tmr.render();
 
         cascadiaLogoStage.stage.draw();

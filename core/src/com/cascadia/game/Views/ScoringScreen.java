@@ -49,7 +49,7 @@ public class ScoringScreen implements Screen {
         mainBoardStage.tmr.render();
         menuStage.stage.draw();
         ruleCardsStage.stage.draw();
-        playersBoardsStage.stage.draw();
+       // playersBoardsStage.stage.draw();
         cascadiaLogoStage.stage.draw();
         nextPlayerStage.stage.draw();
         scoringTableStage.stage.draw();
