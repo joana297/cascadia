@@ -23,11 +23,11 @@ public class ResumeGameScreen implements Screen {
 
     public void readJsonFile()
     {
-        ArrayList<String> list = json.fromJson(ArrayList.class,
-                Gdx.files.internal("SavedGames/games.json"));
-        for (String v : list) {
-            System.out.println(list);
-        }
+//        ArrayList<String> list = json.fromJson(ArrayList.class,
+//                Gdx.files.internal("SavedGames/games.json"));
+//        for (String v : list) {
+//            System.out.println(list);
+        //}
     }
     public ResumeGameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;

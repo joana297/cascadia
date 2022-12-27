@@ -13,7 +13,6 @@ public class IntroScreen implements Screen {
 
     public IntroScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-
     }
 
     @Override
@@ -26,9 +25,9 @@ public class IntroScreen implements Screen {
         cascadia.setBackground();
         cascadia.batch.begin();
         introTimeOut += Gdx.graphics.getDeltaTime();
-
-        cascadia.batch.draw(cascadia.cascadiaLogo, cascadia.CANVAS_WIDTH / 2 - cascadia.cascadiaLogo.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2-cascadia.cascadiaLogo.getHeight()/2);
+        cascadia.batch.draw(cascadia.cascadiaLogo, cascadia.CANVAS_WIDTH / 2 - cascadia.cascadiaLogo.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2 - cascadia.cascadiaLogo.getHeight() / 2);
         cascadia.batch.end();
+        //after 2 seconds go to Main Menu Screen
         if (introTimeOut > 2) {
 
             cascadia.setScreen(new MainMenuScreen(cascadia));
