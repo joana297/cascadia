@@ -19,18 +19,27 @@ public class SettingsScreen implements Screen {
         this.cascadia = cascadia;
         stage = new Stage(new ScreenViewport());
         stage.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2, cascadia.CANVAS_HEIGHT / 2);
+        createSettings();
+        createBackButton();
+        addEvent();
+    }
+
+    private void createSettings() {
+
+    }
+
+    private void createBackButton() {
         backButton = cascadia.createButton("back", stage);
         backButton.setPosition(0, 0);
-        addEvent();
     }
 
     private void addEvent() {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                if ((x <= stage.getRoot().getX() + backButton.getWidth()) && (x>=stage.getRoot().getX() )) {
-                    if((y<=stage.getRoot().getY())&&(y>=stage.getRoot().getY()-backButton.getHeight()))
-                    cascadia.setScreen(new MainMenuScreen(cascadia));
+                if ((x <= stage.getRoot().getX() + backButton.getWidth()) && (x >= stage.getRoot().getX())) {
+                    if ((y <= stage.getRoot().getY()) && (y >= stage.getRoot().getY() - backButton.getHeight()))
+                        cascadia.setScreen(new MainMenuScreen(cascadia));
                 }
                 dispose();
                 return true;
