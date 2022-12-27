@@ -20,7 +20,7 @@ public class Cascadia extends Game {
 
 
     public int CANVAS_HEIGHT, CANVAS_WIDTH;
-    Skin skin ;
+    public Skin skin ;
 
     public Player[] players;
     public char mode;

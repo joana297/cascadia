@@ -15,40 +15,42 @@ import com.cascadia.game.Views.MainMenuScreen;
 public class CreditsScreen implements Screen {
     final Cascadia cascadia;
     TextArea credits;
-
     Stage stage;
-
     TextButton backButton;
 
     public CreditsScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-        Skin mySkin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
+        createCredit();
+        createBackButton();
+        addEvent();
+    }
 
+    private void createCredit() {
         stage = new Stage(new ScreenViewport());
-
-
         credits = new TextArea("www.kosmos.de ist ein Internetauftritt der Franckh-Kosmos Verlags-GmbH & Co. KG\n" +
                 "Franckh-Kosmos Verlags-GmbH & Co. KG\n" +
                 "Pfizerstraße 5 - 7\n" +
                 "70184 Stuttgart\n" +
                 "Tel: 0711/2191-0\n" +
                 "Fax: 0711/2191-422\n" +
-                "E-Mail: info@kosmos.de", mySkin);
+                "E-Mail: info@kosmos.de", cascadia.skin);
         credits.setHeight(200);
         credits.setWidth(200);
         stage.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2 - credits.getWidth() / 2, cascadia.CANVAS_HEIGHT / 2);
         stage.addActor(credits);
+    }
+
+    private void createBackButton() {
         backButton = cascadia.createButton("Back", stage);
         backButton.setPosition(0, 0);
         credits.setPosition(0, backButton.getHeight() + 10);
-        addEvent();
     }
 
     private void addEvent() {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                if ((x <= stage.getRoot().getX() + backButton.getWidth()) && (x>=stage.getRoot().getX() )) {
+                if ((x <= stage.getRoot().getX() + backButton.getWidth()) && (x >= stage.getRoot().getX())) {
                     if ((y <= stage.getRoot().getY()) && (y >= stage.getRoot().getY() - backButton.getHeight()))
                         cascadia.setScreen(new MainMenuScreen(cascadia));
                 }
@@ -66,7 +68,6 @@ public class CreditsScreen implements Screen {
     @Override
     public void render(float delta) {
         cascadia.setBackground();
-
         cascadia.batch.begin();
         stage.draw();
         cascadia.batch.end();
