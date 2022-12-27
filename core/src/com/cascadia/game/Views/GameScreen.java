@@ -17,7 +17,7 @@ public class GameScreen implements Screen {
     public int boardY;
 
     //Stages
-    MainBoardStage mainBoardStage;
+   public MainBoardStage mainBoardStage;
     CombinationsStage combinationsStage;
     public MenuStage menuStage;
     RuleCardsStage ruleCardsStage;
@@ -56,8 +56,14 @@ public class GameScreen implements Screen {
         playersBoardsStage = new PlayersBoardsStage(cascadia, this);
         cascadiaLogoStage = new CascadiaLogoStage(cascadia);
         addEvents();
+        addStartCard();
     }
-
+void addStartCard()
+{
+    for(int i=0;i<cascadia.players.length;i++){
+        cascadia.players[i].addStartCard();
+    }
+}
 
     @Override
     public void show() {
