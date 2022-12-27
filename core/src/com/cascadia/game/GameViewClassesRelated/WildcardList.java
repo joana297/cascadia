@@ -63,110 +63,110 @@ public class WildcardList {
 
 
         //Desert Cards
-        wildcards.add(new Wildcard(1, desert, salmon, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(2, desert, salmon, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(3, desert, fox, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(4, desert, deer, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(5, desert, deer, true, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(1, desert, salmon, true, new Texture("tile11.png")));
+        wildcards.add(new Wildcard(2, desert, salmon, true, new Texture("tile14.png")));
+        wildcards.add(new Wildcard(3, desert, fox, true, new Texture("tile17.png")));
+        wildcards.add(new Wildcard(4, desert, deer, true, new Texture("tile61.png")));
+        wildcards.add(new Wildcard(5, desert, deer, true, new Texture("tile65.png")));
 
         //Forest Cards
-        wildcards.add(new Wildcard(6, forest, deer, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(7, forest, fox, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(8, forest, fox, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(9, forest, bear, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(10, forest, bear, true, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(6, forest, deer, true, new Texture("tile6.png")));
+        wildcards.add(new Wildcard(7, forest, fox, true, new Texture("tile25.png")));
+        wildcards.add(new Wildcard(8, forest, fox, true, new Texture("tile41.png")));
+        wildcards.add(new Wildcard(9, forest, bear, true, new Texture("tile63.png")));
+        wildcards.add(new Wildcard(10, forest, bear, true, new Texture("tile85.png")));
 
         //Mountain Cards
-        wildcards.add(new Wildcard(11, mountain, deer, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(12, mountain, deer, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(13, mountain, buzzard, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(14, mountain, buzzard, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(15, mountain, bear, true, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(11, mountain, deer, true, new Texture("tile15.png")));
+        wildcards.add(new Wildcard(12, mountain, deer, true, new Texture("tile56.png")));
+        wildcards.add(new Wildcard(13, mountain, buzzard, true, new Texture("tile20.png")));
+        wildcards.add(new Wildcard(14, mountain, buzzard, true, new Texture("tile78.png")));
+        wildcards.add(new Wildcard(15, mountain, bear, true, new Texture("tile12.png")));
 
         //River Cards
-        wildcards.add(new Wildcard(16, river, salmon, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(17, river, buzzard, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(18, river, buzzard, true, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(16, river, salmon, true, new Texture("tile34.png")));
+        wildcards.add(new Wildcard(17, river, buzzard, true, new Texture("tile67.png")));
+        wildcards.add(new Wildcard(18, river, buzzard, true, new Texture("tile74.png")));
         wildcards.add(new Wildcard(19, river, bear, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(20, river, bear, true, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(20, river, bear, true, new Texture("tile60.png")));
 
         //Wetland Cards
-        wildcards.add(new Wildcard(21, wetland, salmon, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(22, wetland, salmon, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(23, wetland, buzzard, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(24, wetland, fox, true, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(25, wetland, fox, true, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(21, wetland, salmon, true, new Texture("tile23.png")));
+        wildcards.add(new Wildcard(22, wetland, salmon, true, new Texture("tile84.png")));
+        wildcards.add(new Wildcard(23, wetland, buzzard, true, new Texture("tile66.png")));
+        wildcards.add(new Wildcard(24, wetland, fox, true, new Texture("tile4.png")));
+        wildcards.add(new Wildcard(25, wetland, fox, true, new Texture("tile48.png")));
 
         //Two Area Cards
-        wildcards.add(new Wildcard(26, desertRiver, bearFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(27, desertRiver, buzzardDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(28, desertRiver, buzzardFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(29, desertRiver, deerSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(30, desertRiver, bearBuzzardFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(31, desertRiver, bearFoxSalmon, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(26, desertRiver, bearFox, false, new Texture("tile80.png")));
+        wildcards.add(new Wildcard(27, desertRiver, buzzardDeer, false, new Texture("tile57.png")));
+        wildcards.add(new Wildcard(28, desertRiver, buzzardFox, false, new Texture("tile83.png")));
+        wildcards.add(new Wildcard(29, desertRiver, deerSalmon, false, new Texture("tile26.png")));
+        wildcards.add(new Wildcard(30, desertRiver, bearBuzzardFox, false, new Texture("tile32.png")));
+        wildcards.add(new Wildcard(31, desertRiver, bearFoxSalmon, false, new Texture("tile52.png")));
 
-        wildcards.add(new Wildcard(32, desertWetland, buzzardFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(33, desertWetland, buzzardSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(34, desertWetland, deerFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(35, desertWetland, deerSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(36, desertWetland, buzzardFoxSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(37, desertWetland, deerFoxSalmon, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(32, desertWetland, buzzardFox, false, new Texture("tile70.png")));
+        wildcards.add(new Wildcard(33, desertWetland, buzzardSalmon, false, new Texture("tile22.png")));
+        wildcards.add(new Wildcard(34, desertWetland, deerFox, false, new Texture("tile13.png")));
+        wildcards.add(new Wildcard(35, desertWetland, deerSalmon, false, new Texture("tile51.png")));
+        wildcards.add(new Wildcard(36, desertWetland, buzzardFoxSalmon, false, new Texture("tile40.png")));
+        wildcards.add(new Wildcard(37, desertWetland, deerFoxSalmon, false, new Texture("tile18.png")));
 
-        wildcards.add(new Wildcard(38, forestDesert, bearFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(39, forestDesert, bearDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(40, forestDesert, deerFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(41, forestDesert, deerSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(42, forestDesert, foxSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(43, forestDesert, deerFoxSalmon, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(38, forestDesert, bearFox, false, new Texture("tile68.png")));
+        wildcards.add(new Wildcard(39, forestDesert, bearDeer, false, new Texture("tile9.png")));
+        wildcards.add(new Wildcard(40, forestDesert, deerFox, false, new Texture("tile54.png")));
+        wildcards.add(new Wildcard(41, forestDesert, deerSalmon, false, new Texture("tile46.png")));
+        wildcards.add(new Wildcard(42, forestDesert, foxSalmon, false, new Texture("tile3.png")));
+        wildcards.add(new Wildcard(43, forestDesert, deerFoxSalmon, false, new Texture("tile62.png")));
 
-        wildcards.add(new Wildcard(44, forestRiver, bearDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(45, forestRiver, bearFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(46, forestRiver, bearSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(47, forestRiver, buzzardDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(48, forestRiver, foxSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(49, forestRiver, buzzardDeerFox, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(44, forestRiver, bearDeer, false, new Texture("tile5.png")));
+        wildcards.add(new Wildcard(45, forestRiver, bearFox, false, new Texture("tile30.png")));
+        wildcards.add(new Wildcard(46, forestRiver, bearSalmon, false, new Texture("tile71.png")));
+        wildcards.add(new Wildcard(47, forestRiver, buzzardDeer, false, new Texture("tile28.png")));
+        wildcards.add(new Wildcard(48, forestRiver, foxSalmon, false, new Texture("tile19.png")));
+        wildcards.add(new Wildcard(49, forestRiver, buzzardDeerFox, false, new Texture("tile2.png")));
 
-        wildcards.add(new Wildcard(50, forestWetland, bearFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(51, forestWetland, bearSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(52, forestWetland, buzzardDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(53, forestWetland, buzzardFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(54, forestWetland, deerSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(55, forestWetland, buzzardDeerSalmon, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(50, forestWetland, bearFox, false, new Texture("tile33.png")));
+        wildcards.add(new Wildcard(51, forestWetland, bearSalmon, false, new Texture("tile76.png")));
+        wildcards.add(new Wildcard(52, forestWetland, buzzardDeer, false, new Texture("tile55.png")));
+        wildcards.add(new Wildcard(53, forestWetland, buzzardFox, false, new Texture("tile7.png")));
+        wildcards.add(new Wildcard(54, forestWetland, deerSalmon, false, new Texture("tile64.png")));
+        wildcards.add(new Wildcard(55, forestWetland, buzzardDeerSalmon, false, new Texture("tile44.png")));
 
-        wildcards.add(new Wildcard(56, mountainForest, bearBuzzard, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(57, mountainForest, bearFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(58, mountainForest, buzzardDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(59, mountainForest, deerFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(60, mountainForest, bearBuzzardDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(61, mountainForest, bearDeerFox, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(56, mountainForest, bearBuzzard, false, new Texture("tile24.png")));
+        wildcards.add(new Wildcard(57, mountainForest, bearFox, false, new Texture("tile27.png")));
+        wildcards.add(new Wildcard(58, mountainForest, buzzardDeer, false, new Texture("tile38.png")));
+        wildcards.add(new Wildcard(59, mountainForest, deerFox, false, new Texture("tile37.png")));
+        wildcards.add(new Wildcard(60, mountainForest, bearBuzzardDeer, false, new Texture("tile49.png")));
+        wildcards.add(new Wildcard(61, mountainForest, bearDeerFox, false, new Texture("tile75.png")));
 
-        wildcards.add(new Wildcard(62, mountainDesert, bearSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(63, mountainDesert, buzzardDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(64, mountainDesert, buzzardFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(65, mountainDesert, deerSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(66, mountainDesert, bearDeerFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(67, mountainDesert, bearFoxSalmon, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(62, mountainDesert, bearSalmon, false, new Texture("tile59.png")));
+        wildcards.add(new Wildcard(63, mountainDesert, buzzardDeer, false, new Texture("tile79.png")));
+        wildcards.add(new Wildcard(64, mountainDesert, buzzardFox, false, new Texture("tile35.png")));
+        wildcards.add(new Wildcard(65, mountainDesert, deerSalmon, false, new Texture("tile77.png")));
+        wildcards.add(new Wildcard(66, mountainDesert, bearDeerFox, false, new Texture("tile31.png")));
+        wildcards.add(new Wildcard(67, mountainDesert, bearFoxSalmon, false, new Texture("tile39.png")));
 
-        wildcards.add(new Wildcard(68, mountainWetland, bearSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(69, mountainWetland, buzzardDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(70, mountainWetland, buzzardSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(71, mountainWetland, deerFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(72, mountainWetland, bearBuzzardFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(73, mountainWetland, bearDeerSalmon, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(68, mountainWetland, bearSalmon, false, new Texture("tile47.png")));
+        wildcards.add(new Wildcard(69, mountainWetland, buzzardDeer, false, new Texture("tile16.png")));
+        wildcards.add(new Wildcard(70, mountainWetland, buzzardSalmon, false, new Texture("tile36.png")));
+        wildcards.add(new Wildcard(71, mountainWetland, deerFox, false, new Texture("tile50.png")));
+        wildcards.add(new Wildcard(72, mountainWetland, bearBuzzardFox, false, new Texture("tile42.png")));
+        wildcards.add(new Wildcard(73, mountainWetland, bearDeerSalmon, false, new Texture("tile81.png")));
 
-        wildcards.add(new Wildcard(74, riverMountain, bearBuzzard, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(75, riverMountain, bearDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(76, riverMountain, bearSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(77, riverMountain, buzzardDeer, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(78, riverMountain, buzzardSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(79, riverMountain, bearBuzzardSalmon, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(74, riverMountain, bearBuzzard, false, new Texture("tile8.png")));
+        wildcards.add(new Wildcard(75, riverMountain, bearDeer, false, new Texture("tile10.png")));
+        wildcards.add(new Wildcard(76, riverMountain, bearSalmon, false, new Texture("tile73.png")));
+        wildcards.add(new Wildcard(77, riverMountain, buzzardDeer, false, new Texture("tile43.png")));
+        wildcards.add(new Wildcard(78, riverMountain, buzzardSalmon, false, new Texture("tile82.png")));
+        wildcards.add(new Wildcard(79, riverMountain, bearBuzzardSalmon, false, new Texture("tile45.png")));
 
-        wildcards.add(new Wildcard(80, wetlandRiver, bearBuzzard, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(81, wetlandRiver, bearSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(82, wetlandRiver, buzzardSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(83, wetlandRiver, buzzardFox, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(84, wetlandRiver, foxSalmon, false, new Texture("tile1.png")));
-        wildcards.add(new Wildcard(85, wetlandRiver, bearBuzzardSalmon, false, new Texture("tile1.png")));
+        wildcards.add(new Wildcard(80, wetlandRiver, bearBuzzard, false, new Texture("tile29.png")));
+        wildcards.add(new Wildcard(81, wetlandRiver, bearSalmon, false, new Texture("tile21.png")));
+        wildcards.add(new Wildcard(82, wetlandRiver, buzzardSalmon, false, new Texture("tile69.png")));
+        wildcards.add(new Wildcard(83, wetlandRiver, buzzardFox, false, new Texture("tile72.png")));
+        wildcards.add(new Wildcard(84, wetlandRiver, foxSalmon, false, new Texture("tile58.png")));
+        wildcards.add(new Wildcard(85, wetlandRiver, bearBuzzardSalmon, false, new Texture("tile53.png")));
 
         sort();
 
