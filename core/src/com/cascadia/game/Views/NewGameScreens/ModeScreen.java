@@ -71,11 +71,9 @@ public class ModeScreen implements Screen {
 
     ModeScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-
         stage = new Stage(new ScreenViewport());
         initializeVariables();
         addEvents();
-
     }
 
     @Override

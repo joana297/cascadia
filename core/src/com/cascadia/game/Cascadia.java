@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextArea;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.GameViewClassesRelated.Player;
@@ -51,10 +52,14 @@ public class Cascadia extends Game {
      * @return TextButton
      */
     public TextButton createButton(String label, Stage stage) {
-
-        TextButton button = new TextButton(label, skin);
-        stage.addActor(button);
-        return button;
+        TextButton textButton = new TextButton(label, skin);
+        stage.addActor(textButton);
+        return textButton;
+    }
+    public TextArea createTextArea(String label,Stage stage) {
+        TextArea textArea = new TextArea(label, skin);
+        stage.addActor(textArea);
+        return textArea;
     }
     public void setBackground()
     {
