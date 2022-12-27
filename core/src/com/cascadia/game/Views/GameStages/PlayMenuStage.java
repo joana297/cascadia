@@ -25,7 +25,7 @@ public class PlayMenuStage {
     public void createPlayMenu() {
 
         stage.getRoot().setSize(100, 100);
-        stage.getRoot().setPosition(gameScreen.boardX, gameScreen.boardY + gameScreen.boardHeight + 10);
+        stage.getRoot().setPosition(gameScreen.boardX, gameScreen.boardY + gameScreen.boardHeight + 90);
 
         tierAbgeben = cascadia.createButton("Tier Abgeben", stage);
         tierAbgeben.setPosition(0, 0);
