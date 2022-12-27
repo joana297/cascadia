@@ -49,7 +49,7 @@ public class MainBoardStage {
         tmr=new HexagonalTiledMapRenderer(map);
         tmr.setView(camera);
         TiledMapTileLayer layer = (TiledMapTileLayer) map.getLayers().get(0);
-        TiledMapTileLayer.Cell cell = layer.getCell(0, 0);
+        TiledMapTileLayer.Cell cell = layer.getCell(layer.getWidth()/2, layer.getHeight()/2);
 
         cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
 

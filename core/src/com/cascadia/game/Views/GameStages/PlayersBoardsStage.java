@@ -15,35 +15,52 @@ public class PlayersBoardsStage {
     Cascadia cascadia;
     GameScreen gameScreen;
 
-    public OrthographicCamera camera;
-    public HexagonalTiledMapRenderer tmr;
-    public TiledMap mapTest;
+    //public OrthographicCamera camera;
+    public HexagonalTiledMapRenderer playerBoard1;
+    public HexagonalTiledMapRenderer playerBoard2;
+    public HexagonalTiledMapRenderer playerBoard3;
+    public HexagonalTiledMapRenderer[] playersBoard;
+    public TiledMap map;
 
-    int playerBoardWidth,playerBoardHeight;
-    public PlayersBoardsStage(Cascadia cascadia, GameScreen gameScreen)
-    {
-        this.cascadia=cascadia;
-        this.gameScreen=gameScreen;
+    int playerBoardWidth, playerBoardHeight;
+    int x, y;
+
+    public PlayersBoardsStage(Cascadia cascadia, GameScreen gameScreen) {
+        this.cascadia = cascadia;
+        this.gameScreen = gameScreen;
         playerBoardWidth = (gameScreen.boardWidth - 20 / 3);
+        playerBoardWidth = ((playerBoardWidth * 4) * 3) + 20 * 4;
         playerBoardHeight = 5000;
-        getMap();
+        x = gameScreen.boardX + (gameScreen.boardWidth * 4) - playerBoardWidth / 8;
+        y = gameScreen.boardY + (gameScreen.boardHeight * 4) + playerBoardHeight / 8;
+//        playerBoard1=getMap();
+//        x -= playerBoardWidth/6 ;
+//        playerBoard2=getMap();
+//        x -= playerBoardWidth/6 ;
+//        playerBoard3=getMap();
+        setPlayersBoard();
 
     }
-
-    void getMap()
+    void setPlayersBoard()
     {
-         playerBoardWidth=((playerBoardWidth*4 )*3)+20*4;
+        playersBoard=new HexagonalTiledMapRenderer[cascadia.players.length-1];
+        for(int i=0;i<cascadia.players.length-1;i++)
+        {
+            playersBoard[i]=getMap();
+            x -= playerBoardWidth/6 ;
+        }
+    }
 
-        camera = new OrthographicCamera();
+    HexagonalTiledMapRenderer getMap() {
+        OrthographicCamera camera = new OrthographicCamera();
+         HexagonalTiledMapRenderer tmr;
         //I Unit (Viewport) =4Pixel
-
-        camera.setToOrtho(false, playerBoardWidth ,  playerBoardHeight);
-        camera.position.set(gameScreen.boardX+(gameScreen.boardWidth*4)-playerBoardWidth/8,gameScreen.boardY +(gameScreen.boardHeight*4)+playerBoardHeight/8,0);
+        camera.setToOrtho(false, playerBoardWidth, playerBoardHeight);
+        camera.position.set(x, y, 0);
         camera.update();
-
-        mapTest=new TmxMapLoader().load("CascadiaMap.tmx");
-        tmr=new HexagonalTiledMapRenderer(mapTest);
+        map = new TmxMapLoader().load("CascadiaMap.tmx");
+        tmr = new HexagonalTiledMapRenderer(map);
         tmr.setView(camera);
-
+        return tmr;
     }
 }
