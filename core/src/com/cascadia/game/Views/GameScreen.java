@@ -45,8 +45,8 @@ public class GameScreen implements Screen {
     public GameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
         // getStages
-        boardHeight=400;
-        boardWidth=700;
+        boardHeight = 400;
+        boardWidth = 700;
         mainBoardStage = new MainBoardStage(cascadia, this);
         combinationsStage = new CombinationsStage(cascadia, this);
         menuStage = new MenuStage(cascadia, this);
@@ -72,24 +72,16 @@ public class GameScreen implements Screen {
     public void render(float delta) {
         ScreenUtils.clear(0, 0, 0.2f, 1);
         cascadia.batch.begin();
-       mainBoardStage.tmr.render();
+        mainBoardStage.tmr.render();
         combinationsStage.stage.draw();
         menuStage.stage.draw();
         ruleCardsStage.stage.draw();
         playMenuStage.stage.draw();
 
-
-//        playersBoardsStage.playerBoard1.render();
-//        playersBoardsStage.playerBoard2.render();
-//        playersBoardsStage.playerBoard3.render();
-
-        for(int i=0;i<cascadia.players.length-1;i++)
-        {
-            playersBoardsStage.playersBoard[i].render();
+        for (int i = 0; i < cascadia.players.length - 1; i++) {
+            cascadia.players[i].board.render();
         }
         cascadiaLogoStage.stage.draw();
-
-
 
 
         cascadia.batch.end();

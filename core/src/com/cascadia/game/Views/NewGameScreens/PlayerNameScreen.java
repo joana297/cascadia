@@ -158,7 +158,7 @@ public class PlayerNameScreen implements Screen {
 
         for (int i = 0; i < players.length; i++) {
             cascadia.players[i]=new Player();
-            players[i].name = "mouna";
+            players[i].name = "Player "+ i;
             players[i].id = i+1;
         }
     }
