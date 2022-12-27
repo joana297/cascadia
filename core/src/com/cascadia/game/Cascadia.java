@@ -18,7 +18,7 @@ import com.cascadia.game.Views.IntroScreen;
 public class Cascadia extends Game {
     public SpriteBatch batch;
 
-    public BitmapFont font;
+
     public int CANVAS_HEIGHT, CANVAS_WIDTH;
     Skin skin ;
 
@@ -39,13 +39,27 @@ public class Cascadia extends Game {
         CANVAS_HEIGHT = Gdx.graphics.getHeight();
         CANVAS_WIDTH = Gdx.graphics.getWidth();
         batch = new SpriteBatch();
-        font = new BitmapFont(); // use libGDX's default Arial font
         cascadiaLogo=new Texture("cascadiaLogo.png");
         this.setScreen(new IntroScreen(this));
         skin = new Skin(Gdx.files.internal("skin/flat-earth/skin/flat-earth-ui.json"));
 
     }
+    /**
+     *
+     * @param label Text displayed in the view
+     * @param stage TextButton is attached to stage
+     * @return TextButton
+     */
+    public TextButton createButton(String label, Stage stage) {
 
+        TextButton button = new TextButton(label, skin);
+        stage.addActor(button);
+        return button;
+    }
+    public void setBackground()
+    {
+        ScreenUtils.clear(0, 0, 0.2f, 1);
+    }
     @Override
     public void render() {
         super.render();
@@ -54,8 +68,6 @@ public class Cascadia extends Game {
     @Override
     public void dispose() {
         batch.dispose();
-        font.dispose();
-
     }
 
 
@@ -74,22 +86,7 @@ public class Cascadia extends Game {
         super.resume();
     }
 
-    //Function most used
 
-    /**
-     *
-     * @param label Text displayed in the view
-     * @param stage TextButton is attached to stage
-     * @return TextButton
-     */
-    public TextButton createButton(String label, Stage stage) {
 
-        TextButton button = new TextButton(label, skin);
-        stage.addActor(button);
-        return button;
-    }
-    public void setBackground()
-    {
-        ScreenUtils.clear(0, 0, 0.2f, 1);
-    }
+
 }
