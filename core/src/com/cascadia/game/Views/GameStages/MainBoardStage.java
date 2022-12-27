@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Cell;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.GameViewClassesRelated.Player;
 import com.cascadia.game.GameViewClassesRelated.WildCard;
 import com.cascadia.game.Views.GameScreen;
 
@@ -24,36 +25,50 @@ public class MainBoardStage {
     GameScreen gameScreen;
 
 
-
     //TODO
     public OrthographicCamera camera;
     public HexagonalTiledMapRenderer tmr;
     public TiledMap map;
+    int width, height, x, y;
+    public Player mainPlayer;
 
     public MainBoardStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
         gameScreen.boardX = (cascadia.CANVAS_WIDTH / 2) - (gameScreen.boardWidth / 2);
         gameScreen.boardY = (cascadia.CANVAS_HEIGHT / 2) - (gameScreen.boardHeight / 2);
-        createBoard();
+        width = gameScreen.boardWidth * 4;
+        height = gameScreen.boardHeight * 4;
+        x = gameScreen.boardX + (gameScreen.boardWidth / 2) - 50;
+        y = gameScreen.boardY + (gameScreen.boardHeight / 2);
+
+       createMainBoard();
 
     }
 
-    private void createBoard() {
-        camera = new OrthographicCamera();
-        //I Unit (Viewport) =4Pixel
-        camera.setToOrtho(false,  gameScreen.boardWidth*4 ,  gameScreen.boardHeight*4);
-        camera.position.set(gameScreen.boardX+ (gameScreen.boardWidth / 2)-50,gameScreen.boardY + (gameScreen.boardHeight / 2),0);
-        camera.update();
-        map=new TmxMapLoader().load("CascadiaMap.tmx");
-        tmr=new HexagonalTiledMapRenderer(map);
-        tmr.setView(camera);
-        TiledMapTileLayer layer = (TiledMapTileLayer) map.getLayers().get(0);
-        TiledMapTileLayer.Cell cell = layer.getCell(layer.getWidth()/2, layer.getHeight()/2);
+    public void createMainBoard() {
 
-        cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
+        mainPlayer = getMainPlayer();
+        mainPlayer.board=mainPlayer.getMap(x,y,width,height);
 
-        System.out.println(layer.getName());
+    }
+
+    Player getMainPlayer() {
+        for (int i = 0; i < cascadia.players.length; i++) {
+            if (cascadia.players[i].isMain)
+                return cascadia.players[i];
+        }
+        return null;
+    }
+
+    private void setTile() {
+
+//        TiledMapTileLayer layer = (TiledMapTileLayer) map.getLayers().get(0);
+//        TiledMapTileLayer.Cell cell = layer.getCell(layer.getWidth() / 2, layer.getHeight() / 2);
+//
+//        cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
+//
+//        System.out.println(layer.getName());
     }
 
 }

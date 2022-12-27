@@ -160,7 +160,10 @@ public class PlayerNameScreen implements Screen {
             cascadia.players[i]=new Player();
             players[i].name = "Player "+ i;
             players[i].id = i+1;
+            players[i].isMain=false;
         }
+        players[0].isMain=true;
+
     }
 
 

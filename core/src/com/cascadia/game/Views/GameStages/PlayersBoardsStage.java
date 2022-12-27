@@ -33,10 +33,12 @@ public class PlayersBoardsStage {
     }
 
     void setPlayersBoard() {
-        for (int i = 0; i < cascadia.players.length - 1; i++) {
-            cascadia.players[i].board = cascadia.players[i].getMap(x, y, playerBoardWidth, playerBoardHeight);
-            // playersBoard[i]=getMap();
-            x -= playerBoardWidth / 6;
+        for (int i = 0; i < cascadia.players.length ; i++) {
+            if(!cascadia.players[i].isMain) {
+                cascadia.players[i].board = cascadia.players[i].getMap(x, y, playerBoardWidth, playerBoardHeight);
+                // playersBoard[i]=getMap();
+                x -= playerBoardWidth / 6;
+            }
         }
     }
 

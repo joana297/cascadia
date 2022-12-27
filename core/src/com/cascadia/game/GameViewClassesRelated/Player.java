@@ -11,6 +11,7 @@ public class Player {
     public int id;
     public String name;
     public HexagonalTiledMapRenderer board;
+    public boolean isMain;
 
     public HexagonalTiledMapRenderer getMap(int x, int y, int width, int height) {
         OrthographicCamera camera = new OrthographicCamera();
