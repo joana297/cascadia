@@ -6,7 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button;
 public class Board {
     int width,height;
     int posX,posY;
-    WildCard[] startCard=new WildCard[3];
+    Wildcard[] startCard=new Wildcard[3];
     Button buttonRotate;
     Button buttonSet;
     Button buttonCancel;
