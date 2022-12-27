@@ -36,7 +36,7 @@ public class PlayersBoardsStage {
 
         camera = new OrthographicCamera();
         //I Unit (Viewport) =4Pixel
-        System.out.println(gameScreen.boardY);
+
         camera.setToOrtho(false, playerBoardWidth ,  playerBoardHeight);
         camera.position.set(gameScreen.boardX+(gameScreen.boardWidth*4)-playerBoardWidth/8,gameScreen.boardY +(gameScreen.boardHeight*4)+playerBoardHeight/8,0);
         camera.update();

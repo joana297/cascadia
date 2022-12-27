@@ -112,6 +112,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         mainBoardStage.tmr.dispose();
-        mainBoardStage.mapTest.dispose();
+        mainBoardStage.map.dispose();
     }
 }
