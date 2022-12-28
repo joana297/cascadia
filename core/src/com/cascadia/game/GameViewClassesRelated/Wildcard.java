@@ -8,7 +8,7 @@ public class Wildcard {
     private Animals[] animals;
     private Animals animalOn;
     private boolean spike;
-    private Texture image;
+    public Texture image;
     private boolean counted = false;
 
     public Wildcard(int id, Areas[] areas, Animals[] animals, boolean spike, Texture image) {

@@ -16,6 +16,7 @@ public class MainBoardStage {
 
     //TODO
     public OrthographicCamera camera;
+
     public HexagonalTiledMapRenderer tmr;
 
     int mainBoardwidth, mainBoardheight, mainBoardX, mainBoardY;

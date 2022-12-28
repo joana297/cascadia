@@ -10,7 +10,6 @@ public class CascadiaLogoStage {
     Cascadia cascadia;
     public Stage stage=new Stage(new ScreenViewport());
     Image logo;
-
     public CascadiaLogoStage(Cascadia cascadia)
     {
         this.cascadia=cascadia;
