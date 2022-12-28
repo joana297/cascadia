@@ -14,67 +14,78 @@ import com.cascadia.game.Views.GameScreen;
 public class ModeScreen implements Screen {
     final Cascadia cascadia;
     Stage stage;
-    TextButton modeA;
-    TextButton modeB;
-    TextButton modeC;
-    TextButton modeD;
 
+    TextButton[] mode = new TextButton[4];
 
-    public void initializeVariables() {
+    //TODO give size t the buttons
+    int heigth = 42;
+    int width = 106;
+    int distanceBetweenElement = 10;
+
+    ModeScreen(Cascadia cascadia) {
+        this.cascadia = cascadia;
+        stage = new Stage(new ScreenViewport());
+        //center stage
         stage.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2, cascadia.CANVAS_HEIGHT / 2);
-        modeA = cascadia.createButton("Mode A",stage);
-        modeA.setPosition(0, modeA.getHeight() * 3 + 30);
-        modeB = cascadia.createButton("Mode B",stage);
-        modeB.setPosition(0, modeA.getHeight() * 2 + 20);
-        modeC = cascadia.createButton("Mode C",stage);
-        modeC.setPosition(0, modeA.getHeight() + 10);
-        modeD = cascadia.createButton("Mode D",stage);
-        modeD.setPosition(0, 0);
-
+        setModeArray();
+        addEvents();
     }
 
+    private void setModeArray() {
+        int positionY = heigth + distanceBetweenElement;
+        char modeCharacter = 'A';
+        positionY *= 3;
+        for (int i = 0; i < mode.length; i++) {
+            mode[i] = cascadia.createButton("Mode" + modeCharacter, stage);
+            System.out.println(mode[i].getWidth());
+            mode[i].setPosition(0, positionY);
+            positionY -= heigth + distanceBetweenElement;
+            modeCharacter++;
+        }
+    }
+
+    /**
+     * on mode click initialize cascadia.mode and go to GameScreen
+     */
     public void addEvents() {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                if((x>=stage.getRoot().getX())&&(x<=stage.getRoot().getX()+modeA.getWidth())) {
-                    if((y<=stage.getRoot().getY())&&(y>=stage.getRoot().getY()-modeD.getHeight())) {
-
-
-                        cascadia.mode='D';
+                int startX = (int) stage.getRoot().getX();
+                int endX = (int) (stage.getRoot().getX() + width);
+                int startY = (int) stage.getRoot().getY();
+                int endY = (int) (stage.getRoot().getY() - heigth);
+                if ((x >= startX) && (x <= endX)) {
+                    if ((y <= startY) && (y >= endY)) {
+                        cascadia.mode = 'D';
                         cascadia.setScreen(new GameScreen(cascadia));
-
                     }
-                    if((y<=stage.getRoot().getY()-modeD.getHeight()-10)&&(y>=stage.getRoot().getY()-modeD.getHeight()-10-modeC.getHeight())) {
-
-                        cascadia.mode='C';
+                    startY = endY - distanceBetweenElement;
+                    endY = startY - heigth;
+                    if ((y <= startY) && (y >= endY)) {
+                        cascadia.mode = 'C';
                         cascadia.setScreen(new GameScreen(cascadia));
-
                     }
-                    if((y<=stage.getRoot().getY()-modeD.getHeight()-modeC.getHeight()-20)&&(y>=stage.getRoot().getY()-modeD.getHeight()-modeC.getHeight()-20-modeB.getHeight())) {
-                        cascadia.mode='B';
-                        cascadia.setScreen(new GameScreen(cascadia ));
-
+                    startY = endY - distanceBetweenElement;
+                    endY = startY - heigth;
+                    if ((y <= startY) && (y >= endY)) {
+                        cascadia.mode = 'B';
+                        cascadia.setScreen(new GameScreen(cascadia));
                     }
-                    if((y<=stage.getRoot().getY()-modeD.getHeight()-modeC.getHeight()-modeB.getHeight()-30)&&(y>=stage.getRoot().getY()-modeD.getHeight()-modeC.getHeight()-modeB.getHeight()-30-modeA.getHeight())) {
-                        cascadia.mode='A';
-                         cascadia.setScreen(new GameScreen(cascadia));
-
+                    startY = endY - distanceBetweenElement;
+                    endY = startY - heigth;
+                    if ((y <= startY) && (y >= endY)) {
+                        cascadia.mode = 'A';
+                        cascadia.setScreen(new GameScreen(cascadia));
                     }
                 }
                 dispose();
-                return true; // return true to indicate the event was handled
+                return true;
             }
 
         });
     }
 
-    ModeScreen(Cascadia cascadia) {
-        this.cascadia = cascadia;
-        stage = new Stage(new ScreenViewport());
-        initializeVariables();
-        addEvents();
-    }
 
     @Override
     public void show() {
