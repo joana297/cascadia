@@ -1,7 +1,5 @@
 package com.cascadia.game.Views.GameStages;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
@@ -21,7 +19,7 @@ public class MenuStage {
     public MenuStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
-        stage.getRoot().setPosition(gameScreen.boardX + gameScreen.boardWidth + 20, cascadia.CANVAS_HEIGHT - 150);
+        stage.getRoot().setPosition(gameScreen.mainBoardX + gameScreen.mainBoardWidth + 20, cascadia.CANVAS_HEIGHT - 150);
         AddButtons();
 
     }

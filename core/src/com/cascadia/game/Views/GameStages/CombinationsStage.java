@@ -6,7 +6,6 @@ import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.GameScreen;
@@ -27,11 +26,11 @@ public class CombinationsStage {
         this.gameScreen = gameScreen;
 
         //heigth responsive to the main board (10 betwwen each combination
-        combinationHeight = (gameScreen.boardHeight - 30) / 4;
+        combinationHeight = (gameScreen.mainBoardHeight - 30) / 4;
 
         combinationHeight=62;
         combinationWidth = 62;
-        stage.getRoot().setPosition(gameScreen.boardX - combinationWidth*2 - 30, gameScreen.boardY);
+        stage.getRoot().setPosition(gameScreen.mainBoardX - combinationWidth*2 - 30, gameScreen.mainBoardY);
         createCombination();
 
     }
