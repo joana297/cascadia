@@ -17,8 +17,8 @@ public class ScoringTableStage {
         this.gameScreen=gameScreen;
         stage=new Stage(new ScreenViewport());
         Image scoringTable = new Image(new Texture("./scoringTable.png"));
-        scoringTable.setHeight(gameScreen.mainBoardHeight);
-        stage.getRoot().setPosition(gameScreen.mainBoardX - scoringTable.getWidth() - 10, gameScreen.mainBoardY);
+        scoringTable.setHeight(gameScreen.boardHeight);
+        stage.getRoot().setPosition(gameScreen.boardX - scoringTable.getWidth() - 10, gameScreen.boardY);
         stage.addActor(scoringTable);
     }
 }

@@ -19,7 +19,7 @@ public class MenuStage {
     public MenuStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
-        stage.getRoot().setPosition(gameScreen.mainBoardX + gameScreen.mainBoardWidth + 20, cascadia.CANVAS_HEIGHT - 150);
+        stage.getRoot().setPosition(gameScreen.boardX + gameScreen.boardWidth + 20, cascadia.CANVAS_HEIGHT - 150);
         AddButtons();
 
     }
