@@ -10,40 +10,41 @@ import com.cascadia.game.GameViewClassesRelated.Player;
 import com.cascadia.game.Views.GameScreen;
 
 public class MainBoardStage {
-    public Stage stage = new Stage(new ScreenViewport());
-
     Cascadia cascadia;
     GameScreen gameScreen;
-
+    public Stage stage = new Stage(new ScreenViewport());
 
     //TODO
     public OrthographicCamera camera;
     public HexagonalTiledMapRenderer tmr;
 
-    int width, height, x, y;
+    int mainBoardwidth, mainBoardheight, mainBoardX, mainBoardY;
     public Player mainPlayer;
 
     public MainBoardStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
+
+        //convert pixel to Vieport Unit
+        //1px = 4 Unit
+        this.mainBoardwidth = gameScreen.mainBoardWidth * 4;
+        this.mainBoardheight = gameScreen.mainBoardHeight * 4;
+
+        //Initialize mainBoard position
         gameScreen.mainBoardX = (cascadia.CANVAS_WIDTH / 2) - (gameScreen.mainBoardWidth / 2);
         gameScreen.mainBoardY = (cascadia.CANVAS_HEIGHT / 2) - (gameScreen.mainBoardHeight / 2);
-        width = gameScreen.mainBoardWidth * 4;
-        height = gameScreen.mainBoardHeight * 4;
-        x = gameScreen.mainBoardX + (gameScreen.mainBoardWidth / 2) - 50;
-        y = gameScreen.mainBoardY + (gameScreen.mainBoardHeight / 2);
-
-       createMainBoard();
-       setTile();
+        //because of the convertion from pixel to Viewport unit we have to reinitialize the mainBoard position
+        this.mainBoardX = gameScreen.mainBoardX + (gameScreen.mainBoardWidth / 2) - 50;
+        this.mainBoardY = gameScreen.mainBoardY + (gameScreen.mainBoardHeight / 2);
+        mainPlayer = getMainPlayer();
+        createMainBoard();
+        //TODO
+        setTile();
 
     }
 
     public void createMainBoard() {
-
-        mainPlayer = getMainPlayer();
-        mainPlayer.board=mainPlayer.getMap(x,y,width,height);
-
-
+        mainPlayer.board = mainPlayer.getMap(mainBoardX, mainBoardY, mainBoardwidth, mainBoardheight);
     }
 
     Player getMainPlayer() {

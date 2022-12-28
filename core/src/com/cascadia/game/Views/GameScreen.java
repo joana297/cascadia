@@ -82,11 +82,6 @@ public class GameScreen implements Screen {
         }
     }
 
-    @Override
-    public void show() {
-
-    }
-
     /**
      * draw stages
      *
@@ -111,7 +106,10 @@ public class GameScreen implements Screen {
         mainBoardStage.mainPlayer.camera.update();
         cascadia.batch.end();
     }
+    @Override
+    public void show() {
 
+    }
     @Override
     public void resize(int width, int height) {
 
