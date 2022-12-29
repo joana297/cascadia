@@ -4,12 +4,12 @@ import com.badlogic.gdx.graphics.Texture;
 
 public class Animal {
     private Animals type;
-    private Texture img;
+    public Texture image;
     private boolean counted = false;
 
-    public Animal(Animals type, Texture img) {
+    public Animal(Animals type, Texture image) {
         this.type = type;
-        this.img = img;
+        this.image = image;
     }
 
     public void setCounted(boolean counted) {

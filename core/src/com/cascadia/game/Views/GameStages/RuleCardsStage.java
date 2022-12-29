@@ -16,7 +16,6 @@ public class RuleCardsStage {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
         createRuleCard(cascadia.mode);
-
     }
     public void createRuleCard(char modus) {
 

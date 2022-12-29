@@ -11,15 +11,12 @@ public class Wildcard {
     public Texture image;
     private boolean counted = false;
 
-
-
     public Wildcard(int id, Areas[] areas, Animals[] animals, boolean spike, Texture image) {
         this.id = id;
         this.spike = spike;
         this.image = image;
         this.areas=areas;
         this.animals=animals;
-
     }
 
     public void setAnimal(Animals animal) {

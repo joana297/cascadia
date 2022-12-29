@@ -8,8 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.GameViewClassesRelated.Combination;
-import com.cascadia.game.GameViewClassesRelated.WildcardList;
+import com.cascadia.game.GameViewClassesRelated.*;
 import com.cascadia.game.Views.GameScreen;
 
 
@@ -44,14 +43,16 @@ public class CombinationsStage {
     void createCombination() {
         int wildCardY = 0;
         int animalTileX = 70;
+        Wildcard[] wildcards=combination.getWildcards();
+        Animal[] animals=combination.getAnimals();
         for (int i = 0; i < 4; i++) {
             //comination.wildcard
-            combinationImage[i][0] = new Image(combination.wildcards[i].image);
+            combinationImage[i][0] = new Image(wildcards[i].image);
                combinationImage[i][0].setSize(combinationWidth,combinationHeight);
                 combinationImage[i][0].setPosition(0, wildCardY);
                 stage.addActor(combinationImage[i][0]);
 
-                combinationImage[i][1] = new Image(new Texture("Animal/Bear/tile.png"));
+                combinationImage[i][1] = new Image(animals[i].image);
                 combinationImage[i][1].setSize(combinationWidth, combinationHeight);
                 combinationImage[i][1].setPosition(animalTileX, wildCardY);
                 stage.addActor(combinationImage[i][1]);
