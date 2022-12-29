@@ -2,30 +2,35 @@ package com.cascadia.game.GameViewClassesRelated;
 
 import com.badlogic.gdx.graphics.Texture;
 
-import java.io.File;
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
+import java.util.HashMap;
+
 
 public class Bag {
-    private AbstractMap<Animal, Integer> animalMap;
 
+    private HashMap<Animal, Integer> animalHashMap;
     public Bag(int amount) {
         createAnimals(amount);
     }
 
     private void createAnimals(int amount) {
-        /*animalMap = new AbstractMap<Animal, Integer>() {
-            @Override
-            public Set<Entry<Animal, Integer>> entrySet() {
-                return null;
-            }
-        };
-         */
+        animalHashMap = new HashMap<>();
+        for (Animals a : Animals.values()) {
+            animalHashMap.put(new Animal(a, new Texture("Animal/" + a + "/tile.png")), amount);
+        }
     }
 
-    public void getRandomAnimal() {
-
+    public Animal getRandomAnimal() {
+        int random = (int) ((animalHashMap.size()-1)*Math.random());
+        Animal an = null;
+        for (Animal a : animalHashMap.keySet()) {
+            if (a.getType() == Animals.values()[random] && animalHashMap.get(a) > 0) {
+                an = a;
+                int i = animalHashMap.get(a);
+                animalHashMap.replace(a, i, i--);
+            } else {
+                getRandomAnimal();
+            }
+        }
+        return an;
     }
 }

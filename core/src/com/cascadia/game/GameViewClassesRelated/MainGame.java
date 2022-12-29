@@ -5,7 +5,7 @@ public class MainGame {
     private Player currentPlayer;
     private Mode mode;
     private int spikes = 25;
-    private WildcardList wildcards;
+    private WildcardList wildcardList;
     //private StartcardList startcards;
     private Bag bag;
     private int counter = 0;
@@ -18,11 +18,11 @@ public class MainGame {
     public MainGame(Player[] players, Mode mode) {
         this.players = players;
         this.mode = mode;
-        this.wildcards = new WildcardList();
-        wildcards.sort();
+        this.wildcardList = new WildcardList();
+        wildcardList.sort();
         this.bag = new Bag(20);
         //combination = new Combination(wildcards, bag);
-        combination = new Combination(wildcards);
+        //combination = new Combination(wildcardList, bag);
     }
 
     //ToDo: implement missing methods
