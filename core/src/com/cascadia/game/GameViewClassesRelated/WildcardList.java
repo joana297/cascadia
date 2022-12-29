@@ -2,43 +2,47 @@ package com.cascadia.game.GameViewClassesRelated;
 
 import com.badlogic.gdx.graphics.Texture;
 
+
+import java.io.File;
 import java.util.ArrayList;
+import java.util.EnumSet;
 
 import static com.cascadia.game.GameViewClassesRelated.Animals.*;
-import static com.cascadia.game.GameViewClassesRelated.Areas.*;
+
 
 public class WildcardList {
     private ArrayList<Wildcard> wildcards;
 
-    public WildcardList() {
-        wildcards = new ArrayList<>();
-        //one Area
-        Areas[] desert = {DESERT, DESERT, DESERT, DESERT, DESERT, DESERT};
-        Areas[] forest = {FOREST, FOREST, FOREST, FOREST, FOREST, FOREST};
-        Areas[] mountain = {MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN};
-        Areas[] river = {RIVER, RIVER, RIVER, RIVER, RIVER, RIVER};
-        Areas[] wetland = {WETLAND, WETLAND, WETLAND, WETLAND, WETLAND, WETLAND};
+    private void setOneArea() {
+//        Areas[] desert = {DESERT, DESERT, DESERT, DESERT, DESERT, DESERT};
+//        Areas[] forest = {FOREST, FOREST, FOREST, FOREST, FOREST, FOREST};
+//        Areas[] mountain = {MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN, MOUNTAIN};
+//        Areas[] river = {RIVER, RIVER, RIVER, RIVER, RIVER, RIVER};
+//        Areas[] wetland = {WETLAND, WETLAND, WETLAND, WETLAND, WETLAND, WETLAND};
+    }
 
-        Areas[] desertRiver = {DESERT, DESERT, DESERT, RIVER, RIVER, RIVER};
-        Areas[] desertWetland = {DESERT, DESERT, DESERT, WETLAND, WETLAND, WETLAND};
-        Areas[] forestDesert = {FOREST, FOREST, FOREST, DESERT, DESERT, DESERT};
-        Areas[] forestRiver = {FOREST, FOREST, FOREST, RIVER, RIVER, RIVER};
-        Areas[] forestWetland = {FOREST, FOREST, FOREST, WETLAND, WETLAND, WETLAND};
-        Areas[] mountainForest = {MOUNTAIN, MOUNTAIN, MOUNTAIN, FOREST, FOREST, FOREST};
-        Areas[] mountainDesert = {MOUNTAIN, MOUNTAIN, MOUNTAIN, DESERT, DESERT, DESERT};
-        Areas[] mountainWetland = {MOUNTAIN, MOUNTAIN, MOUNTAIN, WETLAND, WETLAND, WETLAND};
-        Areas[] riverMountain = {RIVER, RIVER, RIVER, MOUNTAIN, MOUNTAIN, MOUNTAIN};
-        Areas[] wetlandRiver = {WETLAND, WETLAND, WETLAND, RIVER, RIVER, RIVER};
+    private void setTwoArea() {
+//        Areas[] desertRiver = {DESERT, DESERT, DESERT, RIVER, RIVER, RIVER};
+//        Areas[] desertWetland = {DESERT, DESERT, DESERT, WETLAND, WETLAND, WETLAND};
+//        Areas[] forestDesert = {FOREST, FOREST, FOREST, DESERT, DESERT, DESERT};
+//        Areas[] forestRiver = {FOREST, FOREST, FOREST, RIVER, RIVER, RIVER};
+//        Areas[] forestWetland = {FOREST, FOREST, FOREST, WETLAND, WETLAND, WETLAND};
+//        Areas[] mountainForest = {MOUNTAIN, MOUNTAIN, MOUNTAIN, FOREST, FOREST, FOREST};
+//        Areas[] mountainDesert = {MOUNTAIN, MOUNTAIN, MOUNTAIN, DESERT, DESERT, DESERT};
+//        Areas[] mountainWetland = {MOUNTAIN, MOUNTAIN, MOUNTAIN, WETLAND, WETLAND, WETLAND};
+//        Areas[] riverMountain = {RIVER, RIVER, RIVER, MOUNTAIN, MOUNTAIN, MOUNTAIN};
+//        Areas[] wetlandRiver = {WETLAND, WETLAND, WETLAND, RIVER, RIVER, RIVER};
+    }
 
-
-        //One Animal
+    private void setOneAnimal() {
         Animals[] bear = {BEAR};
         Animals[] buzzard = {BUZZARD};
         Animals[] deer = {DEER};
         Animals[] fox = {FOX};
         Animals[] salmon = {SALMON};
+    }
 
-        // Two Animals
+    private void setTwoAnimal() {
         Animals[] bearBuzzard = {BEAR, BUZZARD};
         Animals[] bearDeer = {BEAR, DEER};
         Animals[] bearFox = {BEAR, FOX};
@@ -49,8 +53,9 @@ public class WildcardList {
         Animals[] deerFox = {DEER, FOX};
         Animals[] deerSalmon = {DEER, SALMON};
         Animals[] foxSalmon = {FOX, SALMON};
+    }
 
-        //Three Animals
+    private void setThreeAnimals() {
         Animals[] bearBuzzardDeer = {BEAR, BUZZARD, DEER};
         Animals[] bearBuzzardFox = {BEAR, BUZZARD, FOX};
         Animals[] bearBuzzardSalmon = {BEAR, BUZZARD, SALMON};
@@ -61,15 +66,52 @@ public class WildcardList {
         Animals[] buzzardDeerSalmon = {BUZZARD, DEER, SALMON};
         Animals[] buzzardFoxSalmon = {BUZZARD, FOX, SALMON};
         Animals[] deerFoxSalmon = {DEER, FOX, SALMON};
+    }
 
+    public WildcardList() {
+        wildcards = new ArrayList<>();
 
+        setOneArea();
+
+        setTwoArea();
+
+        setOneAnimal();
+        setTwoAnimal();
+        setThreeAnimals();
+
+        setOneAreaWildCards();
+
+        //TODO
         //Desert Cards
-        wildcards.add(new Wildcard(1, desert, salmon, true, new Texture("WildCard/OneArea/tile11.png")));
-        wildcards.add(new Wildcard(2, desert, salmon, true, new Texture("tile14.png")));
-        wildcards.add(new Wildcard(3, desert, fox, true, new Texture("tile17.png")));
-        wildcards.add(new Wildcard(4, desert, deer, true, new Texture("tile61.png")));
-        wildcards.add(new Wildcard(5, desert, deer, true, new Texture("tile65.png")));
-//
+
+        // sort();
+
+    }
+
+    private void setOneAreaWildCards(){
+        int id=1;
+        for(Areas areas:Areas.values())
+        {
+            for(Animals animals:Animals.values()) {
+
+                   if( new File("./WildCard/OneArea/"+areas+"/"+animals+".png").isFile()) {
+                       wildcards.add(new Wildcard(id, areas, true, animals, true, new Texture("./WildCard/OneArea/" + areas + "/" + animals + ".png")));
+                       id++;
+                   }
+
+            }
+        }
+    }
+
+
+private void allWildCards(){
+        //Dessert
+//    wildcards.add(new Wildcard(1, Areas.DESERT, salmon, true, new Texture("WildCard/OneArea/tile11.png")));
+//    wildcards.add(new Wildcard(2, desert, salmon, true, new Texture("tile14.png")));
+//    wildcards.add(new Wildcard(3, desert, fox, true, new Texture("tile17.png")));
+//    wildcards.add(new Wildcard(4, desert, deer, true, new Texture("tile61.png")));
+//    wildcards.add(new Wildcard(5, desert, deer, true, new Texture("tile65.png")));
+
 //        //Forest Cards
 //        wildcards.add(new Wildcard(6, forest, deer, true, new Texture("tile6.png")));
 //        wildcards.add(new Wildcard(7, forest, fox, true, new Texture("tile25.png")));
@@ -167,12 +209,9 @@ public class WildcardList {
 //        wildcards.add(new Wildcard(82, wetlandRiver, buzzardSalmon, false, new Texture("tile69.png")));
 //        wildcards.add(new Wildcard(83, wetlandRiver, buzzardFox, false, new Texture("tile72.png")));
 //        wildcards.add(new Wildcard(84, wetlandRiver, foxSalmon, false, new Texture("tile58.png")));
-        wildcards.add(new Wildcard(85, wetlandRiver, bearBuzzardSalmon, false, new Texture("./WildCard/TwoAreas/WetlandRiver/tile53.png")));
+   // wildcards.add(new Wildcard(85, wetlandRiver, bearBuzzardSalmon, false, new Texture("./WildCard/TwoAreas/WetlandRiver/tile53.png")));
 
-        // sort();
-
-    }
-
+}
     private void sort() {
         ArrayList<Wildcard> temp = new ArrayList<Wildcard>();
         for (int i = 0; i < wildcards.size(); i++) {
