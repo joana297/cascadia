@@ -17,7 +17,7 @@ public class NextPlayerStage {
         this.gameScreen=gameScreen;
         stage=new Stage(new ScreenViewport());
         nextPlayerButton=cascadia.createButton("Next Player",stage);
-        stage.getRoot().setPosition(gameScreen.mainBoardX +gameScreen.mainBoardWidth -nextPlayerButton.getWidth(),gameScreen.mainBoardY +gameScreen.mainBoardHeight +90);
+        stage.getRoot().setPosition(gameScreen.boardX +gameScreen.boardWidth -nextPlayerButton.getWidth(),gameScreen.boardY +gameScreen.boardHeight +90);
 
     }
 }

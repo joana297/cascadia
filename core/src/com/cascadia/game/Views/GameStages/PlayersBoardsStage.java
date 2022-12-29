@@ -15,11 +15,11 @@ public class PlayersBoardsStage {
         this.gameScreen = gameScreen;
 
         //I Unit (Viewport) =4Pixel
-        playerBoardWidth = (gameScreen.mainBoardWidth - 20 / 3);
+        playerBoardWidth = (gameScreen.boardWidth - 20 / 3);
         playerBoardWidth = ((playerBoardWidth * 4) * 3) + 20 * 4;
         playerBoardHeight = 5000;
-        x = gameScreen.mainBoardX + (gameScreen.mainBoardWidth * 4) - playerBoardWidth / 8;
-        y = gameScreen.mainBoardY + (gameScreen.mainBoardHeight * 4) + playerBoardHeight / 8;
+        x = gameScreen.boardX + (gameScreen.boardWidth * 4) - playerBoardWidth / 8;
+        y = gameScreen.boardY + (gameScreen.boardHeight * 4) + playerBoardHeight / 8;
         setPlayersBoard();
 
     }
