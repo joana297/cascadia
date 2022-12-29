@@ -112,5 +112,5 @@ public class WildcardList {
     public int getSize() {
         return wildcards.size();
     }
-    //TODO add a function that return 4 wildCard
+
 }
