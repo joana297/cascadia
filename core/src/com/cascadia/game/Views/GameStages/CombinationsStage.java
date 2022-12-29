@@ -12,7 +12,7 @@ import com.cascadia.game.Cascadia;
 import com.cascadia.game.GameViewClassesRelated.Combination;
 import com.cascadia.game.GameViewClassesRelated.WildcardList;
 import com.cascadia.game.Views.GameScreen;
-import sun.awt.windows.WPrinterJob;
+
 
 public class CombinationsStage {
     Cascadia cascadia;
@@ -53,7 +53,7 @@ public class CombinationsStage {
                 compination[i][0].setPosition(0, wildCardY);
                 stage.addActor(compination[i][0]);
 
-                compination[i][1] = new Image(new Texture("Animals/Bear/tile.png"));
+                compination[i][1] = new Image(new Texture("Animal/Bear/tile.png"));
                 compination[i][1].setSize(combinationWidth, combinationHeight);
                 compination[i][1].setPosition(animalTileX, wildCardY);
                 stage.addActor(compination[i][1]);

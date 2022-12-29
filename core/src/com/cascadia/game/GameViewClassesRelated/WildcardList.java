@@ -14,31 +14,41 @@ public class WildcardList {
         createCardsTwoAreasTwoAnimals();
         createCardsTwoAreasThreeAnimals();
     }
-
     private void createCardsOneArea() {
+        Areas[] outputArea=new Areas[1];
+        Animals[] outputAnimal=new  Animals[1];
         for (Areas area : Areas.values()) {
             for (Animals animal : Animals.values()) {
+                outputArea[0]=area;
+                outputAnimal[0]=animal;
                 if (new File("Wildcard/OneArea/" + area + "/" + animal + ".png").isFile()) {
-                    wildcards.add(new Wildcard(id, createAreas(area), createAnimals(animal), true, new Texture("Wildcard/OneArea/" + area + "/" + animal + ".png")));
+                    wildcards.add(new Wildcard(id, outputArea, outputAnimal, true, new Texture("Wildcard/OneArea/" + area + "/" + animal + ".png")));
                     id++;
                 }
                 if (new File("Wildcard/OneArea/" + area + "/" + animal + "1.png").isFile()) {
-                    wildcards.add(new Wildcard(id, createAreas(area), createAnimals(animal), true, new Texture("Wildcard/OneArea/" + area + "/" + animal + "1.png")));
+
+                    wildcards.add(new Wildcard(id, outputArea, outputAnimal, true, new Texture("Wildcard/OneArea/" + area + "/" + animal + "1.png")));
                     id++;
                 }
             }
         }
     }
     private void createCardsTwoAreasTwoAnimals() {
+        Areas[] outputArea=new Areas[2];
+        Animals[] outputAnimal=new  Animals[2];
         for (Areas area : Areas.values()) {
             for (int i = 0; i < Areas.values().length; i++) {
                 String pathDir = "Wildcard/TwoAreas/" + area + "_" + Areas.values()[i] + "/";
                 if (new File(pathDir).isDirectory()) {
                     for (Animals animal : Animals.values()) {
                         for (int j = 0; j < Animals.values().length; j++) {
+                            outputArea[0]=area;
+                            outputAnimal[0]=animal;
+                            outputArea[1]=Areas.values()[i];
+                            outputAnimal[1]=Animals.values()[j];
                             String path = pathDir +  animal + "_" + Animals.values()[j] + ".png";
                             if (new File(path).isFile()) {
-                                wildcards.add(new Wildcard(id, createAreas(area, Areas.values()[i]), createAnimals(animal, Animals.values()[j]), false, new Texture(path)));
+                                wildcards.add(new Wildcard(id, outputArea, outputAnimal, false, new Texture(path)));
                                 id++;
                             }
                         }
@@ -48,6 +58,8 @@ public class WildcardList {
         }
     }
     private void createCardsTwoAreasThreeAnimals() {
+        Areas[] outputArea=new Areas[2];
+        Animals[] outputAnimal=new  Animals[3];
         for (Areas area : Areas.values()) {
             for (int i = 0; i < Areas.values().length; i++) {
                 String pathDir = "Wildcard/TwoAreas/" + area + "_" + Areas.values()[i] + "/";
@@ -55,9 +67,14 @@ public class WildcardList {
                     for (Animals animal : Animals.values()) {
                         for (int j = 0; j < Animals.values().length; j++) {
                             for (int k = 0; k < Animals.values().length; k++) {
+                                outputArea[0]=area;
+                                outputAnimal[0]=animal;
+                                outputArea[1]=Areas.values()[i];
+                                outputAnimal[1]=Animals.values()[j];
+                                outputAnimal[2]=Animals.values()[k];
                                 String path = pathDir +  animal + "_" + Animals.values()[j] + "_" + Animals.values()[k] + ".png";
                                 if (new File(path).isFile()) {
-                                    wildcards.add(new Wildcard(id, createAreas(area, Areas.values()[i]), createAnimals(animal, Animals.values()[j], Animals.values()[k]), false, new Texture(path)));
+                                    wildcards.add(new Wildcard(id, outputArea, outputAnimal, false, new Texture(path)));
                                     id++;
                                 }
                             }
@@ -67,36 +84,6 @@ public class WildcardList {
             }
         }
     }
-
-
-    private Areas[] createAreas(Areas a) {
-        Areas[] areas = new Areas[6];
-        for (int i = 0; i < 6; i++) {
-            areas[i] = a;
-        }
-        return areas;
-    }
-    private Areas[] createAreas(Areas a1, Areas a2) {
-        Areas[] areas = new Areas[6];
-        for (int i = 0; i < 3; i++) {
-            areas[i] = a1;
-        }
-        for (int i = 3; i < 6; i++) {
-            areas[i] = a2;
-        }
-        return areas;
-    }
-
-    private Animals[] createAnimals(Animals a) {
-        return new Animals[]{a};
-    }
-    private Animals[] createAnimals(Animals a1, Animals a2) {
-        return new Animals[]{a1, a2};
-    }
-    private Animals[] createAnimals(Animals a1, Animals a2, Animals a3) {
-        return new Animals[]{a1, a2, a3};
-    }
-
 
     public void sort() {
         //changes the order of the tiles in the list automatically after creating them

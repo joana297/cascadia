@@ -11,22 +11,15 @@ public class Wildcard {
     public Texture image;
     private boolean counted = false;
 
-    private boolean isOneArea;
-private void setArea(Areas areas){
-    this.areas= new Areas[]{areas, areas, areas, areas, areas, areas};
-}
-    private void setAreaAnimal(Animals animals){
-this.animals=new Animals[]{animals};
-    }
-    public Wildcard(int id, Areas areas,boolean isOneArea, Animals animals, boolean spike, Texture image) {
+
+
+    public Wildcard(int id, Areas[] areas, Animals[] animals, boolean spike, Texture image) {
         this.id = id;
-        if(isOneArea) {
-            setArea(areas);
-            setAreaAnimal(animals);
-        }
         this.spike = spike;
         this.image = image;
-        this.isOneArea=isOneArea;
+        this.areas=areas;
+        this.animals=animals;
+
     }
 
     public void setAnimal(Animals animal) {
