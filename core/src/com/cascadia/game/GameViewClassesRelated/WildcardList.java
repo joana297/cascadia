@@ -13,7 +13,6 @@ public class WildcardList {
         createCardsOneArea();
         createCardsTwoAreasTwoAnimals();
         createCardsTwoAreasThreeAnimals();
-        sort();
     }
     private void createCardsOneArea() {
         Areas[] outputArea=new Areas[1];
@@ -86,7 +85,8 @@ public class WildcardList {
         }
     }
 
-    //TODO check if the wildCard has been used
+    //TODO check if the wildCard has been used --> not necessary bc of method getWildcard()
+    //sort has to be public and called after creating the list bc if called in the constructor, tiles are sorted before all of them are created
     public void sort() {
         //changes the order of the tiles in the list automatically after creating them
         ArrayList<Wildcard> temp = wildcards;
@@ -105,7 +105,7 @@ public class WildcardList {
     }
     //return one random wildcard
     public Wildcard getWildcard() {
-        //change the list and get the last wild card of the list
+        //removes a card from the wildcardlist --> can't be used anymore in the list
         return wildcards.remove(wildcards.size() - 1);
     }
 
