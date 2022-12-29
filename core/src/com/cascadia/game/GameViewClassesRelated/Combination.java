@@ -20,16 +20,8 @@ public class Combination {
                 wildcards[i] = wildcardList.getWildcard();
             }
         }
-        /*
-        for (Animal a: animals) {
-            if (a = NULL) {
-                a = super.AnimalStack.getAnimal();
-            }
-        }*/
+
        // checkPop();
     }
 
-    public Wildcard getWildcard() {
-        return wildcards[1];
-    }
 }

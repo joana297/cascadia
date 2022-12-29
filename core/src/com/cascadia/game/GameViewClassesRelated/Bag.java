@@ -20,17 +20,21 @@ public class Bag {
     }
 
     public Animal getRandomAnimal() {
-        int random = (int) ((animalHashMap.size()-1)*Math.random());
+        /*int random = (int) ((animalHashMap.size()-1)*Math.random());
         Animal an = null;
         for (Animal a : animalHashMap.keySet()) {
-            if (a.getType() == Animals.values()[random] && animalHashMap.get(a) > 0) {
+            if ((a.getType() == Animals.values()[random]) && (animalHashMap.get(a) > 0)) {
                 an = a;
                 int i = animalHashMap.get(a);
-                animalHashMap.replace(a, i, i--);
+                i--;
+                animalHashMap.put(a, i);
+                //animalHashMap.replace(a, i--);
+                break;
             } else {
                 getRandomAnimal();
             }
         }
-        return an;
+        return an;*/
+        return new Animal(Animals.BEAR, new Texture("Animal/BEAR/tile.png"));
     }
 }
