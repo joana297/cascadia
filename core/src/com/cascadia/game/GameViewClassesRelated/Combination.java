@@ -1,16 +1,13 @@
 package com.cascadia.game.GameViewClassesRelated;
 
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.utils.Null;
-
-import java.util.ArrayList;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 
 public class Combination {
-    private WildcardList wildcardList;
-    private Bag bag;
-    public Wildcard[] wildcards = {null,null,null,null};
-    public Animal[] animals = {null,null,null,null};
-
+    private final WildcardList wildcardList;
+    private final Bag bag;
+    private Wildcard[] wildcards = {null,null,null,null};
+    private Animal[] animals = {null,null,null,null};
+    private Animal[] changeAnimals;
     private boolean overPop;
 
 
@@ -20,7 +17,7 @@ public class Combination {
         refill();
     }
 
-    private void refill() {
+    public void refill() {
         for (int i = 0; i < 4; i++) {
             if (wildcards[i] == null) {
                 wildcards[i] = wildcardList.getWildcard();
@@ -29,31 +26,7 @@ public class Combination {
                 animals[i] = bag.getRandomAnimal();
             }
         }
-
-       // checkPop();
-    }
-
-
-    private void removeAnimals(int selected, Animal[] sameAnimals) {
-        if (selected == 4) {
-            for (Animal a : animals) {
-                a = bag.getRandomAnimal();
-            }
-            for (Animal aSame : sameAnimals) {
-                bag.addAnimal(aSame);
-            }
-        } else if (selected == 3) {
-            for (Animal a : animals) {
-                for (Animal aSame : sameAnimals) {
-                    if (a == aSame) {
-                        a = bag.getRandomAnimal();
-                    }
-                }
-            }
-            for (Animal aSame : sameAnimals) {
-                bag.addAnimal(aSame);
-            }
-        }
+       checkPop();
     }
 
     private void checkPop() {
@@ -79,10 +52,30 @@ public class Combination {
         removeAnimals(equal, sameAnimals);
     }
 
-    public Wildcard[] getWildcards(){return wildcards;}
-    public Wildcard getWildcard() {
-        return wildcards[1];
+    public void removeAnimals(int selected, Animal[] sameAnimals) {
+        if (selected == 4) {
+            for (Animal a : animals) {
+                a = bag.getRandomAnimal();
+            }
+            for (Animal aSame : sameAnimals) {
+                bag.addAnimal(aSame);
+            }
+        } else if (selected == 3) {
+            this.changeAnimals = sameAnimals;
+            overPop = true;
+        }
     }
-//    public Animal[] getAnimals(){return animals;}
-//    public  Animal getAnimal(){return animals[1];}
+
+    public Wildcard[] getWildcards(){
+        return wildcards;
+    }
+    public Wildcard getWildcard(int i) {
+        return wildcards[i];
+    }
+    public Animal[] getAnimals(){
+        return animals;
+    }
+    public  Animal getAnimal(int i){
+        return animals[i];
+    }
 }

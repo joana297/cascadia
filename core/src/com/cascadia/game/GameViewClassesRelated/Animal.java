@@ -1,15 +1,21 @@
 package com.cascadia.game.GameViewClassesRelated;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
-public class Animal {
+public class Animal extends Actor {
     private Animals type;
-    public Texture image;
+    private Texture image;
     private boolean counted = false;
+    public ClickListener listener = new ClickListener();
+
+
 
     public Animal(Animals type, Texture image) {
         this.type = type;
         this.image = image;
+        this.addListener(listener);
     }
 
     public void setCounted(boolean counted) {

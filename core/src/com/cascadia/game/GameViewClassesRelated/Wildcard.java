@@ -1,10 +1,13 @@
 package com.cascadia.game.GameViewClassesRelated;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
 import java.awt.*;
 
-public class Wildcard {
+public class Wildcard extends Actor {
     private int id;
     private Areas[] areas;
     private Animals[] animals;
@@ -12,6 +15,7 @@ public class Wildcard {
     private boolean spike;
     private Texture img;
     private boolean counted = false;
+    public ClickListener listener = new ClickListener();
 
     public Wildcard(int id, Areas[] areas, Animals[] animals, boolean spike, Texture img) {
         this.id = id;
@@ -19,6 +23,7 @@ public class Wildcard {
         this.animals = animals;
         this.spike = spike;
         this.img = img;
+        this.addListener(listener);
     }
 
     private Areas[] createAreas(Areas[] a) {
