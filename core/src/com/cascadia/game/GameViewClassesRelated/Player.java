@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.TextureData;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
@@ -34,11 +35,15 @@ public class Player {
     }
 
     public void addStartCard() {
+
         TiledMapTileLayer layer = (TiledMapTileLayer) map.getLayers().get(0);
+
         TiledMapTileLayer.Cell cell = layer.getCell(layer.getWidth() / 2, layer.getHeight() / 2);
         cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
+
         TiledMapTileLayer.Cell cell2 = layer.getCell(layer.getWidth() / 2 - 1, layer.getHeight() / 2 - 1);
         cell2.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
+
         TiledMapTileLayer.Cell cell3 = layer.getCell(layer.getWidth() / 2 - 1, layer.getHeight() / 2);
         cell3.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
     }

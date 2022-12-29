@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 public class WildcardList {
     private ArrayList<Wildcard> wildcards;
-    private int id = 1;
+    private int id = 15;
 
     public WildcardList() {
         wildcards = new ArrayList<>();

@@ -10,6 +10,7 @@ import java.awt.*;
 public class Wildcard extends Actor {
     private int id;
     private Areas[] areas;
+    public Wildcard[] neighbours = {null,null,null,null,null,null};
     private Animals[] animals;
     private Animal animalOn = null;
     private boolean spike;
