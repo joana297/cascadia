@@ -6,7 +6,6 @@ import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.GameViewClassesRelated.Combination;
@@ -22,17 +21,15 @@ public class CombinationsStage {
     int combinationHeight;
     int combinationWidth;
 
-    Image[][] compination = new Image[4][2];
+    Image[][] combinationImage = new Image[4][2];
 
     Combination combination;
 
 
     public CombinationsStage(Cascadia cascadia, GameScreen gameScreen) {
-        this.combination = new Combination(new WildcardList());
-
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
-
+        this.combination = new Combination(new WildcardList());
         //heigth responsive to the main board (10 betwwen each combination
         combinationHeight = (gameScreen.boardHeight - 30) / 4;
 
@@ -48,15 +45,16 @@ public class CombinationsStage {
         int wildCardY = 0;
         int animalTileX = 70;
         for (int i = 0; i < 4; i++) {
-            compination[i][0] = new Image(combination.getWildcard().image);
-               compination[i][0].setSize(combinationWidth,combinationHeight);
-                compination[i][0].setPosition(0, wildCardY);
-                stage.addActor(compination[i][0]);
+            //comination.wildcard
+            combinationImage[i][0] = new Image(combination.wildcards[i].image);
+               combinationImage[i][0].setSize(combinationWidth,combinationHeight);
+                combinationImage[i][0].setPosition(0, wildCardY);
+                stage.addActor(combinationImage[i][0]);
 
-                compination[i][1] = new Image(new Texture("Animal/Bear/tile.png"));
-                compination[i][1].setSize(combinationWidth, combinationHeight);
-                compination[i][1].setPosition(animalTileX, wildCardY);
-                stage.addActor(compination[i][1]);
+                combinationImage[i][1] = new Image(new Texture("Animal/Bear/tile.png"));
+                combinationImage[i][1].setSize(combinationWidth, combinationHeight);
+                combinationImage[i][1].setPosition(animalTileX, wildCardY);
+                stage.addActor(combinationImage[i][1]);
                 wildCardY += combinationHeight + 10;
 
         }
@@ -69,12 +67,12 @@ public class CombinationsStage {
 
     void wildCardEvent(int x, int y) {
 
-            if((x>=stage.getRoot().getX())&&(x<=stage.getRoot().getX()+compination[0][0].getWidth()))
+            if((x>=stage.getRoot().getX())&&(x<=stage.getRoot().getX()+ combinationImage[0][0].getWidth()))
             {
                 y=y-123;
                 int combinationStartY= (int) stage.getRoot().getY();
                 int combinationEndY= (int) (stage.getRoot().getY()+combinationHeight);
-                for(int i= compination.length-1;i>=0;i--)
+                for(int i = combinationImage.length-1; i>=0; i--)
                 {
                     if((y>=combinationStartY)&&(y<=combinationEndY)) {
                         System.out.println("u clicked on a wild Card number "+i);
@@ -102,7 +100,7 @@ public class CombinationsStage {
                 y = y - 123;
                 int combinationStartY = (int) stage.getRoot().getY();
                 int combinationEndY = (int) (stage.getRoot().getY() + combinationHeight);
-                for(int i= compination.length-1;i>=0;i--)
+                for(int i = combinationImage.length-1; i>=0; i--)
                 {
                     if((y>=combinationStartY)&&(y<=combinationEndY)) {
                         System.out.println("u clicked on an animal "+i);

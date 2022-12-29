@@ -5,8 +5,8 @@ import com.badlogic.gdx.utils.Null;
 import java.util.ArrayList;
 
 public class Combination {
-    private Wildcard[] wildcards = {null,null,null,null};
-    private Animals[] animals = new Animals[4];
+    public Wildcard[] wildcards = {null,null,null,null};
+    public Animals[] animals = new Animals[4];
 
     private boolean overPop;
     //hier fehlen noch Bag und die Animals
