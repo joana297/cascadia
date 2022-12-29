@@ -2,23 +2,21 @@ package com.cascadia.game.GameViewClassesRelated;
 
 import com.badlogic.gdx.graphics.Texture;
 
-import java.awt.*;
-
 public class Wildcard {
     private int id;
     private Areas[] areas;
     private Animals[] animals;
     private Animals animalOn;
     private boolean spike;
-    private Texture img;
+    public Texture image;
     private boolean counted = false;
 
-    public Wildcard(int id, Areas[] areas, Animals[] animals, boolean spike, Texture img) {
+    public Wildcard(int id, Areas[] areas, Animals[] animals, boolean spike, Texture image) {
         this.id = id;
         this.areas = areas;
         this.animals = animals;
         this.spike = spike;
-        this.img = img;
+        this.image = image;
     }
 
     public void setAnimal(Animals animal) {
@@ -55,7 +53,4 @@ public class Wildcard {
         return id;
     }
 
-    public Texture getImg() {
-        return img;
-    }
 }

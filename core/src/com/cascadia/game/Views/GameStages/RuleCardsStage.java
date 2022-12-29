@@ -5,7 +5,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.GameViewClassesRelated.Animals;
 import com.cascadia.game.Views.GameScreen;
 
 public class RuleCardsStage {
@@ -23,11 +22,11 @@ public class RuleCardsStage {
 
         int width = 100;
         int height = (gameScreen.boardHeight) / 4;
-        Image bear = setModusCard(width, height, "BEAR", modus,stage);
-        Image elk = setModusCard(width, height, "DEER", modus,stage);
-        Image fox = setModusCard(width, height, "FOX", modus,stage);
-        Image hawk = setModusCard(width, height, "BUZZARD", modus,stage);
-        Image salmon = setModusCard(width, height, "SALMON", modus,stage);
+        Image bear = setModusCard(width, height, "Bear", modus,stage);
+        Image elk = setModusCard(width, height, "Elk", modus,stage);
+        Image fox = setModusCard(width, height, "Fox", modus,stage);
+        Image hawk = setModusCard(width, height, "Hawk", modus,stage);
+        Image salmon = setModusCard(width, height, "Salmon", modus,stage);
 
         bear.setPosition(0, 0);
         elk.setPosition(0, height + 5);
@@ -39,7 +38,7 @@ public class RuleCardsStage {
 
     }
     public Image setModusCard(int width, int height, String name, Character mode,Stage stage) {
-        Image img = new Image(new Texture("Animal/"+name+"/mode"+mode+"/RuleCardSmall.jpeg"));
+        Image img = new Image(new Texture("Animals/"+name+"/mode"+mode+"/RuleCardSmall.jpeg"));
         img.setSize(width, height);
         stage.addActor(img);
         return img;
