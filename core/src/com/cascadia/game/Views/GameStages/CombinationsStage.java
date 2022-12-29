@@ -50,7 +50,7 @@ public class CombinationsStage {
         int animalTileX = 70;
         for (int i = 0; i < 4; i++) {
             Wildcard w = wildcardList.getWildcard();
-            compination[i][0] = new Image(w.image);
+            compination[i][0] = new Image(w.getImg());
                compination[i][0].setSize(combinationWidth,combinationHeight);
                 compination[i][0].setPosition(0, wildCardY);
                 stage.addActor(compination[i][0]);
@@ -63,6 +63,7 @@ public class CombinationsStage {
                 wildCardY += combinationHeight + 10;
 
         }
+        System.out.println(wildcardList.getSize());
     }
 
     public void addEvent(int x, int y) {
