@@ -28,14 +28,14 @@ public class CombinationsStage {
     Combination combination;
 
 
-    public CombinationsStage(Cascadia cascadia, GameScreen gameScreen) {
+    public CombinationsStage(Cascadia cascadia, GameScreen gameScreen, Combination combination) {
         //TODO
         this.wildcardList = new WildcardList();
         this.bag = new Bag(20);
 
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
-        this.combination = new Combination(new WildcardList());
+        this.combination = combination;
         //heigth responsive to the main board (10 betwwen each combination
         combinationHeight = (gameScreen.boardHeight - 30) / 4;
 

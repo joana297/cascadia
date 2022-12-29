@@ -11,7 +11,6 @@ public class MainGame {
     private int counter = 0;
     private Areas[] areas;
     private Animals[] animals;
-
     private Combination combination;
 
 
@@ -19,10 +18,14 @@ public class MainGame {
         this.players = players;
         this.mode = mode;
         this.wildcardList = new WildcardList();
-        wildcardList.sort();
+        //wildcardList.sort();
         this.bag = new Bag(20);
-        //combination = new Combination(wildcards, bag);
-        //combination = new Combination(wildcardList, bag);
+        this.combination = new Combination(wildcardList, bag);
+    }
+
+
+    public Combination getCombination() {
+        return combination;
     }
 
     //ToDo: implement missing methods

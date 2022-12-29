@@ -37,4 +37,8 @@ public class Bag {
         return an;*/
         return new Animal(Animals.BEAR, new Texture("Animal/BEAR/tile.png"));
     }
+
+    public void addAnimal(Animal a) {
+
+    }
 }

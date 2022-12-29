@@ -15,12 +15,28 @@ public class Wildcard {
 
     public Wildcard(int id, Areas[] areas, Animals[] animals, boolean spike, Texture img) {
         this.id = id;
-        this.areas = areas;
+        this.areas = createAreas(areas);
         this.animals = animals;
         this.spike = spike;
         this.img = img;
     }
 
+    private Areas[] createAreas(Areas[] a) {
+        Areas[] areas = new Areas[6];
+        if (a.length == 1) {
+            for (int i = 0; i < 6; i++) {
+                areas[i] = a[0];
+            }
+        } else if (a.length == 2) {
+            for (int i = 0; i < 3; i++) {
+                areas[i] = a[0];
+            }
+            for (int i = 3; i < 6; i++) {
+                areas[i] = a[1];
+            }
+        }
+        return areas;
+    }
     public boolean setAnimal(Animal animal) {
         boolean b = false;
         for (Animals a : animals) {

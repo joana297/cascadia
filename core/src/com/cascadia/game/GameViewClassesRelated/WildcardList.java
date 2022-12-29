@@ -90,9 +90,9 @@ public class WildcardList {
     public void sort() {
         //changes the order of the tiles in the list automatically after creating them
         ArrayList<Wildcard> temp = wildcards;
-        wildcards = new ArrayList<>();
+        wildcards = new ArrayList<Wildcard>();
 
-        for (int i = 0; i < temp.size(); i++) {
+        for (int i = 0; i < 85; i++) {
             int index = (int) (85 * Math.random());
             for (Wildcard w : temp) {
                 if (w.getId() == index) {
