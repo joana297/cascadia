@@ -23,4 +23,8 @@ public class Animal {
     public Animals getType() {
         return type;
     }
+
+    public Texture getImg() {
+        return img;
+    }
 }

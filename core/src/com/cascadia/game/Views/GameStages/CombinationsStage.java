@@ -8,7 +8,8 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.GameViewClassesRelated.*;
+import com.cascadia.game.GameViewClassesRelated.Combination;
+import com.cascadia.game.GameViewClassesRelated.WildcardList;
 import com.cascadia.game.Views.GameScreen;
 
 
@@ -26,6 +27,10 @@ public class CombinationsStage {
 
 
     public CombinationsStage(Cascadia cascadia, GameScreen gameScreen) {
+        //TODO
+        this.wildcardList = new WildcardList();
+        this.bag = new Bag(20);
+
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
         this.combination = new Combination(new WildcardList());
@@ -43,19 +48,20 @@ public class CombinationsStage {
     void createCombination() {
         int wildCardY = 0;
         int animalTileX = 70;
-        Wildcard[] wildcards=combination.getWildcards();
-        Animal[] animals=combination.getAnimals();
         for (int i = 0; i < 4; i++) {
-            //comination.wildcard
-            combinationImage[i][0] = new Image(wildcards[i].image);
-               combinationImage[i][0].setSize(combinationWidth,combinationHeight);
-                combinationImage[i][0].setPosition(0, wildCardY);
-                stage.addActor(combinationImage[i][0]);
+           //TODO
+            Wildcard w = wildcardList.getWildcard();
+            compination[i][0] = new Image(w.image);
+               compination[i][0].setSize(combinationWidth,combinationHeight);
+                compination[i][0].setPosition(0, wildCardY);
+                stage.addActor(compination[i][0]);
 
-                combinationImage[i][1] = new Image(animals[i].image);
-                combinationImage[i][1].setSize(combinationWidth, combinationHeight);
-                combinationImage[i][1].setPosition(animalTileX, wildCardY);
-                stage.addActor(combinationImage[i][1]);
+                //TODO
+            Animal a = bag.getRandomAnimal();
+                compination[i][1] = new Image(a.getImg());
+                compination[i][1].setSize(combinationWidth, combinationHeight);
+                compination[i][1].setPosition(animalTileX, wildCardY);
+                stage.addActor(compination[i][1]);
                 wildCardY += combinationHeight + 10;
 
         }
