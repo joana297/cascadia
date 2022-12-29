@@ -25,6 +25,6 @@ public class Animal {
     }
 
     public Texture getImg() {
-        return img;
+        return image;
     }
 }
