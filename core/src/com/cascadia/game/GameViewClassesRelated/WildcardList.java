@@ -13,6 +13,7 @@ public class WildcardList {
         createCardsOneArea();
         createCardsTwoAreasTwoAnimals();
         createCardsTwoAreasThreeAnimals();
+        sort();
     }
     private void createCardsOneArea() {
         Areas[] outputArea=new Areas[1];
@@ -85,10 +86,11 @@ public class WildcardList {
         }
     }
 
+    //TODO check if the wildCard has been used
     public void sort() {
         //changes the order of the tiles in the list automatically after creating them
         ArrayList<Wildcard> temp = wildcards;
-        wildcards = new ArrayList<Wildcard>();
+        wildcards = new ArrayList<>();
 
         for (int i = 0; i < temp.size(); i++) {
             int index = (int) (85 * Math.random());
@@ -101,7 +103,7 @@ public class WildcardList {
             }
         }
     }
-
+    //return one random wildcard
     public Wildcard getWildcard() {
         //change the list and get the last wild card of the list
         return wildcards.remove(wildcards.size() - 1);
@@ -110,4 +112,5 @@ public class WildcardList {
     public int getSize() {
         return wildcards.size();
     }
+    //TODO add a function that return 4 wildCard
 }
