@@ -1,6 +1,9 @@
-package com.cascadia.game.GameViewClassesRelated;
+package com.cascadia.game.Controllers.GameLogic;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.cascadia.game.Controllers.GameLogic.Wildcard;
+import com.cascadia.game.Enum.AnimalsEnum;
+import com.cascadia.game.Enum.AreasEnum;
 
 import java.io.File;
 
@@ -27,11 +30,11 @@ public class Startcard {
 
     private Wildcard createCardOne(String pathDir) {
         Wildcard wildcard = null;
-        Areas[] outputArea = new Areas[1];
-        Animals[] outputAnimal = new Animals[1];
+        AreasEnum[] outputArea = new AreasEnum[1];
+        AnimalsEnum[] outputAnimal = new AnimalsEnum[1];
 
-        for (Areas area : Areas.values()) {
-            for (Animals animal : Animals.values()) {
+        for (AreasEnum area : AreasEnum.values()) {
+            for (AnimalsEnum animal : AnimalsEnum.values()) {
                 String path = pathDir + 1 + "_" + area + "_" + animal + ".png";
                 if (new File(path).isFile()) {
                     outputArea[0] = area;
@@ -47,18 +50,18 @@ public class Startcard {
     private Wildcard createCardTwo(String pathDir) {
         Wildcard wildcard = null;
 
-        Areas[] outputArea = new Areas[2];
-        Animals[] outputAnimal = new  Animals[2];
+        AreasEnum[] outputArea = new AreasEnum[2];
+        AnimalsEnum[] outputAnimal = new  AnimalsEnum[2];
 
-        for (Areas area : Areas.values()) {
-            for (int i = 0; i < Areas.values().length; i++) {
-                for (Animals animal : Animals.values()) {
-                    for (int j = 0; j < Animals.values().length; j++) {
+        for (AreasEnum area : AreasEnum.values()) {
+            for (int i = 0; i < AreasEnum.values().length; i++) {
+                for (AnimalsEnum animal : AnimalsEnum.values()) {
+                    for (int j = 0; j < AnimalsEnum.values().length; j++) {
                         outputArea[0] = area;
-                        outputArea[1] = Areas.values()[i];
+                        outputArea[1] = AreasEnum.values()[i];
 
                         outputAnimal[0] = animal;
-                        outputAnimal[1] = Animals.values()[j];
+                        outputAnimal[1] = AnimalsEnum.values()[j];
 
                         String path = pathDir + 3 + "_" + outputArea[0] + outputArea[1] + "_" + outputAnimal[0] + outputAnimal[1] + ".png";
                         if (new File(path).isFile()) {
@@ -78,21 +81,21 @@ public class Startcard {
     private Wildcard createCardThree(String pathDir) {
         Wildcard wildcard = null;
 
-        Areas[] outputArea = new Areas[2];
-        Animals[] outputAnimal = new  Animals[3];
+        AreasEnum[] outputArea = new AreasEnum[2];
+        AnimalsEnum[] outputAnimal = new  AnimalsEnum[3];
 
-        for (Areas area : Areas.values()) {
-            for (int i = 0; i < Areas.values().length; i++) {
+        for (AreasEnum area : AreasEnum.values()) {
+            for (int i = 0; i < AreasEnum.values().length; i++) {
 
-                for (Animals animal : Animals.values()) {
-                    for (int j = 0; j < Animals.values().length; j++) {
-                        for (int k = 0; k < Animals.values().length; k++) {
+                for (AnimalsEnum animal : AnimalsEnum.values()) {
+                    for (int j = 0; j < AnimalsEnum.values().length; j++) {
+                        for (int k = 0; k < AnimalsEnum.values().length; k++) {
                             outputArea[0] = area;
-                            outputArea[1] = Areas.values()[i];
+                            outputArea[1] = AreasEnum.values()[i];
 
                             outputAnimal[0] = animal;
-                            outputAnimal[1] = Animals.values()[j];
-                            outputAnimal[2] = Animals.values()[k];
+                            outputAnimal[1] = AnimalsEnum.values()[j];
+                            outputAnimal[2] = AnimalsEnum.values()[k];
 
                             String path = pathDir + 2 + "_" + outputArea[0] + outputArea[1] + "_" + outputAnimal[0] + outputAnimal[1] + outputAnimal[2] + ".png";
                             if (new File(path).isFile()) {

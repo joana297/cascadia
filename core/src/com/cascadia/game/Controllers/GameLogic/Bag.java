@@ -22,7 +22,7 @@ public class Bag {
 
     public Animal getRandomAnimal() {
         int random = (int) ((animalHashMap.size()-1)*Math.random());
-        Animals animalType = Animals.values()[random];
+        AnimalsEnum animalType = AnimalsEnum.values()[random];
         Animal animal = null;
 
         for (Animal a : animalHashMap.keySet()) {

@@ -18,8 +18,8 @@ import com.cascadia.game.Views.GameScreen;
 public class CombinationsStage extends InputAdapter {
     Cascadia cascadia;
     GameScreen gameScreen;
-    private final WildcardList wildcardList;
-    private final Bag bag;
+    private final WildcardList wildcardList=new WildcardList();
+    private final Bag bag=new Bag(20);
 
 
     public Stage stage = new Stage(new ScreenViewport());

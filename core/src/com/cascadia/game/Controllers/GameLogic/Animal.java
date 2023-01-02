@@ -8,7 +8,7 @@ import com.cascadia.game.Enum.AnimalsEnum;
 public class Animal extends Actor {
     private AnimalsEnum type;
     public Texture image;
-    private Animals type;
+
     private boolean counted = false;
     public ClickListener listener = new ClickListener();
 

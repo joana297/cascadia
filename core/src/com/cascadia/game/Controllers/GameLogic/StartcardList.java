@@ -1,4 +1,4 @@
-package com.cascadia.game.GameViewClassesRelated;
+package com.cascadia.game.Controllers.GameLogic;
 
 import com.badlogic.gdx.graphics.Texture;
 import java.io.File;

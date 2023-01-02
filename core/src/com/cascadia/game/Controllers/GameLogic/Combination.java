@@ -5,12 +5,10 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 
 public class Combination {
     public Wildcard[] wildcards = {null,null,null,null};
-    public AnimalsEnum[] animals = new AnimalsEnum[4];
+    public Animal[] animals = {null,null,null,null};
 
     private final WildcardList wildcardList;
     private final Bag bag;
-    private Wildcard[] wildcards = {null,null,null,null};
-    private Animal[] animals = {null,null,null,null};
     private Animal[] changeAnimals;
     private boolean overPop;
 

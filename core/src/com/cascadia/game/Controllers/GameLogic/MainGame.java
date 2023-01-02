@@ -4,7 +4,7 @@ import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Enum.AreasEnum;
 import com.cascadia.game.Enum.ModeEnum;
 
-public class Game {
+public class MainGame {
     private Player[] players;
     private Player currentPlayer;
     private ModeEnum mode;
@@ -19,7 +19,7 @@ public class Game {
     private Combination combination;
 
 
-    public Game(Player[] players, ModeEnum mode) {
+    public MainGame(Player[] players, ModeEnum mode) {
         this.players = players;
         this.mode = mode;
         this.wildcardList = new WildcardList();

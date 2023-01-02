@@ -31,8 +31,8 @@ public class Wildcard extends Actor {
         this.addListener(listener);
     }
 
-    private Areas[] createAreas(Areas[] a) {
-        Areas[] areas = new Areas[6];
+    private AreasEnum[] createAreas(AreasEnum[] a) {
+        AreasEnum[] areas = new AreasEnum[6];
         if (a.length == 1) {
             for (int i = 0; i < 6; i++) {
                 areas[i] = a[0];
