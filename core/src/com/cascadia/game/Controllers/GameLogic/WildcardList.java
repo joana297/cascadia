@@ -9,13 +9,15 @@ import java.util.ArrayList;
 
 public class WildcardList {
     private ArrayList<Wildcard> wildcards;
-    private int id = 1;
+    private int id = 15;
 
     public WildcardList() {
         wildcards = new ArrayList<>();
         createCardsOneArea();
         createCardsTwoAreasTwoAnimals();
         createCardsTwoAreasThreeAnimals();
+
+        sort();
     }
     private void createCardsOneArea() {
         AreasEnum[] outputArea=new AreasEnum[1];
@@ -89,22 +91,15 @@ public class WildcardList {
     }
 
     //TODO check if the wildCard has been used --> not necessary bc of method getWildcard()
-    //sort has to be public and called after creating the list bc if called in the constructor, tiles are sorted before all of them are created
-    public void sort() {
+    private void sort() {
         //changes the order of the tiles in the list automatically after creating them
-        ArrayList<Wildcard> temp = wildcards;
-        wildcards = new ArrayList<>();
-
-        for (int i = 0; i < temp.size(); i++) {
-            int index = (int) (85 * Math.random());
-            for (Wildcard w : temp) {
-                if (w.getId() == index) {
-                    wildcards.add(w);
-                    temp.remove(w);
-                    break;
-                }
-            }
+        ArrayList<Wildcard> temp = new ArrayList<Wildcard>();
+        while (wildcards.size() > 0) {
+            int index = (int) ((wildcards.size()-1) * Math.random());
+            temp.add(wildcards.get(index));
+            wildcards.remove(index);
         }
+        this.wildcards = temp;
     }
     //return one random wildcard
     public Wildcard getWildcard() {
@@ -112,8 +107,5 @@ public class WildcardList {
         return wildcards.remove(wildcards.size() - 1);
     }
 
-    public int getSize() {
-        return wildcards.size();
-    }
 
 }

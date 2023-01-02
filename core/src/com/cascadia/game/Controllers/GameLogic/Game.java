@@ -10,7 +10,7 @@ public class Game {
     private ModeEnum mode;
     private int spikes = 25;
     private WildcardList wildcardList;
-    //private StartcardList startcards;
+    private StartcardList startcards;
     private Bag bag;
     private int counter = 0;
     private AreasEnum[] areas;
@@ -23,10 +23,18 @@ public class Game {
         this.players = players;
         this.mode = mode;
         this.wildcardList = new WildcardList();
-        wildcardList.sort();
+        this.startcards = new StartcardList();
         this.bag = new Bag(20);
-        //combination = new Combination(wildcards, bag);
-        //combination = new Combination(wildcardList, bag);
+        this.combination = new Combination(wildcardList, bag);
+    }
+
+
+    public Combination getCombination() {
+        return combination;
+    }
+
+    public StartcardList getStartcards() {
+        return startcards;
     }
 
     //ToDo: implement missing methods

@@ -3,24 +3,50 @@ package com.cascadia.game.Controllers.GameLogic;
 import com.badlogic.gdx.graphics.Texture;
 import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Enum.AreasEnum;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
-public class Wildcard {
+import java.awt.*;
+
+public class Wildcard extends Actor {
     private int id;
     private AreasEnum[] areas;
     private AnimalsEnum[] animals;
+
+    public Wildcard[] neighbours = {null,null,null,null,null,null};
+
     private Animal animalOn = null;
     private boolean spike;
     private Texture img;
     private boolean counted = false;
+    public ClickListener listener = new ClickListener();
 
     public Wildcard(int id, AreasEnum[] areas, AnimalsEnum[] animals, boolean spike, Texture img) {
         this.id = id;
-        this.areas = areas;
+        this.areas = createAreas(areas);
         this.animals = animals;
         this.spike = spike;
         this.img = img;
+        this.addListener(listener);
     }
 
+    private Areas[] createAreas(Areas[] a) {
+        Areas[] areas = new Areas[6];
+        if (a.length == 1) {
+            for (int i = 0; i < 6; i++) {
+                areas[i] = a[0];
+            }
+        } else if (a.length == 2) {
+            for (int i = 0; i < 3; i++) {
+                areas[i] = a[0];
+            }
+            for (int i = 3; i < 6; i++) {
+                areas[i] = a[1];
+            }
+        }
+        return areas;
+    }
     public boolean setAnimal(Animal animal) {
         boolean b = false;
         for (AnimalsEnum a : animals) {

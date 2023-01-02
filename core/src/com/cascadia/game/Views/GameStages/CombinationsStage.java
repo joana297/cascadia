@@ -1,18 +1,21 @@
 package com.cascadia.game.Views.GameStages;
 
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.*;
 import com.cascadia.game.Views.GameScreen;
 
 
-public class CombinationsStage {
+public class CombinationsStage extends InputAdapter {
     Cascadia cascadia;
     GameScreen gameScreen;
     private final WildcardList wildcardList;
@@ -25,51 +28,49 @@ public class CombinationsStage {
     int combinationWidth;
 
     Image[][] combinationImage = new Image[4][2];
-
     Combination combination;
 
 
-    public CombinationsStage(Cascadia cascadia, GameScreen gameScreen) {
+    public CombinationsStage(Cascadia cascadia, GameScreen gameScreen, Combination combination) {
         //TODO
-        this.wildcardList = new WildcardList();
-        this.bag = new Bag(20);
-
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
-        this.combination = new Combination(new WildcardList());
-        //heigth responsive to the main board (10 betwwen each combination
+        this.combination = combination;
+
+        //heigth responsive to the main board (10 between each combination
         combinationHeight = (gameScreen.boardHeight - 30) / 4;
 
-        combinationHeight = 62;
-        combinationWidth = 62;
-        stage.getRoot().setPosition(gameScreen.boardX - combinationWidth * 2 - 30, gameScreen.boardY);
-        createCombination();
 
+        combinationHeight = 92; //62
+        combinationWidth = 80; //62
+        stage.getRoot().setPosition(gameScreen.boardX - combinationWidth * 2 - 30, gameScreen.boardY);
+
+        createCombination();
     }
 
 
     void createCombination() {
         int wildCardY = 0;
-        int animalTileX = 70;
+        int animalTileX = 100; //70
         for (int i = 0; i < 4; i++) {
             //TODO
-            Wildcard w = wildcardList.getWildcard();
-            combinationImage[i][0] = new Image(w.getImg());
-            combinationImage[i][0].setSize(combinationWidth, combinationHeight);
+            combinationImage[i][0] = new Image(combination.getWildcard(i).getImg());
+            combinationImage[i][0].setSize(80, 91);
+            //combinationImage[i][0].setSize(combinationWidth, combinationHeight);
             combinationImage[i][0].setPosition(0, wildCardY);
             stage.addActor(combinationImage[i][0]);
 
             //TODO
-            Animal a = bag.getRandomAnimal();
-            combinationImage[i][1] = new Image(a.getImg());
-            combinationImage[i][1].setSize(combinationWidth, combinationHeight);
-            combinationImage[i][1].setPosition(animalTileX, wildCardY);
+            combinationImage[i][1] = new Image(combination.getAnimal(i).getImg());
+            combinationImage[i][1].setSize(54, 54);
+            //combinationImage[i][1].setSize(combinationWidth, combinationHeight);
+            combinationImage[i][1].setPosition(animalTileX, wildCardY+17);
             stage.addActor(combinationImage[i][1]);
             wildCardY += combinationHeight + 10;
-
         }
-        System.out.println(wildcardList.getSize());
     }
+
+
 
     public void addEvent(int x, int y) {
         wildCardEvent(x, y);
