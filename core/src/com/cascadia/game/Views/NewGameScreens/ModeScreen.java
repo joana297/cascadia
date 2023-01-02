@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Enum.ModeEnum;
 import com.cascadia.game.Views.GameScreen;
 
 public class ModeScreen implements Screen {
@@ -57,25 +58,25 @@ public class ModeScreen implements Screen {
                 int endY = (int) (stage.getRoot().getY() - heigth);
                 if ((x >= startX) && (x <= endX)) {
                     if ((y <= startY) && (y >= endY)) {
-                        cascadia.mode = 'D';
+                        cascadia.mode = ModeEnum.D;
                         cascadia.setScreen(new GameScreen(cascadia));
                     }
                     startY = endY - distanceBetweenElement;
                     endY = startY - heigth;
                     if ((y <= startY) && (y >= endY)) {
-                        cascadia.mode = 'C';
+                        cascadia.mode = ModeEnum.C;
                         cascadia.setScreen(new GameScreen(cascadia));
                     }
                     startY = endY - distanceBetweenElement;
                     endY = startY - heigth;
                     if ((y <= startY) && (y >= endY)) {
-                        cascadia.mode = 'B';
+                        cascadia.mode = ModeEnum.B;
                         cascadia.setScreen(new GameScreen(cascadia));
                     }
                     startY = endY - distanceBetweenElement;
                     endY = startY - heigth;
                     if ((y <= startY) && (y >= endY)) {
-                        cascadia.mode = 'A';
+                        cascadia.mode = ModeEnum.A;
                         cascadia.setScreen(new GameScreen(cascadia));
                     }
                 }

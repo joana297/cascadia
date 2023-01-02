@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextArea;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Controllers.GameLogic.Player;
+import com.cascadia.game.Enum.ModeEnum;
 import com.cascadia.game.Views.IntroScreen;
 
 
@@ -23,7 +24,7 @@ public class Cascadia extends Game {
     public Skin skin ;
 
     public Player[] players;
-    public char mode;
+    public ModeEnum mode;
     public Texture cascadiaLogo;
 
     public Music gameMusic;

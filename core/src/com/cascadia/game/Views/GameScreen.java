@@ -6,6 +6,7 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.GameLogic.Board;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Enum.ModeEnum;
@@ -29,6 +30,9 @@ public class GameScreen implements Screen {
     PlayMenuStage playMenuStage;
     PlayersBoardsStage playersBoardsStage;
     CascadiaLogoStage cascadiaLogoStage;
+
+    public Player currentPlayer;
+   public Board currentBoard;
 
     public void addEvents() {
         Gdx.input.setInputProcessor(new InputAdapter() {
@@ -63,7 +67,7 @@ public class GameScreen implements Screen {
      */
     public GameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-        MainGame main = new MainGame(new Player[]{}, ModeEnum.A);
+        MainGame main = new MainGame(cascadia,this);
         // getStages
         boardHeight = 400;
         boardWidth = 700;
