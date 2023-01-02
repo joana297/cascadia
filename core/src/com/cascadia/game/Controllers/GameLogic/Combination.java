@@ -1,13 +1,10 @@
-package com.cascadia.game.GameViewClassesRelated;
+package com.cascadia.game.Controllers.GameLogic;
 
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.utils.Null;
-
-import java.util.ArrayList;
+import com.cascadia.game.Enum.AnimalsEnum;
 
 public class Combination {
     public Wildcard[] wildcards = {null,null,null,null};
-    public Animals[] animals = new Animals[4];
+    public AnimalsEnum[] animals = new AnimalsEnum[4];
 
     private boolean overPop;
     //hier fehlen noch Bag und die Animals

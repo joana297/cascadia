@@ -1,19 +1,19 @@
-package com.cascadia.game.GameViewClassesRelated;
+package com.cascadia.game.Controllers.GameLogic;
 
 import com.badlogic.gdx.graphics.Texture;
-
-import java.awt.*;
+import com.cascadia.game.Enum.AnimalsEnum;
+import com.cascadia.game.Enum.AreasEnum;
 
 public class Wildcard {
     private int id;
-    private Areas[] areas;
-    private Animals[] animals;
+    private AreasEnum[] areas;
+    private AnimalsEnum[] animals;
     private Animal animalOn = null;
     private boolean spike;
     private Texture img;
     private boolean counted = false;
 
-    public Wildcard(int id, Areas[] areas, Animals[] animals, boolean spike, Texture img) {
+    public Wildcard(int id, AreasEnum[] areas, AnimalsEnum[] animals, boolean spike, Texture img) {
         this.id = id;
         this.areas = areas;
         this.animals = animals;
@@ -23,7 +23,7 @@ public class Wildcard {
 
     public boolean setAnimal(Animal animal) {
         boolean b = false;
-        for (Animals a : animals) {
+        for (AnimalsEnum a : animals) {
             if (animal.getType() == a && animalOn==null) {
                 this.animalOn = animal;
                 b = true;
@@ -45,7 +45,7 @@ public class Wildcard {
     }
 
     public void rotate() {
-        Areas[] areaRotate = new Areas[areas.length];
+        AreasEnum[] areaRotate = new AreasEnum[areas.length];
 
         areaRotate[0] = areas[areas.length-1];
         for (int i = 1; i < areas.length-1; i++) {
@@ -54,7 +54,7 @@ public class Wildcard {
         this.areas = areaRotate;
     }
 
-    public Areas[] getAreas() {
+    public AreasEnum[] getAreas() {
         return areas;
     }
 

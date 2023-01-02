@@ -1,4 +1,4 @@
-package com.cascadia.game.GameViewClassesRelated;
+package com.cascadia.game.Controllers.GameLogic;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;

@@ -10,10 +10,10 @@ public class PlayMenuStage {
     Cascadia cascadia;
     GameScreen gameScreen;
     public Stage stage = new Stage(new ScreenViewport());
-    TextButton tierAbgeben;
-    TextButton undoStep;
-    TextButton zapfen;
-    TextButton nextPlayer;
+    TextButton tierAbgebenButton;
+    TextButton undoStepButton;
+    TextButton zapfenButton;
+    TextButton nextPlayerButton;
 
     public PlayMenuStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
@@ -27,36 +27,36 @@ public class PlayMenuStage {
         stage.getRoot().setSize(100, 100);
         stage.getRoot().setPosition(gameScreen.boardX, gameScreen.boardY + gameScreen.boardHeight + 90);
 
-        tierAbgeben = cascadia.createButton("Tier Abgeben", stage);
-        tierAbgeben.setPosition(0, 0);
+        tierAbgebenButton = cascadia.createButton("Tier Abgeben", stage);
+        tierAbgebenButton.setPosition(0, 0);
 
-        undoStep = cascadia.createButton("Undo Step", stage);
-        undoStep.setPosition(tierAbgeben.getWidth() + 10, 0);
+        undoStepButton = cascadia.createButton("Undo Step", stage);
+        undoStepButton.setPosition(tierAbgebenButton.getWidth() + 10, 0);
 
-        zapfen = cascadia.createButton("Zapfen", stage);
-        zapfen.setPosition(tierAbgeben.getWidth() + undoStep.getWidth() + 20, 0);
+        zapfenButton = cascadia.createButton("Zapfen", stage);
+        zapfenButton.setPosition(tierAbgebenButton.getWidth() + undoStepButton.getWidth() + 20, 0);
 
-        nextPlayer = cascadia.createButton("Next Player", stage);
-        nextPlayer.setPosition(tierAbgeben.getWidth() + undoStep.getWidth() + zapfen.getWidth() + 30, 0);
+        nextPlayerButton = cascadia.createButton("Next Player", stage);
+        nextPlayerButton.setPosition(tierAbgebenButton.getWidth() + undoStepButton.getWidth() + zapfenButton.getWidth() + 30, 0);
 
-        int menuButtonsHeight = (int) tierAbgeben.getHeight();
+        int menuButtonsHeight = (int) tierAbgebenButton.getHeight();
 
     }
 
     public void addEvent(int x, int y) {
         int actuallStageY = (int) (stage.getHeight() - stage.getRoot().getY());
 
-        if ((y <= actuallStageY) && (y >= actuallStageY - undoStep.getHeight())) {
-            if ((x >= stage.getRoot().getX()) && (x <= stage.getRoot().getX() + tierAbgeben.getWidth())) {
+        if ((y <= actuallStageY) && (y >= actuallStageY - undoStepButton.getHeight())) {
+            if ((x >= stage.getRoot().getX()) && (x <= stage.getRoot().getX() + tierAbgebenButton.getWidth())) {
                 System.out.println("u clicked on tier Abgeben");
             }
-            if ((x >= stage.getRoot().getX() + tierAbgeben.getWidth() + 10) && (x <= stage.getRoot().getX() + tierAbgeben.getWidth() + 10 + undoStep.getWidth())) {
+            if ((x >= stage.getRoot().getX() + tierAbgebenButton.getWidth() + 10) && (x <= stage.getRoot().getX() + tierAbgebenButton.getWidth() + 10 + undoStepButton.getWidth())) {
                 System.out.println("u clicked on undo step");
             }
-            if((x>=stage.getRoot().getX()+tierAbgeben.getWidth()+20+undoStep.getWidth())&&(x<=stage.getRoot().getX()+tierAbgeben.getWidth()+20+undoStep.getWidth()+zapfen.getWidth())) {
+            if((x>=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+20+ undoStepButton.getWidth())&&(x<=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+20+ undoStepButton.getWidth()+ zapfenButton.getWidth())) {
                 System.out.println("u clicked on zapfen");
             }
-            if((x>=stage.getRoot().getX()+tierAbgeben.getWidth()+30+undoStep.getWidth()+zapfen.getWidth())&&(x<=stage.getRoot().getX()+tierAbgeben.getWidth()+30+undoStep.getWidth()+zapfen.getWidth()+nextPlayer.getWidth())) {
+            if((x>=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+30+ undoStepButton.getWidth()+ zapfenButton.getWidth())&&(x<=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+30+ undoStepButton.getWidth()+ zapfenButton.getWidth()+ nextPlayerButton.getWidth())) {
                 System.out.println("u clicked on next player");
             }
         }

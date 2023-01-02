@@ -20,11 +20,11 @@ public class MenuStage {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
         stage.getRoot().setPosition(gameScreen.boardX + gameScreen.boardWidth + 20, cascadia.CANVAS_HEIGHT - 150);
-        AddButtons();
+        createButtons();
 
     }
 
-    public void AddButtons() {
+    public void createButtons() {
         speichernButton = cascadia.createButton("Speichern", stage);
         einstellungenButton = cascadia.createButton("Einstellungen", stage);
         beendenButton = cascadia.createButton("Beenden", stage);

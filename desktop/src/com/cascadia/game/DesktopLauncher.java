@@ -14,7 +14,7 @@ public class DesktopLauncher {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
         config.setForegroundFPS(60);
         config.setTitle("Cascadia");
-        config.setWindowedMode(CANVAS_WIDTH, CANVAS_HEIGHT);
+        config.setWindowedMode(1500, 900);
         config.setInitialBackgroundColor(Color.WHITE);
 
         new Lwjgl3Application(new Cascadia(), config);

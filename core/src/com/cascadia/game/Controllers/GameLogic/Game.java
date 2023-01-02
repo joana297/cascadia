@@ -1,21 +1,25 @@
-package com.cascadia.game.GameViewClassesRelated;
+package com.cascadia.game.Controllers.GameLogic;
 
-public class MainGame {
+import com.cascadia.game.Enum.AnimalsEnum;
+import com.cascadia.game.Enum.AreasEnum;
+import com.cascadia.game.Enum.ModeEnum;
+
+public class Game {
     private Player[] players;
     private Player currentPlayer;
-    private Mode mode;
+    private ModeEnum mode;
     private int spikes = 25;
     private WildcardList wildcardList;
     //private StartcardList startcards;
     private Bag bag;
     private int counter = 0;
-    private Areas[] areas;
-    private Animals[] animals;
+    private AreasEnum[] areas;
+    private AnimalsEnum[] animals;
 
     private Combination combination;
 
 
-    public MainGame(Player[] players, Mode mode) {
+    public Game(Player[] players, ModeEnum mode) {
         this.players = players;
         this.mode = mode;
         this.wildcardList = new WildcardList();

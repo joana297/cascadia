@@ -8,15 +8,16 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.GameViewClassesRelated.*;
+import com.cascadia.game.Controllers.GameLogic.*;
 import com.cascadia.game.Views.GameScreen;
 
 
 public class CombinationsStage {
-    private final WildcardList wildcardList;
-    private final Bag bag;
     Cascadia cascadia;
     GameScreen gameScreen;
+    private final WildcardList wildcardList;
+    private final Bag bag;
+
 
     public Stage stage = new Stage(new ScreenViewport());
 

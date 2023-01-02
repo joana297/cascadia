@@ -5,14 +5,13 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextArea;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.cascadia.game.GameViewClassesRelated.Player;
+import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Views.IntroScreen;
 
 
@@ -20,7 +19,7 @@ public class Cascadia extends Game {
     public SpriteBatch batch;
 
 
-    public int CANVAS_HEIGHT, CANVAS_WIDTH;
+    public static int CANVAS_HEIGHT, CANVAS_WIDTH;
     public Skin skin ;
 
     public Player[] players;

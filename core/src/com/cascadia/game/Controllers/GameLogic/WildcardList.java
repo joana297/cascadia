@@ -1,6 +1,9 @@
-package com.cascadia.game.GameViewClassesRelated;
+package com.cascadia.game.Controllers.GameLogic;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.cascadia.game.Enum.AnimalsEnum;
+import com.cascadia.game.Enum.AreasEnum;
+
 import java.io.File;
 import java.util.ArrayList;
 
@@ -15,10 +18,10 @@ public class WildcardList {
         createCardsTwoAreasThreeAnimals();
     }
     private void createCardsOneArea() {
-        Areas[] outputArea=new Areas[1];
-        Animals[] outputAnimal=new  Animals[1];
-        for (Areas area : Areas.values()) {
-            for (Animals animal : Animals.values()) {
+        AreasEnum[] outputArea=new AreasEnum[1];
+        AnimalsEnum[] outputAnimal=new AnimalsEnum[1];
+        for (AreasEnum area : AreasEnum.values()) {
+            for (AnimalsEnum animal : AnimalsEnum.values()) {
                 outputArea[0]=area;
                 outputAnimal[0]=animal;
                 if (new File("Wildcard/OneArea/" + area + "/" + animal + ".png").isFile()) {
@@ -34,19 +37,19 @@ public class WildcardList {
         }
     }
     private void createCardsTwoAreasTwoAnimals() {
-        Areas[] outputArea=new Areas[2];
-        Animals[] outputAnimal=new  Animals[2];
-        for (Areas area : Areas.values()) {
-            for (int i = 0; i < Areas.values().length; i++) {
-                String pathDir = "Wildcard/TwoAreas/" + area + "_" + Areas.values()[i] + "/";
+        AreasEnum[] outputArea=new AreasEnum[2];
+        AnimalsEnum[] outputAnimal=new AnimalsEnum[2];
+        for (AreasEnum area : AreasEnum.values()) {
+            for (int i = 0; i < AreasEnum.values().length; i++) {
+                String pathDir = "Wildcard/TwoAreas/" + area + "_" + AreasEnum.values()[i] + "/";
                 if (new File(pathDir).isDirectory()) {
-                    for (Animals animal : Animals.values()) {
-                        for (int j = 0; j < Animals.values().length; j++) {
+                    for (AnimalsEnum animal : AnimalsEnum.values()) {
+                        for (int j = 0; j < AnimalsEnum.values().length; j++) {
                             outputArea[0]=area;
                             outputAnimal[0]=animal;
-                            outputArea[1]=Areas.values()[i];
-                            outputAnimal[1]=Animals.values()[j];
-                            String path = pathDir +  animal + "_" + Animals.values()[j] + ".png";
+                            outputArea[1]= AreasEnum.values()[i];
+                            outputAnimal[1]= AnimalsEnum.values()[j];
+                            String path = pathDir +  animal + "_" + AnimalsEnum.values()[j] + ".png";
                             if (new File(path).isFile()) {
                                 wildcards.add(new Wildcard(id, outputArea, outputAnimal, false, new Texture(path)));
                                 id++;
@@ -58,21 +61,21 @@ public class WildcardList {
         }
     }
     private void createCardsTwoAreasThreeAnimals() {
-        Areas[] outputArea=new Areas[2];
-        Animals[] outputAnimal=new  Animals[3];
-        for (Areas area : Areas.values()) {
-            for (int i = 0; i < Areas.values().length; i++) {
-                String pathDir = "Wildcard/TwoAreas/" + area + "_" + Areas.values()[i] + "/";
+        AreasEnum[] outputArea=new AreasEnum[2];
+        AnimalsEnum[] outputAnimal=new AnimalsEnum[3];
+        for (AreasEnum area : AreasEnum.values()) {
+            for (int i = 0; i < AreasEnum.values().length; i++) {
+                String pathDir = "Wildcard/TwoAreas/" + area + "_" + AreasEnum.values()[i] + "/";
                 if (new File(pathDir).isDirectory()) {
-                    for (Animals animal : Animals.values()) {
-                        for (int j = 0; j < Animals.values().length; j++) {
-                            for (int k = 0; k < Animals.values().length; k++) {
+                    for (AnimalsEnum animal : AnimalsEnum.values()) {
+                        for (int j = 0; j < AnimalsEnum.values().length; j++) {
+                            for (int k = 0; k < AnimalsEnum.values().length; k++) {
                                 outputArea[0]=area;
                                 outputAnimal[0]=animal;
-                                outputArea[1]=Areas.values()[i];
-                                outputAnimal[1]=Animals.values()[j];
-                                outputAnimal[2]=Animals.values()[k];
-                                String path = pathDir +  animal + "_" + Animals.values()[j] + "_" + Animals.values()[k] + ".png";
+                                outputArea[1]= AreasEnum.values()[i];
+                                outputAnimal[1]= AnimalsEnum.values()[j];
+                                outputAnimal[2]= AnimalsEnum.values()[k];
+                                String path = pathDir +  animal + "_" + AnimalsEnum.values()[j] + "_" + AnimalsEnum.values()[k] + ".png";
                                 if (new File(path).isFile()) {
                                     wildcards.add(new Wildcard(id, outputArea, outputAnimal, false, new Texture(path)));
                                     id++;

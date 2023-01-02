@@ -1,13 +1,14 @@
-package com.cascadia.game.GameViewClassesRelated;
+package com.cascadia.game.Controllers.GameLogic;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.cascadia.game.Enum.AnimalsEnum;
 
 public class Animal {
-    private Animals type;
+    private AnimalsEnum type;
     public Texture image;
     private boolean counted = false;
 
-    public Animal(Animals type, Texture image) {
+    public Animal(AnimalsEnum type, Texture image) {
         this.type = type;
         this.image = image;
     }
@@ -20,7 +21,7 @@ public class Animal {
         return counted;
     }
 
-    public Animals getType() {
+    public AnimalsEnum getType() {
         return type;
     }
 

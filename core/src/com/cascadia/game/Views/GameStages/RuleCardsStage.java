@@ -21,11 +21,11 @@ public class RuleCardsStage {
 
         int width = 100;
         int height = (gameScreen.boardHeight) / 4;
-        Image bear = setModusCard(width, height, "BEAR", modus,stage);
-        Image deer = setModusCard(width, height, "DEER", modus,stage);
-        Image fox = setModusCard(width, height, "FOX", modus,stage);
-        Image buzzard = setModusCard(width, height, "BUZZARD", modus,stage);
-        Image salmon = setModusCard(width, height, "SALMON", modus,stage);
+        Image bear = setModeCard(width, height, "BEAR", modus,stage);
+        Image deer = setModeCard(width, height, "DEER", modus,stage);
+        Image fox = setModeCard(width, height, "FOX", modus,stage);
+        Image buzzard = setModeCard(width, height, "BUZZARD", modus,stage);
+        Image salmon = setModeCard(width, height, "SALMON", modus,stage);
 
         bear.setPosition(0, 0);
         deer.setPosition(0, height + 5);
@@ -36,7 +36,7 @@ public class RuleCardsStage {
 
 
     }
-    public Image setModusCard(int width, int height, String name, Character mode,Stage stage) {
+    public Image setModeCard(int width, int height, String name, Character mode, Stage stage) {
         Image img = new Image(new Texture("Animal/"+name+"/mode"+mode+"/RuleCardSmall.jpeg"));
         img.setSize(width, height);
         stage.addActor(img);
