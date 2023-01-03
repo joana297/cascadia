@@ -9,16 +9,29 @@ import java.util.HashMap;
 public class Bag {
 
     private HashMap<Animal, Integer> animalHashMap;
+
+
     public Bag(int amount) {
+        // fill the Bag
         createAnimals(amount);
     }
 
+    /**
+     * creates for each Type in AnimalsEnum a number (=amount) of Animals
+     * @param amount
+     */
     private void createAnimals(int amount) {
         animalHashMap = new HashMap<>();
         for (AnimalsEnum a : AnimalsEnum.values()) {
             animalHashMap.put(new Animal(a, new Texture("Animal/" + a + "/tile.png")), amount);
         }
     }
+
+    /**
+     * returns random an Animal from the bag --> reduces the amount of this Animal in the bag by 1
+     * only possible if amount of the Animal isn't 0
+     * @return
+     */
 
     public Animal getRandomAnimal() {
         int random = (int) ((animalHashMap.size()-1)*Math.random());
@@ -34,13 +47,17 @@ public class Bag {
                 animal = a;
                 break;
             } else {
-                //return getRandomAnimal();
+               // getRandomAnimal();
             }
         }
-//        return an;*/
-//        return new Animal(AnimalsEnum.BEAR, new Texture("Animal/BEAR/tile.png"));
         return animal;
     }
+
+    /**
+     * put Animal bag in the Bag --> increases the amount of this Animal in the bag by 1
+     *  is used if Animals are removed from the combination or the player choose, one he can't place
+     * @param a
+     */
 
     public void addAnimal(Animal a) {
         int i = animalHashMap.get(a);

@@ -17,17 +17,14 @@ public class Startcard {
         wildcards[0] = createCardOne(pathDir);
         wildcards[1] = createCardThree(pathDir);
         wildcards[2] = createCardTwo(pathDir);
-
-        wildcards[0].neighbours[0] = wildcards[1];
-        wildcards[0].neighbours[5] = wildcards[2];
-        wildcards[1].neighbours[3] = wildcards[0];
-        wildcards[1].neighbours[4] = wildcards[2];
-        wildcards[2].neighbours[2] = wildcards[0];
-        wildcards[2].neighbours[1] = wildcards[1];
     }
 
 
-
+    /**
+     * creates the first Wildcard of the Startcard = the one on top
+     * @param pathDir
+     * @return
+     */
     private Wildcard createCardOne(String pathDir) {
         Wildcard wildcard = null;
         AreasEnum[] outputArea = new AreasEnum[1];
@@ -47,6 +44,12 @@ public class Startcard {
         return wildcard;
     }
 
+
+    /**
+     * creates the second Wildcard of the Startcard = the one on the left
+     * @param pathDir
+     * @return
+     */
     private Wildcard createCardTwo(String pathDir) {
         Wildcard wildcard = null;
 
@@ -78,6 +81,12 @@ public class Startcard {
         return wildcard;
     }
 
+
+    /**
+     * creates the third Wildcard of the Startcard = the one on the right
+     * @param pathDir
+     * @return
+     */
     private Wildcard createCardThree(String pathDir) {
         Wildcard wildcard = null;
 
@@ -113,6 +122,12 @@ public class Startcard {
         return wildcard;
     }
 
+
+    /**
+     * returns the Wildcard on the index i
+     * @param i
+     * @return
+     */
     public Wildcard getWildcard(int i) {
         return wildcards[i];
     }

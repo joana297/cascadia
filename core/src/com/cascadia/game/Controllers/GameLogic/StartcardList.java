@@ -15,8 +15,10 @@ public class StartcardList {
         sort();
     }
 
+    /**
+     * change the order of the Startcards, so it's different for each Player for each game
+     */
     private void sort() {
-        //changes the order of the tiles in the list automatically after creating them
         ArrayList<Startcard> temp = new ArrayList<Startcard>();
         while (startcards.size() > 0) {
             int index = (int) ((startcards.size()-1) * Math.random());
@@ -25,9 +27,13 @@ public class StartcardList {
         }
         this.startcards = temp;
     }
-    //return one random wildcard
+
+    /**
+     * removes a card from the StartcardList for example if it's set to a Board on the beginning of a game
+     * this Startcard can't be got from the list again
+     * @return
+     */
     public Startcard getStartcard() {
-        //removes a card from the StartcardList --> tile can't be used anymore in the list
         return startcards.remove(startcards.size() - 1);
     }
 }
