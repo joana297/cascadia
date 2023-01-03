@@ -34,8 +34,6 @@ public class MainBoardStage {
         this.gameScreen = gameScreen;
         mainGame=gameScreen.mainGame;
 
-
-
         gameScreen.boardX = (cascadia.CANVAS_WIDTH / 2) - (gameScreen.boardWidth / 2);
         gameScreen.boardY = (cascadia.CANVAS_HEIGHT / 2) - (gameScreen.boardHeight / 2);
         width = gameScreen.boardWidth * 4;
@@ -46,13 +44,17 @@ public class MainBoardStage {
 
         mainPlayer=mainGame.currentPlayer;
         mainBoard=mainPlayer.getMap(x,y,width,height);
+
        createMainBoard();
        setTile();
 
     }
 
     public void createMainBoard() {
+
+        mainPlayer=mainGame.currentPlayer;
        mainPlayer.board=mainPlayer.getMap(x,y,width,height);
+        System.out.println("Main Player Name "+mainPlayer.name);
     }
     private void setTile() {
 

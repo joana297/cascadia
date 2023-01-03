@@ -26,15 +26,21 @@ public class PlayersBoardsStage {
         playerBoardHeight = 5000;
         x = gameScreen.boardX + (gameScreen.boardWidth * 4) - playerBoardWidth / 8;
         y = gameScreen.boardY + (gameScreen.boardHeight * 4) + playerBoardHeight / 8;
-        nextPlayers = mainGame.nextPlayers;
+        // nextPlayers=new Player[3];
+
         setPlayersBoard();
 
     }
 
-    void setPlayersBoard() {
-        for (Player nextPlayer : nextPlayers) {
-            nextPlayer.board = nextPlayer.getMap(x, y, playerBoardWidth, playerBoardHeight);
-            x -= playerBoardWidth / 6;
+    public void setPlayersBoard() {
+        x = gameScreen.boardX + (gameScreen.boardWidth * 4) - playerBoardWidth / 8;
+        System.out.println("NextPlayers Name");
+        for (Player player : mainGame.players) {
+            if (!player.isMain) {
+                player.board = player.getMap(x, y, playerBoardWidth, playerBoardHeight);
+                x -= playerBoardWidth / 6;
+                System.out.println(player.name);
+            }
         }
     }
 }
