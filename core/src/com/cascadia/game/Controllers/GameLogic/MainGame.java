@@ -90,14 +90,9 @@ public class MainGame {
 
     //TODO
     public void changeFourCombination() {
-        currentWildCardCombination = combination.getFourWildCardCombination();
-
-        boolean test = true;
-        while (test) {
-
-            currentAnimalCombination = combination.getFourAnimalCombination();
-            test = hasSameAnimalsInCombination();
-        }
+        //all check out has been done in combination
+        currentWildCardCombination = combination.wildcards;
+        currentAnimalCombination = combination.animals;
 
     }
 

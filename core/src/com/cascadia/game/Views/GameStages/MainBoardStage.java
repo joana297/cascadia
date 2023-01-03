@@ -46,7 +46,6 @@ public class MainBoardStage {
         mainBoard=mainPlayer.getMap(x,y,width,height);
 
        createMainBoard();
-       setTile();
 
     }
 
@@ -58,12 +57,14 @@ public class MainBoardStage {
     }
     private void setTile() {
 
-//        TiledMapTileLayer layer = (TiledMapTileLayer) mainPlayer.map.getLayers().get(0);
-//        TiledMapTileLayer.Cell cell = layer.getCell(0, 0);
-//
-//        cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
-//
-//        System.out.println(layer.getName());
+        TiledMapTileLayer layer = (TiledMapTileLayer) mainPlayer.map.getLayers().get(0);
+
+        TiledMapTileLayer.Cell cell = layer.getCell(layer.getHeight()/2, layer.getWidth()/2);
+
+        System.out.println("X: " +layer.getHeight()/2);
+        cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
+
+        System.out.println(layer.getName());
     }
 
 }

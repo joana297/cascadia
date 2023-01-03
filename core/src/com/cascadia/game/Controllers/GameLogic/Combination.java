@@ -19,6 +19,7 @@ public class Combination {
         refill();
     }
 
+    //get four combination
     public void refill() {
         for (int i = 0; i < 4; i++) {
             if (wildcards[i] == null) {
@@ -31,6 +32,9 @@ public class Combination {
         checkPop();
     }
 
+    /**
+     * check if animals are over populated (not same 4 animals)
+     */
     private void checkPop() {
         Animal[] sameAnimals = new Animal[4];
         int equal = 1;
