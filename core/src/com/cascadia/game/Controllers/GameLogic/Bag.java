@@ -47,6 +47,8 @@ public class Bag {
                 animal = a;
                 break;
             } else {
+                //ToDo: get an StackOverflow if else-method is active - why?
+                //ToDo: if animals of one type are empty getRandomAnimal() needs to be called again
                // getRandomAnimal();
             }
         }
