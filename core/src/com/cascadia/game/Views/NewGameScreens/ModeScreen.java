@@ -38,7 +38,7 @@ public class ModeScreen implements Screen {
         positionY *= 3;
         for (int i = 0; i < mode.length; i++) {
             mode[i] = cascadia.createButton("Mode" + modeCharacter, stage);
-            System.out.println(mode[i].getWidth());
+
             mode[i].setPosition(0, positionY);
             positionY -= heigth + distanceBetweenElement;
             modeCharacter++;

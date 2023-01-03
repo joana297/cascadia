@@ -7,6 +7,7 @@ import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.*;
@@ -34,7 +35,7 @@ public class CombinationsStage extends InputAdapter {
     public CombinationsStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
-        mainGame=gameScreen.mainGame;
+        mainGame = gameScreen.mainGame;
         this.combination = mainGame.getCombination();
 
         //heigth responsive to the main board (10 between each combination
@@ -56,7 +57,7 @@ public class CombinationsStage extends InputAdapter {
 //TODO event size and position has been changed
 
             wildcardsCombination[i] = combination.getWildcard(i);
-            combinationImage[i][0] = new Image(wildcardsCombination[i].image);
+            combinationImage[i][0] = new Image(mainGame.currentWildCardCombination[i].image);
             combinationImage[i][0].setSize(combinationWidth, combinationHeight);
             //combinationImage[i][0].setSize(combinationWidth, combinationHeight);
             combinationImage[i][0].setPosition(0, positionY);
@@ -64,7 +65,7 @@ public class CombinationsStage extends InputAdapter {
 
             //TODO
             animalsCombination[i] = combination.getAnimal(i);
-            combinationImage[i][1] = new Image(animalsCombination[i].getImg());
+            combinationImage[i][1] = new Image(mainGame.currentAnimalCombination[i].image);
             combinationImage[i][1].setSize(combinationWidth - 30, combinationHeight - 30);
             //combinationImage[i][1].setSize(combinationWidth, combinationHeight);
             combinationImage[i][1].setPosition(positionX, positionY + distanceBetweenElement);
@@ -125,5 +126,17 @@ public class CombinationsStage extends InputAdapter {
 
         }
 
+    }
+
+    public void update() {
+
+        for (int i = 0; i < 0; i++) {
+            //    combinationImage[i][0] = new Image(mainGame.currentWildCardCombination[i].image);
+            //combinationImage[i][1] = new Image(new Texture("Animal/BEAR/tile.png"));
+            combinationImage[i][0].setDrawable(new TextureRegionDrawable(new TextureRegion(mainGame.currentWildCardCombination[i].image)));
+            combinationImage[i][1].setDrawable(new TextureRegionDrawable(new TextureRegion(mainGame.currentAnimalCombination[i].image)));
+
+        }
+        System.out.println("Combinations has been updated");
     }
 }

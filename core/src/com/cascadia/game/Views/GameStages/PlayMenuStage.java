@@ -63,6 +63,8 @@ public class PlayMenuStage {
             if((x>=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+20+ undoStepButton.getWidth())&&(x<=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+20+ undoStepButton.getWidth()+ zapfenButton.getWidth())) {
                 System.out.println("u clicked on zapfen");
                 mainGame.zapfen();
+                gameScreen.combinationsStage.update();
+
             }
             if((x>=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+30+ undoStepButton.getWidth()+ zapfenButton.getWidth())&&(x<=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+30+ undoStepButton.getWidth()+ zapfenButton.getWidth()+ nextPlayerButton.getWidth())) {
                 System.out.println("u clicked on next player");

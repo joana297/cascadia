@@ -4,11 +4,11 @@ import com.cascadia.game.Enum.AnimalsEnum;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 
 public class Combination {
-    public Wildcard[] wildcards = {null,null,null,null};
-    public Animal[] animals = {null,null,null,null};
+    public Wildcard[] wildcards = {null, null, null, null};
+    public Animal[] animals = {null, null, null, null};
 
     private final WildcardList wildcardList;
-    private final Bag bag;
+    public final Bag bag;
     private Animal[] changeAnimals;
     private boolean overPop;
 
@@ -28,7 +28,7 @@ public class Combination {
                 animals[i] = bag.getRandomAnimal();
             }
         }
-       checkPop();
+        checkPop();
     }
 
     private void checkPop() {
@@ -68,16 +68,37 @@ public class Combination {
         }
     }
 
-    public Wildcard[] getWildcards(){
+    public Wildcard[] getWildcards() {
         return wildcards;
     }
+
     public Wildcard getWildcard(int i) {
         return wildcards[i];
     }
-    public Animal[] getAnimals(){
+
+    public Animal[] getAnimals() {
         return animals;
     }
-    public  Animal getAnimal(int i){
+
+    public Animal getAnimal(int i) {
         return animals[i];
     }
+
+    //TODO
+    public Wildcard[] getFourWildCardCombination() {
+        Wildcard[] wildcards = new Wildcard[4];
+        for (int i = 0; i < 4; i++) {
+            wildcards[i]=getWildcard(i);
+        }
+        return wildcards;
+    }
+
+    public Animal[] getFourAnimalCombination() {
+        Animal[] animals = new Animal[4];
+        for (int i = 0; i < 4; i++) {
+            animals[i]=getAnimal(i);
+        }
+        return animals;
+    }
+
 }

@@ -18,11 +18,11 @@ public class GameScreen implements Screen {
 
     //Stages
     public MainBoardStage mainBoardStage;
-    CombinationsStage combinationsStage;
+   public CombinationsStage combinationsStage;
     public MenuStage menuStage;
     RuleCardsStage ruleCardsStage;
-    PlayMenuStage playMenuStage;
-    PlayersBoardsStage playersBoardsStage;
+  public   PlayMenuStage playMenuStage;
+  public   PlayersBoardsStage playersBoardsStage;
     CascadiaLogoStage cascadiaLogoStage;
 
     /**
@@ -94,6 +94,7 @@ public class GameScreen implements Screen {
         mainBoardStage.mainBoard.render();
 
         combinationsStage.stage.draw();
+
         menuStage.stage.draw();
         ruleCardsStage.stage.draw();
         playMenuStage.stage.draw();
@@ -130,7 +131,9 @@ public class GameScreen implements Screen {
 
     @Override
     public void dispose() {
-        mainBoardStage.tmr.dispose();
+
+//        mainBoardStage.tmr.dispose();
+//        combinationsStage.stage.dispose();
         //mainBoardStage.map.dispose();
     }
 }
