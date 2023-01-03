@@ -26,6 +26,7 @@ public class PlayerNameScreen implements Screen {
         this.cascadia = cascadia;
         this.playersNumber = playersNumber;
         cascadia.players = new Player[playersNumber];
+
         textAreaWidth = 150;
         textAreaHeight = 30;
         stage = new Stage(new ScreenViewport());

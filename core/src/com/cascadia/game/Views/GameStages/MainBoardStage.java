@@ -5,6 +5,8 @@ import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.GameLogic.Board;
+import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Controllers.GameLogic.Player;
 //import com.cascadia.game.GameViewClassesRelated.WildCard;
 import com.cascadia.game.Views.GameScreen;
@@ -14,18 +16,22 @@ public class MainBoardStage {
 
     Cascadia cascadia;
     GameScreen gameScreen;
-
-
+    MainGame mainGame;
     //TODO
     public OrthographicCamera camera;
     public HexagonalTiledMapRenderer tmr;
 
     int width, height, x, y;
     public Player mainPlayer;
+    public HexagonalTiledMapRenderer mainBoard;
 
     public MainBoardStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
+        mainGame=gameScreen.mainGame;
+
+
+
         gameScreen.boardX = (cascadia.CANVAS_WIDTH / 2) - (gameScreen.boardWidth / 2);
         gameScreen.boardY = (cascadia.CANVAS_HEIGHT / 2) - (gameScreen.boardHeight / 2);
         width = gameScreen.boardWidth * 4;
@@ -33,27 +39,17 @@ public class MainBoardStage {
         x = gameScreen.boardX + (gameScreen.boardWidth / 2) - 50;
         y = gameScreen.boardY + (gameScreen.boardHeight / 2);
 
+
+        mainPlayer=mainGame.currentPlayer;
+        mainBoard=mainPlayer.getMap(x,y,width,height);
        createMainBoard();
        setTile();
 
     }
 
     public void createMainBoard() {
-
-        mainPlayer = getMainPlayer();
-        mainPlayer.board=mainPlayer.getMap(x,y,width,height);
-
-
+       mainPlayer.board=mainPlayer.getMap(x,y,width,height);
     }
-
-    Player getMainPlayer() {
-        for (int i = 0; i < cascadia.players.length; i++) {
-            if (cascadia.players[i].isMain)
-                return cascadia.players[i];
-        }
-        return null;
-    }
-
     private void setTile() {
 
 //        TiledMapTileLayer layer = (TiledMapTileLayer) mainPlayer.map.getLayers().get(0);

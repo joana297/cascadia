@@ -4,12 +4,16 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.SaveAGame;
 import com.cascadia.game.Views.GameScreen;
+import com.cascadia.game.Views.IntroScreen;
+import com.cascadia.game.Views.MainMenuScreens.SettingsScreen;
 import com.cascadia.game.Views.ScoringScreen;
 
 public class MenuStage {
     Cascadia cascadia;
     GameScreen gameScreen;
+
     public Stage stage = new Stage(new ScreenViewport());
 
     TextButton speichernButton;
@@ -19,6 +23,7 @@ public class MenuStage {
     public MenuStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
+
         stage.getRoot().setPosition(gameScreen.boardX + gameScreen.boardWidth + 20, cascadia.CANVAS_HEIGHT - 150);
         createButtons();
 
@@ -47,11 +52,17 @@ public class MenuStage {
         {
             if((y<=actuallStageY-beendenButton.getHeight()-10)&&(y>=actuallStageY-beendenButton.getHeight()-10-einstellungenButton.getHeight()))
                 System.out.println("u clicked on einstellung");
+            cascadia.setScreen(new SettingsScreen(cascadia,gameScreen));
         }
         if((x>=stage.getRoot().getX())&&(x<=stage.getRoot().getX()+speichernButton.getWidth()))
         {
             if((y<=actuallStageY-beendenButton.getHeight()-20-einstellungenButton.getHeight())&&(y>=actuallStageY-beendenButton.getHeight()-20-einstellungenButton.getHeight()-speichernButton.getHeight()))
                 System.out.println("u clicked on speichern");
+                //save and go back to intro
+                SaveAGame saveAGame=new SaveAGame(cascadia,gameScreen);
+            cascadia.setScreen(new IntroScreen(cascadia));
+
+
         }
 
     }

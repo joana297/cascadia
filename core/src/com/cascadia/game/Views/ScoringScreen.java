@@ -4,6 +4,7 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Views.GameStages.*;
 import com.cascadia.game.Views.ScoringStages.NextPlayerStage;
 import com.cascadia.game.Views.ScoringStages.ScoringTableStage;
@@ -11,6 +12,7 @@ import com.cascadia.game.Views.ScoringStages.ScoringTableStage;
 public class ScoringScreen implements Screen {
     final Cascadia cascadia;
     GameScreen gameScreen;
+    MainGame mainGame;
 
     MainBoardStage mainBoardStage;
     MenuStage menuStage;
@@ -26,6 +28,7 @@ public class ScoringScreen implements Screen {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
 
+        //Stages
         mainBoardStage = new MainBoardStage(cascadia, gameScreen);
         menuStage = new MenuStage(cascadia, gameScreen);
         playersBoardsStage = new PlayersBoardsStage(cascadia, gameScreen);

@@ -11,7 +11,9 @@ public class Animal extends Actor {
 
     private boolean counted = false;
     public ClickListener listener = new ClickListener();
-
+    public boolean isPlacedInBoard = false;
+    public int positionX;
+    public int positionY;
 
 
     public Animal(AnimalsEnum type, Texture image) {

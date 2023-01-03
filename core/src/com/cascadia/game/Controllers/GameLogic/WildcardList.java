@@ -13,6 +13,7 @@ public class WildcardList {
 
     public WildcardList() {
         wildcards = new ArrayList<>();
+        //Fill the WildCardList
         createCardsOneArea();
         createCardsTwoAreasTwoAnimals();
         createCardsTwoAreasThreeAnimals();
@@ -104,8 +105,13 @@ public class WildcardList {
     //return one random wildcard
     public Wildcard getWildcard() {
         //removes a card from the wildcardlist --> can't be used anymore in the list
+        //TODO wildCard.isPlacedInCombination=true
         return wildcards.remove(wildcards.size() - 1);
-    }
 
+    }
+    private boolean isInList(Wildcard wildcard)
+    {
+        return !wildcard.isPlaced;
+    }
 
 }

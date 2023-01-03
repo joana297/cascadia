@@ -4,11 +4,14 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Views.GameScreen;
 
 public class PlayMenuStage {
     Cascadia cascadia;
     GameScreen gameScreen;
+    MainGame mainGame;
+
     public Stage stage = new Stage(new ScreenViewport());
     TextButton tierAbgebenButton;
     TextButton undoStepButton;
@@ -18,6 +21,8 @@ public class PlayMenuStage {
     public PlayMenuStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
+        mainGame=gameScreen.mainGame;
+
         createPlayMenu();
 
     }
@@ -49,15 +54,20 @@ public class PlayMenuStage {
         if ((y <= actuallStageY) && (y >= actuallStageY - undoStepButton.getHeight())) {
             if ((x >= stage.getRoot().getX()) && (x <= stage.getRoot().getX() + tierAbgebenButton.getWidth())) {
                 System.out.println("u clicked on tier Abgeben");
+                mainGame.tierAbgeben();
             }
             if ((x >= stage.getRoot().getX() + tierAbgebenButton.getWidth() + 10) && (x <= stage.getRoot().getX() + tierAbgebenButton.getWidth() + 10 + undoStepButton.getWidth())) {
                 System.out.println("u clicked on undo step");
+                mainGame.undoStep();
             }
             if((x>=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+20+ undoStepButton.getWidth())&&(x<=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+20+ undoStepButton.getWidth()+ zapfenButton.getWidth())) {
                 System.out.println("u clicked on zapfen");
+                mainGame.zapfen();
             }
             if((x>=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+30+ undoStepButton.getWidth()+ zapfenButton.getWidth())&&(x<=stage.getRoot().getX()+ tierAbgebenButton.getWidth()+30+ undoStepButton.getWidth()+ zapfenButton.getWidth()+ nextPlayerButton.getWidth())) {
                 System.out.println("u clicked on next player");
+                mainGame.currentPlayer.isMain=false;
+                mainGame.nextPlayer();
             }
         }
 

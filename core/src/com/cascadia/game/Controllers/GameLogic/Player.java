@@ -21,6 +21,7 @@ public class Player {
     public boolean isMain;
     public TiledMap map;
     public OrthographicCamera camera;
+    public int spike=0;
 
     public HexagonalTiledMapRenderer getMap(int x, int y, int width, int height) {
         camera = new OrthographicCamera();
@@ -57,7 +58,7 @@ public class Player {
     }
 
     public void zoomIN() {
-        camera.zoom=5;
+        camera.zoom = 5;
         camera.update();
     }
 }

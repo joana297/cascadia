@@ -18,8 +18,6 @@ import com.cascadia.game.Views.IntroScreen;
 
 public class Cascadia extends Game {
     public SpriteBatch batch;
-
-
     public static int CANVAS_HEIGHT, CANVAS_WIDTH;
     public Skin skin ;
 

@@ -1,11 +1,13 @@
 package com.cascadia.game.Views.GameStages;
 
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Views.GameScreen;
 
 public class PlayersBoardsStage {
     Cascadia cascadia;
     GameScreen gameScreen;
+    MainGame mainGame;
 
     int playerBoardWidth, playerBoardHeight;
     int x, y;
@@ -13,6 +15,7 @@ public class PlayersBoardsStage {
     public PlayersBoardsStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
+        mainGame=gameScreen.mainGame;
 
         //I Unit (Viewport) =4Pixel
         playerBoardWidth = (gameScreen.boardWidth - 20 / 3);
