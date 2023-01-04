@@ -1,8 +1,5 @@
 package com.cascadia.game.Controllers.GameLogic;
 
-import com.cascadia.game.Enum.AnimalsEnum;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
-
 public class Combination {
     public Wildcard[] wildcards = {null, null, null, null};
     public Animal[] animals = {null, null, null, null};
@@ -33,7 +30,7 @@ public class Combination {
                 animals[i] = bag.getRandomAnimal();
             }
         }
-        checkPop();
+        checkOverPopulation();
     }
 
     /**
@@ -43,7 +40,7 @@ public class Combination {
      * Player can choose if he wants to remove them
      * if two equal animal or all different --> no further options
      */
-    private void checkPop() {
+    private void checkOverPopulation() {
         int[] indexSameAnimals = new int[4];
         int equal = 1;
 
@@ -99,8 +96,6 @@ public class Combination {
         this.indexSameAnimals = indexSameAnimals;
     }
 
-
-
     public Wildcard[] getWildcards() {
         return wildcards;
     }
@@ -114,25 +109,5 @@ public class Combination {
         return animals[i];
     }
 
-
-
-
-
     //TODO
-    public Wildcard[] getFourWildCardCombination() {
-        Wildcard[] wildcards = new Wildcard[4];
-        for (int i = 0; i < 4; i++) {
-            wildcards[i]=getWildcard(i);
-        }
-        return wildcards;
-    }
-
-    public Animal[] getFourAnimalCombination() {
-        Animal[] animals = new Animal[4];
-        for (int i = 0; i < 4; i++) {
-            animals[i]=getAnimal(i);
-        }
-        return animals;
-    }
-
 }
