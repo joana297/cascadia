@@ -16,7 +16,6 @@ public class Combination {
         refill();
     }
 
-
     /**
      * get four combination
      * refills Wildcards and Animals at any point in the array where it's null

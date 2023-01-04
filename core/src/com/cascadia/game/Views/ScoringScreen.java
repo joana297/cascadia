@@ -23,7 +23,6 @@ public class ScoringScreen implements Screen {
     ScoringTableStage scoringTableStage;
 
     // ScoringView view;
-
     public ScoringScreen(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.gameScreen = gameScreen;
