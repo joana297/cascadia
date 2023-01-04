@@ -9,11 +9,11 @@ import java.util.ArrayList;
 
 public class WildcardList {
     private ArrayList<Wildcard> wildcards;
-    private int id = 15;
+    private int id = 15; // 15 bc the other IDs before are reserved for the Startcards
 
     public WildcardList() {
         wildcards = new ArrayList<>();
-        //Fill the WildCardList
+        // fill the WildCardList
         createCardsOneArea();
         createCardsTwoAreasTwoAnimals();
         createCardsTwoAreasThreeAnimals();
@@ -91,9 +91,10 @@ public class WildcardList {
         }
     }
 
-    //TODO check if the wildCard has been used --> not necessary bc of method getWildcard()
+    /**
+     * change the order of the cards, that it isn't the same for each game
+     */
     private void sort() {
-        //changes the order of the tiles in the list automatically after creating them
         ArrayList<Wildcard> temp = new ArrayList<Wildcard>();
         while (wildcards.size() > 0) {
             int index = (int) ((wildcards.size()-1) * Math.random());
@@ -102,13 +103,20 @@ public class WildcardList {
         }
         this.wildcards = temp;
     }
-    //return one random wildcard
-    public Wildcard getWildcard() {
-        //removes a card from the wildcardlist --> can't be used anymore in the list
-        //TODO wildCard.isPlacedInCombination=true
-        return wildcards.remove(wildcards.size() - 1);
 
+
+    /**
+     * removes a Wildcard from the WildcardList (for example to put it in the Combination)
+     * this Wildcard can't be got from the list again
+     * @return
+     */
+    public Wildcard getWildcard() {
+        return wildcards.remove(wildcards.size() - 1);
     }
+
+
+
+
     private boolean isInList(Wildcard wildcard)
     {
         return !wildcard.isPlaced;

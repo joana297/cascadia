@@ -34,8 +34,15 @@ public class Board {
     public OrthographicCamera camera;
     public Stage boardStage ;
 
+//    public Board(Startcard startcard)
     public Board()
     {
+//        wildcards = new Wildcard[20][20];
+//        wildcards[10][10] = startcard.getWildcard(0);
+//        wildcards[10][11] = startcard.getWildcard(1);
+//        wildcards[11][11] = startcard.getWildcard(2);
+
+    
         boardStage=new Stage();
 
     }
@@ -74,8 +81,7 @@ public class Board {
         TiledMapTileLayer.Cell cell3 = layer.getCell(layer.getWidth() / 2 - 1, layer.getHeight() / 2);
         cell3.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
     }
-    public boolean showFreeField()
-    {
+    public boolean showFreeField() {
         return true;
     }
 

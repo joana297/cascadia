@@ -3,6 +3,7 @@ package com.cascadia.game.Controllers.GameLogic;
 import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.GameScreen;
+import jdk.javadoc.internal.tool.Start;
 
 public class MainGame {
 
@@ -15,6 +16,8 @@ public class MainGame {
     public int idCurrentPLayer;
     public Player currentPlayer;
     Board currentBoard;
+
+    StartcardList startcardList;
 
     //Combination
     Combination combination;
@@ -32,6 +35,7 @@ public class MainGame {
         currentBoard = currentPlayer.board;
 
         //TODO
+        this.startcardList = new StartcardList();
         this.wildcardList = new WildcardList();
         this.bag = new Bag(20);
 

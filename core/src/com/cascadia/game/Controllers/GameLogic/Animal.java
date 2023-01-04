@@ -8,9 +8,9 @@ import com.cascadia.game.Enum.AnimalsEnum;
 public class Animal extends Actor {
     private AnimalsEnum type;
     public Texture image;
-
     private boolean counted = false;
-    public ClickListener listener = new ClickListener();
+
+
     public boolean isPlacedInBoard = false;
     public int positionX;
     public int positionY;
@@ -19,12 +19,21 @@ public class Animal extends Actor {
     public Animal(AnimalsEnum type, Texture image) {
         this.type = type;
         this.image = image;
-        this.addListener(listener);
     }
+
+    /**
+     * for Scoring
+     * @param counted
+     */
 
     public void setCounted(boolean counted) {
         this.counted = counted;
     }
+
+    /**
+     * for Scoring
+     * @return
+     */
 
     public boolean isCounted() {
         return counted;
