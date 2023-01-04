@@ -58,7 +58,7 @@ public class ScoringScreen implements Screen {
 
         for (int i = 0; i < cascadia.players.length ; i++) {
             if(!cascadia.players[i].isMain)
-                cascadia.players[i].board.render();
+                cascadia.players[i].board.boardRender.render();
         }
         cascadia.batch.end();
     }

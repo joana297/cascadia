@@ -14,7 +14,7 @@ public class MainGame {
     //CurrentPlayer
     public int idCurrentPLayer;
     public Player currentPlayer;
-    HexagonalTiledMapRenderer currentBoard;
+    Board currentBoard;
 
     //Combination
     Combination combination;

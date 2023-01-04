@@ -12,7 +12,7 @@ run with gradle
 
 ** to get the project from git Lab
 1- in Inteli j VCS>enable version controller
-2- copy https link from gitlab main branche
+2- copy https link from gitlab main Branche
 3- git>clone>past the link
 4-to run go to gradle> desktop>tasks>other>run
 

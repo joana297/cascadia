@@ -37,7 +37,7 @@ public class PlayersBoardsStage {
         System.out.println("NextPlayers Name");
         for (Player player : mainGame.players) {
             if (!player.isMain) {
-                player.board = player.getMap(x, y, playerBoardWidth, playerBoardHeight);
+                player.board.boardStage = player.board.getMap(x, y, playerBoardWidth, playerBoardHeight);
                 x -= playerBoardWidth / 6;
                 System.out.println(player.name);
             }

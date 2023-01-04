@@ -25,7 +25,7 @@ public class PlayerNameScreen implements Screen {
     public PlayerNameScreen(Cascadia cascadia, int playersNumber) {
         this.cascadia = cascadia;
         this.playersNumber = playersNumber;
-        cascadia.players = new Player[playersNumber];
+
 
         textAreaWidth = 150;
         textAreaHeight = 30;
@@ -83,10 +83,12 @@ public class PlayerNameScreen implements Screen {
     }
 
     private void setPlayersName() {
+
+        cascadia.players = new Player[playersNumber];
+
         for (int i = 0; i < playersNumber; i++) {
-            cascadia.players[i] = new Player();
-            cascadia.players[i].name = "Player" + i;
-            cascadia.players[i].id = i + 1;
+            cascadia.players[i] = new Player(i+1,"Player" + i);
+            System.out.println("name SCreen");
             cascadia.players[i].isMain = false;
         }
         cascadia.players[0].isMain = true;

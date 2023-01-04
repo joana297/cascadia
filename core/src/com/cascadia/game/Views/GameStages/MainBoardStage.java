@@ -27,7 +27,9 @@ public class MainBoardStage {
 
     int width, height, x, y;
     public Player mainPlayer;
-    public HexagonalTiledMapRenderer mainBoard;
+    public Board mainBoard;
+
+    public Stage boardStage;
 
     public MainBoardStage(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
@@ -43,28 +45,29 @@ public class MainBoardStage {
 
 
         mainPlayer=mainGame.currentPlayer;
-        mainBoard=mainPlayer.getMap(x,y,width,height);
-
+        mainBoard=mainPlayer.board;
        createMainBoard();
+
+       boardStage=mainBoard.getMap(x,y,width,height);
 
     }
 
     public void createMainBoard() {
 
         mainPlayer=mainGame.currentPlayer;
-       mainPlayer.board=mainPlayer.getMap(x,y,width,height);
+       mainPlayer.board.boardStage=mainPlayer.board.getMap(x,y,width,height);
         System.out.println("Main Player Name "+mainPlayer.name);
     }
     private void setTile() {
-
-        TiledMapTileLayer layer = (TiledMapTileLayer) mainPlayer.map.getLayers().get(0);
-
-        TiledMapTileLayer.Cell cell = layer.getCell(layer.getHeight()/2, layer.getWidth()/2);
-
-        System.out.println("X: " +layer.getHeight()/2);
-        cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
-
-        System.out.println(layer.getName());
+//
+      TiledMapTileLayer layer = (TiledMapTileLayer) mainPlayer.board.map.getLayers().get(0);
+//
+//        TiledMapTileLayer.Cell cell = layer.getCell(layer.getHeight()/2, layer.getWidth()/2);
+//
+//        System.out.println("X: " +layer.getHeight()/2);
+//        cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
+//
+//        System.out.println(layer.getName());
     }
 
 }

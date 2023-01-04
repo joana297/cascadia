@@ -92,7 +92,7 @@ public class CombinationsStage extends InputAdapter {
                     // compination[i][0].setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture("map.jpg"))));
                     //add wild card to the map
 
-                    TiledMapTileLayer layer = (TiledMapTileLayer) gameScreen.mainBoardStage.mainPlayer.map.getLayers().get(0);
+                    TiledMapTileLayer layer = (TiledMapTileLayer) gameScreen.mainBoardStage.mainPlayer.board.map.getLayers().get(0);
                     TiledMapTileLayer.Cell cell = layer.getCell(0, 0);
 
                     cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));

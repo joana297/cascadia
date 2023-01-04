@@ -3,6 +3,7 @@ package com.cascadia.game.Views;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Views.GameStages.*;
@@ -18,12 +19,13 @@ public class GameScreen implements Screen {
 
     //Stages
     public MainBoardStage mainBoardStage;
-   public CombinationsStage combinationsStage;
+    public CombinationsStage combinationsStage;
     public MenuStage menuStage;
     RuleCardsStage ruleCardsStage;
-  public   PlayMenuStage playMenuStage;
-  public   PlayersBoardsStage playersBoardsStage;
+    public PlayMenuStage playMenuStage;
+    public PlayersBoardsStage playersBoardsStage;
     CascadiaLogoStage cascadiaLogoStage;
+
 
     /**
      * initialiaze stages
@@ -32,11 +34,12 @@ public class GameScreen implements Screen {
      */
     public GameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-
         mainGame = new MainGame(cascadia, this);
+
         // set main board sizes
         boardHeight = 400;
         boardWidth = 700;
+
         //Stages
         mainBoardStage = new MainBoardStage(cascadia, this);
         combinationsStage = new CombinationsStage(cascadia, this);
@@ -45,32 +48,34 @@ public class GameScreen implements Screen {
         playMenuStage = new PlayMenuStage(cascadia, this);
         playersBoardsStage = new PlayersBoardsStage(cascadia, this);
         cascadiaLogoStage = new CascadiaLogoStage(cascadia);
-
         addEvents();
 
     }
 
     public void addEvents() {
-        Gdx.input.setInputProcessor(new InputAdapter() {
-            @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
-                menuStage.addEvent(x, y);
-                playMenuStage.addEvent(x, y);
-                combinationsStage.addEvent(x, y);
-                return true;
-            }
+        //Only one listner work
+        Gdx.input.setInputProcessor(mainBoardStage.mainBoard.boardStage);
+//        Gdx.input.setInputProcessor(new InputAdapter() {
+//            @Override
+//            public boolean touchDown(int x, int y, int pointer, int button) {
+//                menuStage.addEvent(x, y);
+//                playMenuStage.addEvent(x, y);
+//                combinationsStage.addEvent(x, y);
+//                return true;
+//            }
+//
+//            @Override
+//            public boolean keyTyped(char character) {
+//
+//                if (character == 'i') {
+//                    System.out.println(character);
+//                    mainBoardStage.mainPlayer.zoomIN();
+//                }
+//                return true;
+//            }
+//
+//        });
 
-            @Override
-            public boolean keyTyped(char character) {
-
-                if (character == 'i') {
-                    System.out.println(character);
-                    mainBoardStage.mainPlayer.zoomIN();
-                }
-                return true;
-            }
-
-        });
 
 
     }
@@ -89,9 +94,11 @@ public class GameScreen implements Screen {
     @Override
     public void render(float delta) {
         cascadia.setBackground();
-        cascadia.batch.begin();
+         cascadia.batch.begin();
 
-        mainBoardStage.mainBoard.render();
+
+       mainBoardStage.mainPlayer.board.boardRender.render();
+        mainBoardStage.boardStage.act();
 
         combinationsStage.stage.draw();
 
@@ -101,10 +108,11 @@ public class GameScreen implements Screen {
 
         for (int i = 0; i < cascadia.players.length; i++) {
             if (!cascadia.players[i].isMain)
-                cascadia.players[i].board.render();
+                cascadia.players[i].board.boardRender.render();
+                 cascadia.players[i].board.boardStage.act();
         }
         cascadiaLogoStage.stage.draw();
-        //mainBoardStage.mainPlayer.camera.update();
+        mainBoardStage.mainPlayer.board.camera.update();
 
         cascadia.batch.end();
     }
