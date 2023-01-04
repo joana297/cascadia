@@ -3,6 +3,7 @@ package com.cascadia.game;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.graphics.Color;
+import com.cascadia.game.test.TestGame;
 
 // Please note that on macOS your application needs to be started with the -XstartOnFirstThread JVM argument
 public class DesktopLauncher {
@@ -18,7 +19,9 @@ public class DesktopLauncher {
         config.setInitialBackgroundColor(Color.WHITE);
 
         new Lwjgl3Application(new Cascadia(), config);
-       // new Lwjgl3Application(new intro(), config);
+        // new Lwjgl3Application(new intro(), config);
+
+       // new Lwjgl3Application(new TestGame());
     }
 
 
