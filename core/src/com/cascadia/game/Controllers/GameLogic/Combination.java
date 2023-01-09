@@ -13,13 +13,18 @@ public class Combination {
     public Combination(WildcardList wildcardList, Bag bag) {
         this.wildcardList = wildcardList;
         this.bag = bag;
-        refill();
+       refill();
     }
+public int sum(int a ,int b)
+{
+    return  a+b;
+}
 
     /**
      * get four combination
      * refills Wildcards and Animals at any point in the array where it's null
      */
+
     public void refill() {
         for (int i = 0; i < 4; i++) {
             if (wildcards[i] == null) {

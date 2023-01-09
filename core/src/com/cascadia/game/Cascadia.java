@@ -16,6 +16,7 @@ import com.cascadia.game.Enum.ModeEnum;
 import com.cascadia.game.Views.IntroScreen;
 
 
+
 public class Cascadia extends Game {
     public SpriteBatch batch;
     public static int CANVAS_HEIGHT, CANVAS_WIDTH;
