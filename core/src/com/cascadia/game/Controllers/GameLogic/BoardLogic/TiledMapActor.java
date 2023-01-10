@@ -7,7 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 public class TiledMapActor extends Actor {
     private TiledMap tiledMap;
 
-    private TiledMapTileLayer tiledLayer;
+    public TiledMapTileLayer tiledLayer;
 
     TiledMapTileLayer.Cell cell;
 

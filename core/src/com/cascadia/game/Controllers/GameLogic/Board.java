@@ -59,7 +59,7 @@ public class Board {
 
         //Stage
         boardStage.getViewport().setCamera(camera);
-        boardStage= new TiledMapStage(map);
+        boardStage= new TiledMapStage(map,this);
         boardStage.getViewport().setCamera(camera);
         return boardStage;
     }
@@ -80,6 +80,7 @@ public class Board {
 
         TiledMapTileLayer.Cell cell3 = layer.getCell(layer.getWidth() / 2 - 1, layer.getHeight() / 2);
         cell3.setTile(new StaticTiledMapTile(new TextureRegion(new Texture("WildCard/tile2.png"))));
+
     }
     public boolean showFreeField() {
         return true;

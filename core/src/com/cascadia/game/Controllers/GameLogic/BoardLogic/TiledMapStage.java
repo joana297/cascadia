@@ -5,13 +5,15 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.cascadia.game.Controllers.GameLogic.Board;
 
 public class TiledMapStage extends Stage {
     private TiledMap tiledMap;
+    Board board;
 
-    public TiledMapStage(TiledMap tiledMap) {
+    public TiledMapStage(TiledMap tiledMap, Board board) {
         this.tiledMap = tiledMap;
-
+        this.board = board;
         for (MapLayer layer : tiledMap.getLayers()) {
             TiledMapTileLayer tiledLayer = (TiledMapTileLayer) layer;
             //  TiledMapTileLayer tiledLayer = (TiledMapTileLayer)  tiledMap.getLayers().get(1);
@@ -35,7 +37,7 @@ public class TiledMapStage extends Stage {
 //                        1,
 //                       1);
                 addActor(actor);
-                EventListener eventListener = new TiledMapClickListener(actor);
+                EventListener eventListener = new TiledMapClickListener(actor,board);
                 actor.addListener(eventListener);
             }
         }
