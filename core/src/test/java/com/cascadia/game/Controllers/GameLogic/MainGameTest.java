@@ -5,7 +5,6 @@ import com.cascadia.game.Enum.ModeEnum;
 import com.cascadia.game.Views.GameScreen;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
 
 class MainGameTest {
 
