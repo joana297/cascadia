@@ -37,7 +37,7 @@ public class MainGame {
         //TODO
         this.startcardList = new StartcardList();
         this.wildcardList = new WildcardList();
-        this.bag = new Bag(20);
+        this.bag = new Bag(20,cascadia.mode);
 
         combination = new Combination(wildcardList, bag);
         //  addStartCard();

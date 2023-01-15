@@ -26,11 +26,12 @@ public class TiledMapClickListener extends ClickListener {
 
 
         Vector3 touchPos = new Vector3();
+
         touchPos.set(x, y, 0);
       board.camera.unproject(touchPos);
         int x1 = (int) (touchPos.x / actor.tiledLayer.getTileWidth());
         int y2 = (int) (touchPos.y / actor.tiledLayer.getTileHeight());
-        TiledMapTileLayer.Cell cell = actor.tiledLayer.getCell(x1, y2);
+        TiledMapTileLayer.Cell cell = actor.tiledLayer.getCell(0, 0);
         System.out.println(x1 + " " + y2);
         if (cell != null) {
             // The cell at x, y is not null, it has been clicked
