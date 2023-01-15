@@ -28,10 +28,10 @@ public class Animal extends Actor {
         this.image = image;
 
         //for scoring purpusse
-        setMode(mode);
+        //setMode(mode);
     }
 
-    void  setMode(ModeEnum mode)
+    /*void  setMode(ModeEnum mode)
     {
         switch (mode) {
             case A:
@@ -46,7 +46,7 @@ public class Animal extends Actor {
         {
             case BEAR: modeInstructions=new BearA();
         }
-    }
+    }*/
     /**
      * for Scoring
      * @param counted

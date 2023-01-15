@@ -13,10 +13,9 @@ public class Bag {
     ModeEnum mode;
 
 
-    public Bag(int amount, ModeEnum mode) {
+    public Bag(int amount) {
         // fill the Bag
         createAnimals(amount);
-        this.mode=mode;
     }
 
     /**
