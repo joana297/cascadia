@@ -16,6 +16,7 @@ public class Cascadia extends Game {
     public Music gameMusic;
     public Sound clickSound;
     public boolean musicOn = true;
+    public boolean soundOn = true;
 
     public Assests assests;
     private MainGame mainGame;

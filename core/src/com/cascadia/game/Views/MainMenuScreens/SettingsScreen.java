@@ -45,7 +45,7 @@ public class SettingsScreen extends ScreenAdapter {
         mainTable.add(headlineLabel).padBottom(10);
         mainTable.row();
 
-        addCheckBox("Sounds").padBottom(10);
+        addSoundCheckBox();
 
         addMusicCheckBox();
 
@@ -64,9 +64,24 @@ public class SettingsScreen extends ScreenAdapter {
         return button;
     }
 
-    private CheckBox addCheckBox(String name) {
-        CheckBox checkBox = new CheckBox(name, skin);
-        checkBox.setChecked(true);
+    private CheckBox addSoundCheckBox() {
+        CheckBox checkBox = new CheckBox("Sound", skin);
+        checkBox.setChecked(cascadia.soundOn);
+
+        checkBox.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (!checkBox.isChecked()){
+                    cascadia.soundOn=false;
+                    System.out.println(cascadia.soundOn);
+                }
+                if(checkBox.isChecked()){
+                    cascadia.soundOn=true;
+                    System.out.println(cascadia.soundOn);
+                }
+            }
+        });
+        System.out.println(cascadia.soundOn);
         mainTable.add(checkBox);
         mainTable.row();
         return checkBox;
@@ -74,24 +89,19 @@ public class SettingsScreen extends ScreenAdapter {
 
     private CheckBox addMusicCheckBox() {
         CheckBox checkBox = new CheckBox("Music", skin);
-
-        if (cascadia.musicOn = true) {
-            checkBox.setChecked(true);
-        } else {
-            checkBox.setChecked(false);
-        }
+        checkBox.setChecked(cascadia.musicOn);
 
         checkBox.addListener(new ClickListener() {
             @Override
-            public boolean inTapSquare(float x, float y) {
-                System.out.println("TapSquare pressed");
-                return true;
-            }
-
-            @Override
-            public boolean isPressed() {
-                System.out.println("is pressed");
-                return true;
+            public void clicked(InputEvent event, float x, float y) {
+                if (!checkBox.isChecked()){
+                    cascadia.musicOn=false;
+                    System.out.println(cascadia.musicOn);
+                }
+                 if(checkBox.isChecked()){
+                    cascadia.musicOn= true;
+                    System.out.println(cascadia.musicOn);
+                }
             }
         });
 
