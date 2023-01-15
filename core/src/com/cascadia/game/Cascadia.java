@@ -11,6 +11,7 @@ import com.cascadia.game.Views.MainMenuScreens.SettingsScreen;
 import com.cascadia.game.test.Assests;
 
 
+
 public class Cascadia extends Game {
     public Music gameMusic;
     public Sound clickSound;
