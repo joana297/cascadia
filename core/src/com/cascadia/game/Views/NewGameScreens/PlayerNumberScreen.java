@@ -1,109 +1,98 @@
 package com.cascadia.game.Views.NewGameScreens;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputAdapter;
-import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.GameLogic.Player;
+import com.cascadia.game.Views.MainMenuScreen;
+import com.cascadia.game.test.Assests;
 
-public class PlayerNumberScreen implements Screen {
+public class PlayerNumberScreen extends ScreenAdapter {
     final Cascadia cascadia;
-    Stage stage;
-    TextButton playerNumber2, playerNumber3, playerNumber4;
-    int distanceBetweenElement = 10;
+    private Stage stage;
+    private Viewport viewport;
+    private AssetManager assetManager;
+    private Skin skin;
+    private Table mainTable;
 
-    public PlayerNumberScreen(final Cascadia cascadia) {
+    public PlayerNumberScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-        stage = new Stage(new ScreenViewport());
-        initializeVariables();
-        addEvents();
-    }
-
-    public void initializeVariables() {
-        //set stage position in the middle of the screen
-        stage.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2, cascadia.CANVAS_HEIGHT / 2);
-        //create Buttons
-        playerNumber2 = cascadia.createButton("2", stage);
-        playerNumber3 = cascadia.createButton("3", stage);
-        playerNumber4 = cascadia.createButton("4", stage);
-        //set button position related to the stage
-        playerNumber4.setPosition(0, 0);
-        playerNumber3.setPosition(0, playerNumber2.getHeight() + distanceBetweenElement);
-        playerNumber2.setPosition(0, (playerNumber2.getHeight() + distanceBetweenElement) * 2);
-    }
-
-    public void addEvents() {
-        Gdx.input.setInputProcessor(new InputAdapter() {
-            @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
-                int startX = (int) stage.getRoot().getX();
-                int endX = (int) (stage.getRoot().getX() + playerNumber2.getWidth());
-
-                int buttonHeight = (int) playerNumber2.getHeight();
-                int startY = (int) stage.getRoot().getY();
-                int endY = (int) (stage.getRoot().getY() - playerNumber4.getHeight());
-
-                if ((x >= startX) && (x <= endX)) {
-                    if ((y <= startY) && (y >= endY)) {
-                        cascadia.setScreen(new PlayerNameScreen(cascadia, 4));
-                    }
-                    startY = endY - distanceBetweenElement;
-                    endY = startY - buttonHeight;
-                    if ((y <= startY) && (y >= endY)) {
-                        cascadia.setScreen(new PlayerNameScreen(cascadia, 3));
-                    }
-                    startY = endY - distanceBetweenElement;
-                    endY = startY - buttonHeight;
-                    if ((y <= startY) && (y >= endY)) {
-                        cascadia.setScreen(new PlayerNameScreen(cascadia, 2));
-                    }
-                }
-                dispose();
-                return true;
-            }
-        });
+        this.assetManager = cascadia.assests.getAssetManager();
+        skin = assetManager.get(Assests.SKIN);
     }
 
     @Override
     public void show() {
+        viewport = new ExtendViewport(1280, 700);
+        stage = new Stage(viewport);
+        mainTable = new Table();
 
+        mainTable.setFillParent(true);
+
+        stage.addActor(mainTable);
+
+        for (int i = 2; i < 5; i++) {
+            int num = i;
+            addButton(num + " Player").addListener(new ClickListener() {
+                @Override
+                public void clicked(InputEvent event, float x, float y) {
+                    System.out.println(num + " Player");
+                    cascadia.getMainGame().createPlayers(num);
+                    cascadia.setScreen(new PlayerNameScreen(cascadia));
+                }
+            });
+        }
+
+        addBackButton("Back").addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                cascadia.setScreen(new MainMenuScreen(cascadia));
+            }
+        });
+
+        Gdx.input.setInputProcessor(stage);
     }
+
+
+    private TextButton addButton(String name) {
+        TextButton button = new TextButton(name, skin);
+        mainTable.add(button).fillX().padBottom(10);
+        mainTable.row();
+        return button;
+    }
+
+    private TextButton addBackButton(String name) {
+        TextButton button = new TextButton(name, skin);
+        mainTable.add(button).fillX().padTop(50);
+        mainTable.row();
+        return button;
+    }
+
 
     @Override
     public void render(float delta) {
-        cascadia.setBackground();
-        cascadia.batch.begin();
-        stage.draw();
-        cascadia.batch.end();
+        Gdx.gl.glClearColor(0, 0, 0.2f, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
+        stage.act();
+        stage.draw();
 
     }
 
     @Override
     public void resize(int width, int height) {
-
-    }
-
-    @Override
-    public void pause() {
-
-    }
-
-    @Override
-    public void resume() {
-
-    }
-
-    @Override
-    public void hide() {
-
-    }
-
-    @Override
-    public void dispose() {
-
+        viewport.update(width, height);
     }
 }

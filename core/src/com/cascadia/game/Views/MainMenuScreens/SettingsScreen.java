@@ -1,106 +1,119 @@
 package com.cascadia.game.Views.MainMenuScreens;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputAdapter;
-import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.Views.GameScreen;
 import com.cascadia.game.Views.MainMenuScreen;
+import com.cascadia.game.test.Assests;
 
-public class SettingsScreen implements Screen {
-    public final Cascadia cascadia;
-    GameScreen gameScreen=null;
-    Stage stage;
-    TextButton backButton;
+public class SettingsScreen extends ScreenAdapter {
+    final Cascadia cascadia;
+    private Stage stage;
+    private Viewport viewport;
+    private AssetManager assetManager;
+    private Skin skin;
+    private Table mainTable;
+    private Label headlineLabel;
 
     public SettingsScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-        stage = new Stage(new ScreenViewport());
-        stage.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2, cascadia.CANVAS_HEIGHT / 2);
-        createSettings();
-        createBackButton();
-        addEvent();
-    }
-    public SettingsScreen(Cascadia cascadia, GameScreen gameScreen)
-    {
-        this.cascadia = cascadia;
-        this.gameScreen=gameScreen;
-        stage = new Stage(new ScreenViewport());
-        stage.getRoot().setPosition(cascadia.CANVAS_WIDTH / 2, cascadia.CANVAS_HEIGHT / 2);
-        createSettings();
-        createBackButton();
-        addEvent();
-    }
+        this.assetManager = cascadia.assests.getAssetManager();
+        skin = assetManager.get(Assests.SKIN);
 
-    private void createSettings() {
-
+        String headline = "SETTINGS";
+        headlineLabel = new Label(headline, skin, "title");
     }
+    @Override
+    public void show() {
+        viewport = new ExtendViewport(1280, 700);
+        stage = new Stage(viewport);
+        Gdx.input.setInputProcessor(stage);
 
-    private void createBackButton() {
-        backButton = cascadia.createButton("back", stage);
-        backButton.setPosition(0, 0);
-    }
+        mainTable = new Table(skin);
+        mainTable.setFillParent(true);
+        stage.addActor(mainTable);
 
-    private void addEvent() {
-        Gdx.input.setInputProcessor(new InputAdapter() {
+        mainTable.add(headlineLabel).padBottom(10);
+        mainTable.row();
+
+        addCheckBox("Sounds").padBottom(10);
+
+        addMusicCheckBox();
+
+        addBackButton("Back").addListener(new ClickListener() {
             @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
-                if ((x <= stage.getRoot().getX() + backButton.getWidth()) && (x >= stage.getRoot().getX())) {
-                    if ((y <= stage.getRoot().getY()) && (y >= stage.getRoot().getY() - backButton.getHeight()))
-                        System.out.println("u clicked on go back");
-                    if(gameScreen==null) {
-                        cascadia.setScreen(new MainMenuScreen(cascadia));
-                    }
-                    else
-                    {
-                        cascadia.setScreen(new GameScreen(cascadia));
-                    }
-                }
-                dispose();
-                return true;
+            public void clicked(InputEvent event, float x, float y) {
+                cascadia.setScreen(cascadia.mainMenuScreen);
             }
         });
     }
 
-    @Override
-    public void show() {
-
+    private TextButton addBackButton(String name) {
+        TextButton button = new TextButton(name, skin);
+        mainTable.add(button).width(100).padTop(50);
+        mainTable.row();
+        return button;
     }
 
+    private CheckBox addCheckBox(String name) {
+        CheckBox checkBox = new CheckBox(name, skin);
+        checkBox.setChecked(true);
+        mainTable.add(checkBox);
+        mainTable.row();
+        return checkBox;
+    }
+
+    private CheckBox addMusicCheckBox() {
+        CheckBox checkBox = new CheckBox("Music", skin);
+
+        if (cascadia.musicOn = true) {
+            checkBox.setChecked(true);
+        } else {
+            checkBox.setChecked(false);
+        }
+
+        checkBox.addListener(new ClickListener() {
+            @Override
+            public boolean inTapSquare(float x, float y) {
+                System.out.println("TapSquare pressed");
+                return true;
+            }
+
+            @Override
+            public boolean isPressed() {
+                System.out.println("is pressed");
+                return true;
+            }
+        });
+
+        System.out.println(cascadia.musicOn);
+        mainTable.add(checkBox);
+        mainTable.row();
+        return checkBox;
+    }
+
+
     @Override
-    public void render(float v) {
-        cascadia.setBackground();
-        cascadia.batch.begin();
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0.2f, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        stage.act();
         stage.draw();
-        cascadia.batch.end();
-    }
-
-    @Override
-    public void resize(int i, int i1) {
 
     }
 
     @Override
-    public void pause() {
-
-    }
-
-    @Override
-    public void resume() {
-
-    }
-
-    @Override
-    public void hide() {
-
-    }
-
-    @Override
-    public void dispose() {
-
+    public void resize(int width, int height) {
+        viewport.update(width, height);
     }
 }

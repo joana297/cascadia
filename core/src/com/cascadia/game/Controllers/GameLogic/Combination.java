@@ -3,6 +3,8 @@ package com.cascadia.game.Controllers.GameLogic;
 public class Combination {
     public Wildcard[] wildcards = {null, null, null, null};
     public Animal[] animals = {null, null, null, null};
+    private int wildcardIndex;
+    private int animalsIndex;
 
     private final WildcardList wildcardList;
     public final Bag bag;
@@ -45,21 +47,21 @@ public int sum(int a ,int b)
      * if two equal animal or all different --> no further options
      */
     private void checkOverPopulation() {
-        int[] indexSameAnimals = new int[4];
+        int[] indexesOfAnimals = new int[4];
         int equal = 1;
 
         for (int i = 1; i < 4; i++) {
             if (animals[0].getType() == animals[i].getType()) {
-                indexSameAnimals[0] = 0;
-                indexSameAnimals[i] = i;
+                indexesOfAnimals[0] = 0;
+                indexesOfAnimals[i] = i;
                 equal++;
             }
         }
         if (equal == 1) {
             for (int i = 2; i < 4; i++) {
                 if (animals[1].getType() == animals[i].getType()) {
-                    indexSameAnimals[0] = 1;
-                    indexSameAnimals[i - 1] = i;
+                    indexesOfAnimals[0] = 1;
+                    indexesOfAnimals[i - 1] = i;
                     equal++;
                 }
             }
@@ -67,12 +69,14 @@ public int sum(int a ,int b)
 
 
         if (equal == 4 ) {
-            removeAnimals(indexSameAnimals);
+            setIndexSameAnimals(indexesOfAnimals);
+            removeAnimals();
         } else if (equal == 3) {
-            this.indexSameAnimals = new int[3];
+            int[] indexes = new int[3];
             for (int i = 0; i < 3; i++) {
-                this.indexSameAnimals[i] = indexSameAnimals[i];
+                indexes[i] = indexesOfAnimals[i];
             }
+            setIndexSameAnimals(indexesOfAnimals);
             overPop = true;
         }
     }
@@ -82,14 +86,16 @@ public int sum(int a ,int b)
      * hands over an int-Array with the indexes of the selected Animals
      * puts them bag in the bag and get new Animals
      * Player can call the function if overPop=true or if he uses a spike
-     * @param indexSameAnimals
      */
 
-    public void removeAnimals(int[] indexSameAnimals) {
+    public void removeAnimals() {
         for (int i = 0; i < indexSameAnimals.length; i++) {
             bag.addAnimal(animals[indexSameAnimals[i]]);
             animals[indexSameAnimals[i]] = bag.getRandomAnimal();
         }
+        this.indexSameAnimals = new int[0];
+        this.overPop = false;
+        checkOverPopulation();
     }
 
     /**
@@ -104,14 +110,36 @@ public int sum(int a ,int b)
         return wildcards;
     }
     public Wildcard getWildcard(int i) {
-        return wildcards[i];
+        Wildcard wildcardTemp = wildcards[i];
+        wildcards[i] = null;
+        return wildcardTemp;
     }
     public Animal[] getAnimals() {
         return animals;
     }
     public Animal getAnimal(int i) {
-        return animals[i];
+        Animal animal = animals[i];
+        animals[i] = null;
+        return animal;
     }
 
-    //TODO
+    public boolean isOverPop() {
+        return overPop;
+    }
+
+    public int getWildcardIndex() {
+        return wildcardIndex;
+    }
+
+    public void setWildcardIndex(int wildcardIndex) {
+        this.wildcardIndex = wildcardIndex;
+    }
+
+    public int getAnimalsIndex() {
+        return animalsIndex;
+    }
+
+    public void setAnimalsIndex(int animalsIndex) {
+        this.animalsIndex = animalsIndex;
+    }
 }

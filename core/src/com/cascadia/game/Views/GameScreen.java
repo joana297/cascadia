@@ -1,147 +1,193 @@
 package com.cascadia.game.Views;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputAdapter;
-import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
+import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Views.GameStages.*;
+import com.cascadia.game.test.Assests;
 
-public class GameScreen implements Screen {
+public class GameScreen extends ScreenAdapter {
     final Cascadia cascadia;
-    public MainGame mainGame;
-    //parameters needed to centrelize all stages responsivly to the main board
-    public int boardHeight;
-    public int boardWidth;
-    public int boardX;
-    public int boardY;
 
-    //Stages
-    public MainBoardStage mainBoardStage;
-    public CombinationsStage combinationsStage;
-    public MenuStage menuStage;
-    RuleCardsStage ruleCardsStage;
-    public PlayMenuStage playMenuStage;
-    public PlayersBoardsStage playersBoardsStage;
-    CascadiaLogoStage cascadiaLogoStage;
+    private MainGame mainGame;
+    private SpriteBatch batch;
+
+    public Stage stage;
+    private Viewport viewport;
+    private AssetManager assetManager;
+    private Skin skin;
+    private Table mainTable;
 
 
-    /**
-     * initialiaze stages
-     *
-     * @param cascadia
-     */
+    //Tables
+    public GameplayButtonTable gameplayButtonTable;
+    public CombinationTable combinationTable;
+    public RuleCardTable ruleCardTable;
+
+
+    //Player infos
+    private Player currentPlayer;
+    private Player[] otherPlayers;
+
+    //Board Tables
+    private BoardStack[] boardsStacks;
+    private BoardStack mainBoard;
+    private BoardStack[] otherBoards;
+
+
     public GameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-        mainGame = new MainGame(cascadia, this);
+        this.mainGame = cascadia.getMainGame();
+        this.batch = new SpriteBatch();
 
-        // set main board sizes
-        boardHeight = 400;
-        boardWidth = 700;
+        this.assetManager = cascadia.assests.getAssetManager();
+        skin = assetManager.get(Assests.SKIN);
 
-        //Stages
-        mainBoardStage = new MainBoardStage(cascadia, this);
-        combinationsStage = new CombinationsStage(cascadia, this);
-        menuStage = new MenuStage(cascadia, this);
-        ruleCardsStage = new RuleCardsStage(cascadia, this);
-        playMenuStage = new PlayMenuStage(cascadia, this);
-        playersBoardsStage = new PlayersBoardsStage(cascadia, this);
-        cascadiaLogoStage = new CascadiaLogoStage(cascadia);
-        addEvents();
+        //Tables
+        gameplayButtonTable = new GameplayButtonTable(cascadia, this);
+        combinationTable = new CombinationTable(cascadia);
+        ruleCardTable = new RuleCardTable(cascadia);
 
-    }
-
-    public void addEvents() {
-        //Only one listner work
-        Gdx.input.setInputProcessor(mainBoardStage.mainBoard.boardStage);
-//        Gdx.input.setInputProcessor(new InputAdapter() {
-//            @Override
-//            public boolean touchDown(int x, int y, int pointer, int button) {
-//                menuStage.addEvent(x, y);
-//                playMenuStage.addEvent(x, y);
-//                combinationsStage.addEvent(x, y);
-//                return true;
-//            }
-//
-//            @Override
-//            public boolean keyTyped(char character) {
-//
-//                if (character == 'i') {
-//                    System.out.println(character);
-//                    mainBoardStage.mainPlayer.zoomIN();
-//                }
-//                return true;
-//            }
-//
-//        });
-
-
+        //Players
+        otherPlayers = new Player[mainGame.getPlayers().length-1];
+        otherBoards = new BoardStack[otherPlayers.length];
 
     }
 
+    public void update() {
+        for (int i = 0; i < otherPlayers.length; i++) {
+            if (mainGame.getCurrentPlayer() == otherPlayers[i]) {
+                Player playerTemp = currentPlayer;
+                currentPlayer = otherPlayers[i];
+                otherPlayers[i] = playerTemp;
+            }
+        }
+        for (int i = 0; i < otherPlayers.length; i++) {
+            if (currentPlayer == otherPlayers[i]) {
+                BoardStack boardTemp = mainBoard;
+                mainBoard = otherBoards[i];
+                otherBoards[i] = boardTemp;
+            }
+        }
+        combinationTable.getCombination();
+        show();
+    }
 
     @Override
     public void show() {
+        this.viewport = new ExtendViewport(1280, 700);
+        stage = new Stage(viewport);
+        Gdx.input.setInputProcessor(stage);
+
+        //stage.setDebugAll(true);
+
+
+        mainTable = new Table();
+        mainTable.setFillParent(true);
+        mainTable.center();
+        mainTable.pad(20);
+        stage.addActor(mainTable);
+
+
+        // Table First Row
+        mainTable.add();
+        mainTable.add(addLogo()).width(250).height(81).padBottom(20);
+        mainTable.add();
+        mainTable.add();
+        addButton("Quit").addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                Gdx.app.exit();
+            }
+        });
+        mainTable.row();
+
+        //Table Second Row
+        mainTable.add();
+        mainTable.add(gameplayButtonTable);
+        mainTable.add();
+        mainTable.add();
+        addButton("Save").addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Game saved");
+            }
+        });
+        mainTable.row();
+
+        //Table Third Row
+        mainTable.add(combinationTable);
+        mainTable.add(addBoards());
+        mainTable.add();
+        mainTable.add();
+        mainTable.add(ruleCardTable);
+        mainTable.row();
 
     }
 
-    /**
-     * draw stages
-     *
-     * @param delta
-     */
     @Override
     public void render(float delta) {
-        cascadia.setBackground();
-         cascadia.batch.begin();
+        Gdx.gl.glClearColor(0, 0, 0.2f, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-
-       mainBoardStage.mainPlayer.board.boardRender.render();
-        mainBoardStage.boardStage.act();
-
-        combinationsStage.stage.draw();
-
-        menuStage.stage.draw();
-        ruleCardsStage.stage.draw();
-        playMenuStage.stage.draw();
-
-        for (int i = 0; i < cascadia.players.length; i++) {
-            if (!cascadia.players[i].isMain)
-                cascadia.players[i].board.boardRender.render();
-                 cascadia.players[i].board.boardStage.act();
-        }
-        cascadiaLogoStage.stage.draw();
-        mainBoardStage.mainPlayer.board.camera.update();
-
-        cascadia.batch.end();
+        stage.act();
+        stage.draw();
     }
 
     @Override
     public void resize(int width, int height) {
-
+        viewport.update(width, height);
     }
 
-    @Override
-    public void pause() {
-
+    public Skin getSkin() {
+        return skin;
+    }
+    private TextButton addButton(String name) {
+        TextButton button = new TextButton(name, skin);
+        mainTable.add(button).center();
+        return button;
     }
 
-    @Override
-    public void resume() {
-
+    private Image addLogo() {
+        Image logo = new Image(new Texture("Logo.jpg"));
+        return logo;
     }
 
-    @Override
-    public void hide() {
+    private Table addBoards() {
+        boardsStacks = new BoardStack[mainGame.getPlayers().length];
+        for (int i = 0; i < mainGame.getPlayers().length; i++) {
+            boardsStacks[i] = new BoardStack(cascadia, this, mainGame.getPlayers()[i]);
+        }
 
+        Table boardTable = new Table().pad(20);
+        Table otherBoardsTable = new Table();
+
+        boardTable.add(boardsStacks[mainGame.getCurrentPlayer().getId()]).width(640).height(400).pad(0, 5, 0, 5);
+        boardTable.row();
+
+        int index = 0;
+        for (int i = 0; i < mainGame.getPlayers().length; i++) {
+            if (mainGame.getPlayers()[index] != mainGame.getCurrentPlayer()) {
+                otherBoardsTable.add(boardsStacks[index]).width(200).height(100).pad(0,5,0,5);
+            }
+            index++;
+        }
+        boardTable.add(otherBoardsTable).fill();
+        return boardTable;
     }
 
-    @Override
-    public void dispose() {
-
-//        mainBoardStage.tmr.dispose();
-//        combinationsStage.stage.dispose();
-        //mainBoardStage.map.dispose();
-    }
+    //To Do: function to fill the boards in the table
 }

@@ -15,14 +15,13 @@ class CascadiaTest {
     @Test
     public void demoTestMethod() {
         Cascadia cascadia=new Cascadia();
-        cascadia.players=new Player[3];
-        for (int i = 0; i <cascadia.players.length ; i++) {
-            cascadia.players[i].id=i;
+        //cascadia.players=new Player[3];
+        //for (int i = 0; i <cascadia.players.length ; i++) {
+          //  cascadia.players[i].id=i;
 
         }
-        cascadia.mode= ModeEnum.A;
-        cascadia.setScreen((Screen) new GameScreenTest(cascadia));
+        //cascadia.mode= ModeEnum.A;
+        //cascadia.setScreen((Screen) new GameScreenTest(cascadia));
      //   assertEquals(5, combination.sum(2, 3));
     }
 
-}

@@ -33,8 +33,8 @@ public class ResumeGameScreen implements Screen {
         this.cascadia = cascadia;
 
         stage = new Stage(new ScreenViewport());
-        backButton = cascadia.createButton("Back", stage);
-        stage.getRoot().setPosition((cascadia.CANVAS_WIDTH / 2) - (backButton.getWidth() / 2), cascadia.CANVAS_HEIGHT / 2);
+        //backButton = cascadia.createButton("Back", stage);
+        //stage.getRoot().setPosition((cascadia.CANVAS_WIDTH / 2) - (backButton.getWidth() / 2), cascadia.CANVAS_HEIGHT / 2);
         backButton.setPosition(0, 0);
         games = new TextButton[2];
         createGames();
@@ -71,7 +71,7 @@ public class ResumeGameScreen implements Screen {
     public void createGames() {
         int y = (int) (backButton.getHeight() + 10);
         for (int i = 0; i < games.length; i++) {
-            games[i] = cascadia.createButton("Game date or name", stage);
+            //games[i] = cascadia.createButton("Game date or name", stage);
 
             games[i].setPosition(0, y);
 
@@ -87,9 +87,9 @@ public class ResumeGameScreen implements Screen {
     @Override
     public void render(float v) {
        cascadia.setBackground();
-        cascadia.batch.begin();
+        //cascadia.batch.begin();
         stage.draw();
-        cascadia.batch.end();
+        //cascadia.batch.end();
     }
 
     @Override
