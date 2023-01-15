@@ -95,7 +95,7 @@ public class WildcardList {
      * change the order of the cards, that it isn't the same for each game
      */
     private void sort() {
-        ArrayList<Wildcard> temp = new ArrayList<Wildcard>();
+        ArrayList<Wildcard> temp = new ArrayList<>();
         while (wildcards.size() > 0) {
             int index = (int) ((wildcards.size()-1) * Math.random());
             temp.add(wildcards.get(index));
@@ -116,6 +116,9 @@ public class WildcardList {
 
 
 
+    public int getSize() {
+        return wildcards.size();
+    }
 
     private boolean isInList(Wildcard wildcard)
     {

@@ -98,7 +98,9 @@ public class Wildcard extends Actor {
         for (int i = 1; i < areas.length - 1; i++) {
             areaRotate[i] = areas[i - 1];
         }
-        this.areas = areaRotate;
+        for (int i = 0; i < areaRotate.length; i++) {
+            this.areas[i] = areaRotate[i];
+        }
     }
 
     // some get-Functions
@@ -116,39 +118,4 @@ public class Wildcard extends Actor {
     }
 
 
-
-
-    /**
-     *
-     * @param animal
-     * @param positionX
-     * @param positionY
-     */
-    public void placeAnimalOnBoard(Animal animal,int positionX,int positionY)
-    {
-        if (animalCanBePlaced(animal))
-        {
-            placedAnimal=animal;
-            animal.isPlacedInBoard=true;
-            animal.positionX=positionX;
-            animal.positionY=positionY;
-        }
-    }
-    public boolean animalCanBePlaced(Animal animal)
-    {
-    if ((this.isPlaced)&&(placedAnimal==null))
-    {
-        return true;
-    }
-    return false;
-    }
-    public void placeWildCardInBoard(Wildcard wildcard,int positionX,int positionY,Player player)
-    {
-        isPlacedInBoard=true;
-        isPlacedInCombination=false;
-        this.positionX=positionX;
-        this.positionY=positionY;
-        if (hasSpike)
-            player.spike++;
-    }
 }

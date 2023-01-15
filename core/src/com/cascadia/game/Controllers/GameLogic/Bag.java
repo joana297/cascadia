@@ -39,7 +39,9 @@ public class Bag {
         Animal animal = null;
 
         for (Animal a : animalHashMap.keySet()) {
-            if ((a.getType() == animalType) && (animalHashMap.get(a) > 0)) {
+            if ((a.getType() == animalType) && (animalHashMap.get(a) == 0)) {
+                getRandomAnimal();
+            } else if ((a.getType() == animalType) && (animalHashMap.get(a) > 0)) {
                 int i = animalHashMap.get(a);
                 i--;
                 animalHashMap.put(a, i);
@@ -47,9 +49,7 @@ public class Bag {
                 animal = a;
                 break;
             } else {
-                //ToDo: get an StackOverflow if else-method is active - why?
-                //ToDo: if animals of one type are empty getRandomAnimal() needs to be called again
-               // getRandomAnimal();
+                continue;
             }
         }
         return animal;

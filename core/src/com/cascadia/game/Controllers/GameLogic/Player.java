@@ -1,32 +1,52 @@
 package com.cascadia.game.Controllers.GameLogic;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
-
 public class Player {
-    public int id;
-    public String name;
-    public boolean isMain;
-    public int spike=0;
-   public Board board;
+    private int id;
+    private String name;
+    private int spikes = 0;
+    private Board board;
+    private int roundsLeft = 20;
 
-    public Player(int id,String name){
-        this.id=id;
-        this.name=name;
-        board=new Board();
+    public Player(int id, String name, Startcard startcard){
+        this.id = id;
+        this.name = name;
+        this.board = new Board(startcard);
     }
 
-    public void handleInput() {
-        if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-//            System.out.println("f,jehf");
-//            camera.zoom += 0.02;
-//            camera.update();
+    public int getId() {
+        return id;
+    }
+    public String getName() {
+        return name;
+    }
+
+    public void subRoundsLeft() {
+        if (roundsLeft > 0) {
+            this.roundsLeft--;
+        }
+    }
+    public int getRoundsLeft() {
+        return roundsLeft;
+    }
+
+    public int getSpikes() {
+        return spikes;
+    }
+    public void addSpike() {
+        this.spikes++;
+    }
+    public void subSpike() {
+        if (spikes > 0) {
+            this.spikes--;
         }
     }
 
-    public void zoomIN() {
-//        camera.zoom = 5;
-//        camera.update();
+
+    public Board getBoard() {
+        return board;
+    }
+    public void setBoard(Board board) {
+        this.board = board;
     }
 }
 

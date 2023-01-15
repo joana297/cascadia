@@ -1,134 +1,120 @@
 package com.cascadia.game.Controllers.GameLogic;
 
-import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Enum.ModeEnum;
 import com.cascadia.game.Views.GameScreen;
-import jdk.javadoc.internal.tool.Start;
 
 public class MainGame {
 
-    Cascadia cascadia;
-    GameScreen gameScreen;
+    private Cascadia cascadia;
+    private Player[] players;
 
-    public Player[] players;
-
-    //CurrentPlayer
-    public int idCurrentPLayer;
-    public Player currentPlayer;
-    Board currentBoard;
-
-    StartcardList startcardList;
+    //CurrentPlayer & Board
+    private int idCurrentPlayer = 0;
+    private Player currentPlayer;
+    private Board currentBoard;
+    private StartcardList startcardList;
 
     //Combination
-    Combination combination;
-    WildcardList wildcardList;
-    Bag bag;
-    public Wildcard[] currentWildCardCombination;
-    public Animal[] currentAnimalCombination;
+    private Combination combination;
+    private WildcardList wildcardList;
+    private Bag bag;
+
+    private ModeEnum mode;
+    private int rounds = 2;
+    private int spikes = 25;
 
 
-    public MainGame(Cascadia cascadia, GameScreen gameScreen) {
+    public MainGame(Cascadia cascadia) {
         this.cascadia = cascadia;
-        this.gameScreen = gameScreen;
-        this.players = cascadia.players;
-        currentPlayer = getCurrentPlayer();
-        currentBoard = currentPlayer.board;
 
-        //TODO
         this.startcardList = new StartcardList();
         this.wildcardList = new WildcardList();
         this.bag = new Bag(20);
 
         combination = new Combination(wildcardList, bag);
-        //  addStartCard();
-        currentWildCardCombination = new Wildcard[4];
-        currentAnimalCombination = new Animal[4];
-        changeFourCombination();
+
+        //orderPlayers(players);
     }
 
-    //at the start of the game
-    Player getCurrentPlayer() {
-        idCurrentPLayer = 0;
-        return cascadia.players[0];
+    public Player[] createPlayers(int num) {
+        players = new Player[num];
+        return players;
     }
 
-    //lunched throw Play Menu events
-    public void tierAbgeben() {
+    public Player createNewPlayer(int id, String name, Startcard startcard) {
+        players[id] = new Player(id, name, startcard);
+        return players[id];
     }
 
-    public void undoStep() {
+    public StartcardList getStartcardList() {
+        return startcardList;
     }
 
-    //TODO
-    public void nextPlayer() {
-
-        if (idCurrentPLayer != players.length - 1) {
-            idCurrentPLayer++;
-        } else {
-            idCurrentPLayer = 0;
+    //To Do: fix the function
+    private Player[] orderPlayers(Player[] players) {
+        int length = players.length;
+        Player[] newOrder = new Player[length];
+        int i = 0;
+        while (length > 0) {
+            int index = (int) (Math.random()*length-1);
+            newOrder[i] = players[index];
+            i++;
+            length--;
         }
-        currentPlayer = players[idCurrentPLayer];
-        currentPlayer.isMain = true;
-        currentBoard = currentPlayer.board;
-        gameScreen.mainBoardStage.createMainBoard();
-        gameScreen.playersBoardsStage.setPlayersBoard();
+        return newOrder;
     }
 
-    public void zapfen() {
-
-        changeThreeCombination(1, 2, 3);
-        gameScreen.combinationsStage.update();
-        if (currentPlayer.spike >= 1) {
-
+    public void setNextPlayer() {
+        if (rounds > 0) {
+            if (idCurrentPlayer == players.length-1) {
+                idCurrentPlayer = 0;
+                rounds--;
+            } else {
+                this.idCurrentPlayer++;
+            }
         }
+    }
+
+    public Player getCurrentPlayer() {
+        return this.players[this.idCurrentPlayer];
     }
 
     public Combination getCombination() {
         return combination;
     }
 
-    public void placeWildCardInBoard(Wildcard wildcard, int positionX, int positionY) {
-        //click on wildcard
-        //wait to be clicked on a cell
+
+
+    public void setPlayers(Player[] players) {
+        this.players = players;
     }
 
-    //TODO
-    public void changeFourCombination() {
-        //all check out has been done in combination
-        currentWildCardCombination = combination.wildcards;
-        currentAnimalCombination = combination.animals;
-
+    public Player[] getPlayers() {
+        return players;
     }
 
-    public void changeThreeCombination(int index1, int index2, int index3) {
-        currentWildCardCombination[index1] = combination.getWildcard(index2);
-        currentWildCardCombination[index2] = combination.getWildcard(index3);
-        currentWildCardCombination[index3] = combination.getWildcard(index1);
+    public void setMode(ModeEnum mode) {
+        this.mode = mode;
+    }
 
-        boolean test = true;
-        while (test) {
+    public ModeEnum getMode() {
+        return mode;
+    }
 
-            currentAnimalCombination[index1] = combination.bag.getRandomAnimal();
-            currentAnimalCombination[index2] = combination.bag.getRandomAnimal();
-            currentAnimalCombination[index3] = combination.bag.getRandomAnimal();
+    public int getRounds() {
+        return rounds;
+    }
 
-            test = hasSameAnimalsInCombination();
+    public int getSpikes() {
+        return spikes;
+    }
+    public void addSpike() {
+        this.spikes++;
+    }
+    public void subSpike() {
+        if (spikes > 0) {
+            this.spikes--;
         }
-
     }
-
-    public void changeOneCombination() {
-    }
-
-    public void changeWildCardInCombination(int index) {
-    }
-
-    public void changeAnimalInCombination(int index) {
-    }
-
-    public boolean hasSameAnimalsInCombination() {
-        return false;
-    }
-
-
 }
