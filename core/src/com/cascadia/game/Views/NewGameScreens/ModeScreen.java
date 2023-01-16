@@ -61,6 +61,7 @@ public class ModeScreen extends ScreenAdapter {
         addBackButton("Back").addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                cascadia.getMainGame().setPlayers(null);
                 cascadia.setScreen(new PlayerNumberScreen(cascadia));
             }
         });

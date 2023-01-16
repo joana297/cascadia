@@ -17,6 +17,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Views.MainMenuScreens.CreditsScreen;
+import com.cascadia.game.Views.MainMenuScreens.ResumeGameScreen;
 import com.cascadia.game.Views.MainMenuScreens.SettingsScreen;
 import com.cascadia.game.Views.NewGameScreens.PlayerNumberScreen;
 import com.cascadia.game.test.Assests;
@@ -55,11 +56,18 @@ public class MainMenuScreen extends ScreenAdapter {
                 cascadia.setScreen(new PlayerNumberScreen(cascadia));
             }
         });
+        addButton("Resume Game").addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Resume a game");
+                cascadia.setScreen(new ResumeGameScreen(cascadia));
+            }
+        });
         addButton("Settings").addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 System.out.println("Settings clicked");
-                cascadia.setScreen(cascadia.settingsScreen);
+                cascadia.setScreen(new SettingsScreen(cascadia));
             }
         });
         addButton("Credits").addListener(new ClickListener() {
@@ -102,4 +110,5 @@ public class MainMenuScreen extends ScreenAdapter {
     public void resize(int width, int height) {
         viewport.update(width, height);
     }
+
 }

@@ -17,7 +17,9 @@ import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Views.GameStages.*;
+import com.cascadia.game.Views.MainMenuScreens.CreditsScreen;
 import com.cascadia.game.test.Assests;
+import sun.tools.jconsole.Tab;
 
 public class GameScreen extends ScreenAdapter {
     final Cascadia cascadia;
@@ -92,7 +94,7 @@ public class GameScreen extends ScreenAdapter {
         stage = new Stage(viewport);
         Gdx.input.setInputProcessor(stage);
 
-        //stage.setDebugAll(true);
+        stage.setDebugAll(true);
 
 
         mainTable = new Table();
@@ -102,40 +104,23 @@ public class GameScreen extends ScreenAdapter {
         stage.addActor(mainTable);
 
 
+
         // Table First Row
-        mainTable.add();
+        mainTable.add(addMenueButtonsLeft());
         mainTable.add(addLogo()).width(250).height(81).padBottom(20);
-        mainTable.add();
-        mainTable.add();
-        addButton("Quit").addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                Gdx.app.exit();
-            }
-        });
+        mainTable.add(addMenueButtonsRight());
         mainTable.row();
 
         //Table Second Row
         mainTable.add();
         mainTable.add(gameplayButtonTable);
         mainTable.add();
-        mainTable.add();
-        addButton("Save").addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                System.out.println("Game saved");
-            }
-        });
         mainTable.row();
 
         //Table Third Row
         mainTable.add(combinationTable);
         mainTable.add(addBoards());
-        mainTable.add();
-        mainTable.add();
         mainTable.add(ruleCardTable);
-        mainTable.row();
-
     }
 
     @Override
@@ -166,6 +151,49 @@ public class GameScreen extends ScreenAdapter {
         return logo;
     }
 
+    private Table addMenueButtonsLeft() {
+        Table buttonTable = new Table();
+        TextButton menueButton = new TextButton("Menue", skin);
+        menueButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                cascadia.setScreen(new MainMenuScreen(cascadia));
+            }
+        });
+        buttonTable.add(menueButton).left().padBottom(20);
+        buttonTable.row();
+        TextButton creditsButton = new TextButton("Credits", skin);
+        creditsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Credits clicked");
+                cascadia.setScreen(new CreditsScreen(cascadia));
+            }
+        });
+        buttonTable.add(creditsButton).left();
+        return buttonTable;
+    }
+    private Table addMenueButtonsRight() {
+        Table buttonTable = new Table();
+        TextButton saveButton = new TextButton("Save", skin);
+        saveButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Saved Game");
+            }
+        });
+        buttonTable.add(saveButton).right().padBottom(20);
+        buttonTable.row();
+        TextButton quitButton = new TextButton("Quit", skin);
+        quitButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                Gdx.app.exit();
+            }
+        });
+        buttonTable.add(quitButton).right();
+        return buttonTable;
+    }
     private Table addBoards() {
         boardsStacks = new BoardStack[mainGame.getPlayers().length];
         for (int i = 0; i < mainGame.getPlayers().length; i++) {
@@ -185,7 +213,7 @@ public class GameScreen extends ScreenAdapter {
             }
             index++;
         }
-        boardTable.add(otherBoardsTable).fill();
+        boardTable.add(otherBoardsTable).fill().padTop(10);
         return boardTable;
     }
 

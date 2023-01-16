@@ -8,7 +8,6 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
@@ -28,9 +27,6 @@ public class SettingsScreen extends ScreenAdapter {
         this.cascadia = cascadia;
         this.assetManager = cascadia.assests.getAssetManager();
         skin = assetManager.get(Assests.SKIN);
-
-        String headline = "SETTINGS";
-        headlineLabel = new Label(headline, skin, "title");
     }
     @Override
     public void show() {
@@ -42,7 +38,7 @@ public class SettingsScreen extends ScreenAdapter {
         mainTable.setFillParent(true);
         stage.addActor(mainTable);
 
-        mainTable.add(headlineLabel).padBottom(10);
+        mainTable.add(new Label("SETTINGS", skin, "title")).padBottom(10);
         mainTable.row();
 
         addSoundCheckBox();
@@ -52,7 +48,7 @@ public class SettingsScreen extends ScreenAdapter {
         addBackButton("Back").addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                cascadia.setScreen(cascadia.mainMenuScreen);
+                cascadia.setScreen(new MainMenuScreen(cascadia));
             }
         });
     }

@@ -23,8 +23,8 @@ public class GameplayButtonTable extends Table {
 
 
     public GameplayButtonTable(Cascadia cascadia, GameScreen gameScreen) {
+        this.mainGame = cascadia.getMainGame();
         this.gameScreen = gameScreen;
-        mainGame = cascadia.getMainGame();
         getSpikes();
         createButtons();
         undoButton.setDisabled(true);
@@ -33,6 +33,7 @@ public class GameplayButtonTable extends Table {
     }
 
     private void createButtons() {
+
         undoButton = new TextButton("Undo step", gameScreen.getSkin());
         if (!undoButton.isDisabled()) {
             undoButton.addListener(new ClickListener() {
@@ -92,6 +93,7 @@ public class GameplayButtonTable extends Table {
                             //nur zum Testen
                             System.out.println("Next Player Button clicked");
                             System.out.println("Current Player: " + mainGame.getCurrentPlayer().getName());
+                            mainGame.getCurrentPlayer().getBoard().getWildcards();
                         } else {
                             nextPlayerButton.setText("Score");
                             System.out.println("Keine Runden mehr. Spiel ist vorbei");

@@ -21,16 +21,11 @@ public class Cascadia extends Game {
     public Assests assests;
     private MainGame mainGame;
 
-    public MainMenuScreen mainMenuScreen;
-    public SettingsScreen settingsScreen;
     @Override
     public void create() {
         this.assests = new Assests();
         assests.loadAll();
         assests.getAssetManager().finishLoading();
-
-        mainMenuScreen = new MainMenuScreen(this);
-        settingsScreen = new SettingsScreen(this);
 
         this.setScreen(new IntroScreen(this));
     }
