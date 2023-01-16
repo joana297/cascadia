@@ -80,7 +80,6 @@ public class MainGame {
     public void setPlayers(Player[] players) {
         this.players = players;
     }
-
     public Player[] getPlayers() {
         return players;
     }

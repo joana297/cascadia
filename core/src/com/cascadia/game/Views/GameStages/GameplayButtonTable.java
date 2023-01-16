@@ -19,22 +19,21 @@ public class GameplayButtonTable extends Table {
 
     public TextButton undoButton;
     public TextButton removeAnimalsButton;
+    public TextButton useSpikeButton;
     public TextButton nextPlayerButton;
 
 
     public GameplayButtonTable(Cascadia cascadia, GameScreen gameScreen) {
         this.mainGame = cascadia.getMainGame();
         this.gameScreen = gameScreen;
-        getSpikes();
         createButtons();
-        undoButton.setDisabled(true);
         removeAnimalsButton.setDisabled(true);
-        nextPlayerButton.setDisabled(true);
     }
 
     private void createButtons() {
 
         undoButton = new TextButton("Undo step", gameScreen.getSkin());
+        undoButton.setDisabled(true);
         if (!undoButton.isDisabled()) {
             undoButton.addListener(new ClickListener() {
                 @Override
@@ -43,7 +42,7 @@ public class GameplayButtonTable extends Table {
                 }
             });
         }
-        addButton(undoButton);
+        this.add(undoButton).pad(10);
 
 
         removeAnimalsButton = new TextButton("Remove Animals", gameScreen.getSkin());
@@ -59,10 +58,11 @@ public class GameplayButtonTable extends Table {
         } else {
             removeAnimalsButton.setDisabled(true);
         }
-        addButton(removeAnimalsButton);
+        this.add(removeAnimalsButton).pad(10);
 
 
-        TextButton useSpikeButton = new TextButton("Use spike: " + spikes, gameScreen.getSkin());
+        useSpikeButton = new TextButton("Use spike: " + spikes, gameScreen.getSkin());
+        useSpikeButton.setDisabled(true);
         if (spikes > 0) {
             useSpikeButton.setDisabled(false);
             useSpikeButton.addListener(new ClickListener() {
@@ -74,42 +74,30 @@ public class GameplayButtonTable extends Table {
         } else {
             useSpikeButton.setDisabled(true);
         }
-        addButton(useSpikeButton);
+        this.add(useSpikeButton).pad(10);
 
 
         nextPlayerButton = new TextButton("Next Player", gameScreen.getSkin());
-        if (!nextPlayerButton.isDisabled()) {
-            nextPlayerButton.addListener(new ClickListener() {
+        nextPlayerButton.setDisabled(true);
+        nextPlayerButton.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
-                    if (!nextPlayerButton.isDisabled()) {
-                        mainGame.getCurrentPlayer().subRoundsLeft();
-                        mainGame.setNextPlayerId();
-                        if (mainGame.getRounds() > 0) {
-                            mainGame.getCombination().refill();
-                            gameScreen.update();
-                            gameScreen.combinationTable.setWildcardIsDisabled(false);
+                    mainGame.getCurrentPlayer().subRoundsLeft();
+                    mainGame.setNextPlayerId();
 
-                            //nur zum Testen
-                            System.out.println("Next Player Button clicked");
-                            System.out.println("Current Player: " + mainGame.getCurrentPlayer().getName());
-                            mainGame.getCurrentPlayer().getBoard().getWildcards();
+                    if (mainGame.getRounds() > 0) {
+                        mainGame.getCombination().refill();
+                        gameScreen.update();
+
+                        gameScreen.combinationTable.setWildcardIsDisabled(false);
+
                         } else {
-                            nextPlayerButton.setText("Score");
-                            System.out.println("Keine Runden mehr. Spiel ist vorbei");
+                        nextPlayerButton.setText("Score");
+                        System.out.println("Keine Runden mehr. Spiel ist vorbei");
                         }
                     }
-                }
             });
-        }
-        addButton(nextPlayerButton);
-    }
-
-    private void addButton(TextButton button) {
-        this.add(button).pad(10);
-    }
-    public void getSpikes() {
-        this.spikes = mainGame.getCurrentPlayer().getSpikes();
+        this.add(nextPlayerButton).pad(10);
     }
 
 }

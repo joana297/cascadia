@@ -19,7 +19,6 @@ import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Views.GameStages.*;
 import com.cascadia.game.Views.MainMenuScreens.CreditsScreen;
 import com.cascadia.game.test.Assests;
-import sun.tools.jconsole.Tab;
 
 public class GameScreen extends ScreenAdapter {
     final Cascadia cascadia;
@@ -37,17 +36,13 @@ public class GameScreen extends ScreenAdapter {
     //Tables
     public GameplayButtonTable gameplayButtonTable;
     public CombinationTable combinationTable;
+    public BoardTable boardTable;
     public RuleCardTable ruleCardTable;
 
 
-    //Player infos
+    //current Player infos
     private Player currentPlayer;
     private Player[] otherPlayers;
-
-    //Board Tables
-    private BoardStack[] boardsStacks;
-    private BoardStack mainBoard;
-    private BoardStack[] otherBoards;
 
 
     public GameScreen(Cascadia cascadia) {
@@ -60,30 +55,13 @@ public class GameScreen extends ScreenAdapter {
 
         //Tables
         gameplayButtonTable = new GameplayButtonTable(cascadia, this);
+        boardTable = new BoardTable(cascadia, this);
         combinationTable = new CombinationTable(cascadia, this);
         ruleCardTable = new RuleCardTable(cascadia);
-
-        //Players
-        otherPlayers = new Player[mainGame.getPlayers().length-1];
-        otherBoards = new BoardStack[otherPlayers.length];
-
     }
 
     public void update() {
-        for (int i = 0; i < otherPlayers.length; i++) {
-            if (mainGame.getCurrentPlayer() == otherPlayers[i]) {
-                Player playerTemp = currentPlayer;
-                currentPlayer = otherPlayers[i];
-                otherPlayers[i] = playerTemp;
-            }
-        }
-        for (int i = 0; i < otherPlayers.length; i++) {
-            if (currentPlayer == otherPlayers[i]) {
-                BoardStack boardTemp = mainBoard;
-                mainBoard = otherBoards[i];
-                otherBoards[i] = boardTemp;
-            }
-        }
+        boardTable.update();
         combinationTable.getCombination();
         show();
     }
@@ -94,7 +72,7 @@ public class GameScreen extends ScreenAdapter {
         stage = new Stage(viewport);
         Gdx.input.setInputProcessor(stage);
 
-        stage.setDebugAll(true);
+        //stage.setDebugAll(true);
 
 
         mainTable = new Table();
@@ -119,7 +97,7 @@ public class GameScreen extends ScreenAdapter {
 
         //Table Third Row
         mainTable.add(combinationTable);
-        mainTable.add(addBoards());
+        mainTable.add(boardTable);
         mainTable.add(ruleCardTable);
     }
 
@@ -131,7 +109,6 @@ public class GameScreen extends ScreenAdapter {
         stage.act();
         stage.draw();
     }
-
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height);
@@ -140,17 +117,10 @@ public class GameScreen extends ScreenAdapter {
     public Skin getSkin() {
         return skin;
     }
-    private TextButton addButton(String name) {
-        TextButton button = new TextButton(name, skin);
-        mainTable.add(button).center();
-        return button;
-    }
-
     private Image addLogo() {
         Image logo = new Image(new Texture("Logo.jpg"));
         return logo;
     }
-
     private Table addMenueButtonsLeft() {
         Table buttonTable = new Table();
         TextButton menueButton = new TextButton("Menue", skin);
@@ -194,28 +164,5 @@ public class GameScreen extends ScreenAdapter {
         buttonTable.add(quitButton).right();
         return buttonTable;
     }
-    private Table addBoards() {
-        boardsStacks = new BoardStack[mainGame.getPlayers().length];
-        for (int i = 0; i < mainGame.getPlayers().length; i++) {
-            boardsStacks[i] = new BoardStack(cascadia, this, mainGame.getPlayers()[i]);
-        }
 
-        Table boardTable = new Table().pad(20);
-        Table otherBoardsTable = new Table();
-
-        boardTable.add(boardsStacks[mainGame.getCurrentPlayer().getId()]).width(640).height(400).pad(0, 5, 0, 5);
-        boardTable.row();
-
-        int index = 0;
-        for (int i = 0; i < mainGame.getPlayers().length; i++) {
-            if (mainGame.getPlayers()[index] != mainGame.getCurrentPlayer()) {
-                otherBoardsTable.add(boardsStacks[index]).width(200).height(100).pad(0,5,0,5);
-            }
-            index++;
-        }
-        boardTable.add(otherBoardsTable).fill().padTop(10);
-        return boardTable;
-    }
-
-    //To Do: function to fill the boards in the table
 }
