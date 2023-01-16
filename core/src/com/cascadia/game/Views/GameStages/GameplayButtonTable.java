@@ -17,7 +17,9 @@ public class GameplayButtonTable extends Table {
     MainGame mainGame;
     private int spikes;
 
-    private TextButton nextPlayerButton;
+    public TextButton undoButton;
+    public TextButton removeAnimalsButton;
+    public TextButton nextPlayerButton;
 
 
     public GameplayButtonTable(Cascadia cascadia, GameScreen gameScreen) {
@@ -25,11 +27,13 @@ public class GameplayButtonTable extends Table {
         mainGame = cascadia.getMainGame();
         getSpikes();
         createButtons();
+        undoButton.setDisabled(true);
+        removeAnimalsButton.setDisabled(true);
+        nextPlayerButton.setDisabled(true);
     }
 
     private void createButtons() {
-        TextButton undoButton = new TextButton("Undo step", gameScreen.getSkin());
-        undoButton.setDisabled(true);
+        undoButton = new TextButton("Undo step", gameScreen.getSkin());
         if (!undoButton.isDisabled()) {
             undoButton.addListener(new ClickListener() {
                 @Override
@@ -41,9 +45,8 @@ public class GameplayButtonTable extends Table {
         addButton(undoButton);
 
 
-        TextButton removeAnimalsButton = new TextButton("Remove Animals", gameScreen.getSkin());
-        if (mainGame.getCombination().isOverPop()) {
-            removeAnimalsButton.setDisabled(false);
+        removeAnimalsButton = new TextButton("Remove Animals", gameScreen.getSkin());
+        if (!removeAnimalsButton.isDisabled()) {
             removeAnimalsButton.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
@@ -74,17 +77,17 @@ public class GameplayButtonTable extends Table {
 
 
         nextPlayerButton = new TextButton("Next Player", gameScreen.getSkin());
-        //nextPlayerButton.setDisabled(true);
         if (!nextPlayerButton.isDisabled()) {
             nextPlayerButton.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!nextPlayerButton.isDisabled()) {
                         mainGame.getCurrentPlayer().subRoundsLeft();
-                        mainGame.setNextPlayer();
+                        mainGame.setNextPlayerId();
                         if (mainGame.getRounds() > 0) {
                             mainGame.getCombination().refill();
                             gameScreen.update();
+                            gameScreen.combinationTable.setWildcardIsDisabled(false);
 
                             //nur zum Testen
                             System.out.println("Next Player Button clicked");
@@ -107,7 +110,4 @@ public class GameplayButtonTable extends Table {
         this.spikes = mainGame.getCurrentPlayer().getSpikes();
     }
 
-    public void disableNextPlayerButton(boolean disabled) {
-        nextPlayerButton.setDisabled(disabled);
-    }
 }

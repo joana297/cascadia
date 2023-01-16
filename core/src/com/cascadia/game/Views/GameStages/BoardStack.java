@@ -61,17 +61,25 @@ public class BoardStack extends Stack {
         stack.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                System.out.println("Tile clicked");
                 int wildcardIndex = gameScreen.combinationTable.getWildcardIndex();
                 int animalIndex = gameScreen.combinationTable.getAnimalIndex();
                 int posX = getTilePosition(stack)[0];
                 int posY = getTilePosition(stack)[1];
+                System.out.println("Tile clicked " + posX + " " + posY);
+
 
                 if (wildcardIndex >= 0 && wildcardOn[posX][posY]==false ) { //ToDo: function to proof if position is neighbour to the placed ones
                     setWildcard(wildcardIndex, posX, posY);
+                    gameScreen.combinationTable.setWildcardIndex(-1);
+                    gameScreen.combinationTable.setWildcardIsDisabled(true);
+                    gameScreen.combinationTable.setAnimalDisabled(false);
                 } else if (animalIndex >= 0 && wildcardOn[posX][posY]==true && animalOn[posX][posY]==false) {
                     setAnimal(animalIndex, posX, posY);
-                    gameScreen.gameplayButtonTable.disableNextPlayerButton(false);
+                    gameScreen.gameplayButtonTable.nextPlayerButton.setDisabled(false);
+                    gameScreen.combinationTable.setAnimalIndex(-1);
+                    gameScreen.combinationTable.setAnimalDisabled(true);
+                } else if (wildcardIndex == -1 || animalIndex == -1) {
+                    System.out.println("Nothing selected");
                 }
 
             }
@@ -99,8 +107,11 @@ public class BoardStack extends Stack {
         int y = 15;
 
         mapTiles[x][y].add(new Image(startcard.getWildcard(0).getImage()));
+        wildcardOn[x][y] = true;
         mapTiles[x+1][y-1].add(new Image(startcard.getWildcard(1).getImage()));
+        wildcardOn[x+1][y-1] = true;
         mapTiles[x+1][y].add(new Image(startcard.getWildcard(2).getImage()));
+        wildcardOn[x+1][y-1] = true;
     }
     private void setWildcard(int index, int posX, int posY) {
         mapTiles[posX][posY].add(gameScreen.combinationTable.getWildcardImg(index));

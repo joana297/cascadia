@@ -1,7 +1,6 @@
 package com.cascadia.game.Controllers.GameLogic;
 
 import com.badlogic.gdx.graphics.Texture;
-import com.cascadia.game.Controllers.GameLogic.Wildcard;
 import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Enum.AreasEnum;
 

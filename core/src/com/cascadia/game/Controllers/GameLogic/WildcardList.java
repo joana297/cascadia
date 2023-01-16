@@ -3,7 +3,6 @@ package com.cascadia.game.Controllers.GameLogic;
 import com.badlogic.gdx.graphics.Texture;
 import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Enum.AreasEnum;
-
 import java.io.File;
 import java.util.ArrayList;
 
@@ -114,15 +113,7 @@ public class WildcardList {
         return wildcards.remove(wildcards.size() - 1);
     }
 
-
-
     public int getSize() {
         return wildcards.size();
     }
-
-    private boolean isInList(Wildcard wildcard)
-    {
-        return !wildcard.isPlaced;
-    }
-
 }

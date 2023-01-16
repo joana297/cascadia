@@ -4,34 +4,15 @@ import com.badlogic.gdx.graphics.Texture;
 import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Enum.AreasEnum;
 import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
 public class Wildcard extends Actor {
-    //main parameter
-    public int id;
-    public AreasEnum[] areas;
-    public AnimalsEnum[] animals;
-    public boolean hasSpike;
-    public Texture image;
-
-    public Animal placedAnimal = null;
-
-
-
-    //for Scoring purpose
-    public boolean[] countedZone = {false, false, false, false, false, false};
-    public boolean isAlllCounted = false;
-    //to know if wildcard has been played yet
-    public boolean isPlacedInCombination = false;
-    public boolean isPlacedInBoard = false;
-    public boolean isPlaced = isPlacedInBoard || isPlacedInCombination;
-
-    //wild card position in the board
-    public int positionX;
-    public int positionY;
-
-
-
+    private int id;
+    private AreasEnum[] areas;
+    private AnimalsEnum[] animals;
+    private boolean hasSpike;
+    private Texture image;
+    private Animal placedAnimal = null;
+    private boolean isCounted;
 
     public Wildcard(int id, AreasEnum[] areas, AnimalsEnum[] animals, boolean spike, Texture img) {
         this.id = id;
@@ -52,7 +33,6 @@ public class Wildcard extends Actor {
             setTwoAreas(areas);
         }
     }
-
     private void setTwoAreas(AreasEnum[] areas) {
         // set areas of the card with two different areas
         this.areas = new AreasEnum[6];
@@ -63,7 +43,6 @@ public class Wildcard extends Actor {
             this.areas[i] = areas[1];
         }
     }
-
     private void setOneArea(AreasEnum[] areas) {
         // set areas of the card with one area
         this.areas = new AreasEnum[6];
@@ -103,12 +82,13 @@ public class Wildcard extends Actor {
         }
     }
 
+
     // some get-Functions
-    public Animal getAnimal() {
-        return placedAnimal;
-    }
     public AreasEnum[] getAreas() {
         return areas;
+    }
+    public Animal getAnimal() {
+       return placedAnimal;
     }
     public int getId() {
         return id;
@@ -117,5 +97,15 @@ public class Wildcard extends Actor {
         return image;
     }
 
+    public boolean hasSpike() {
+        return hasSpike;
+    }
 
+    public boolean isCounted() {
+        return isCounted;
+    }
+
+    public void setCounted(boolean counted) {
+        isCounted = counted;
+    }
 }

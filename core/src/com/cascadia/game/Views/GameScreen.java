@@ -58,7 +58,7 @@ public class GameScreen extends ScreenAdapter {
 
         //Tables
         gameplayButtonTable = new GameplayButtonTable(cascadia, this);
-        combinationTable = new CombinationTable(cascadia);
+        combinationTable = new CombinationTable(cascadia, this);
         ruleCardTable = new RuleCardTable(cascadia);
 
         //Players

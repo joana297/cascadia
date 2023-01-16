@@ -1,26 +1,26 @@
 package com.cascadia.game.Controllers.GameLogic;
 
 public class Combination {
+    private final WildcardList wildcardList;
+    public final Bag bag;
     public Wildcard[] wildcards = {null, null, null, null};
     public Animal[] animals = {null, null, null, null};
     private int wildcardIndex;
-    private int animalsIndex;
-
-    private final WildcardList wildcardList;
-    public final Bag bag;
-    private int[] indexSameAnimals;
+    private int animalIndex;
     private boolean overPop;
+    private int[] indexSameAnimals;
+
 
 
     public Combination(WildcardList wildcardList, Bag bag) {
         this.wildcardList = wildcardList;
         this.bag = bag;
-       refill();
+        refill();
     }
-public int sum(int a ,int b)
-{
-    return  a+b;
-}
+
+    public int sum(int a ,int b) {
+        return  a+b;
+    }
 
     /**
      * get four combination
@@ -80,10 +80,8 @@ public int sum(int a ,int b)
             overPop = true;
         }
     }
-
-
     /**
-     * hands over an int-Array with the indexes of the selected Animals
+     * setIndexSameAnimals() needs to be set before to hand over an int-Array with the indexes of the selected Animals
      * puts them bag in the bag and get new Animals
      * Player can call the function if overPop=true or if he uses a spike
      */
@@ -136,10 +134,10 @@ public int sum(int a ,int b)
     }
 
     public int getAnimalsIndex() {
-        return animalsIndex;
+        return animalIndex;
     }
 
-    public void setAnimalsIndex(int animalsIndex) {
-        this.animalsIndex = animalsIndex;
+    public void setAnimalsIndex(int animalIndex) {
+        this.animalIndex = animalIndex;
     }
 }

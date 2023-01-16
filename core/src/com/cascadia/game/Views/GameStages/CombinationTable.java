@@ -6,24 +6,27 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.*;
+import com.cascadia.game.Views.GameScreen;
 
 
 public class CombinationTable extends Table {
 
+    private GameScreen gameScreen;
     private MainGame mainGame;
     private Combination combination;
 
     private Image[] wildcardImg = {null, null, null, null};
     private Image[] animalImg = {null, null, null, null};
 
-    private int wildcardIndex;
-    private int animalIndex;
-    public boolean wildcardIsDisabled;
-    public boolean animalIsDisabled;
+    private int wildcardIndex = -1;
+    private int animalIndex = -1;
+    public boolean wildcardIsDisabled = false;
+    public boolean animalIsDisabled = true;
 
 
-    public CombinationTable(Cascadia cascadia) {
+    public CombinationTable(Cascadia cascadia, GameScreen gameScreen) {
         mainGame = cascadia.getMainGame();
+        this.gameScreen = gameScreen;
         getCombination();
     }
 
@@ -31,13 +34,13 @@ public class CombinationTable extends Table {
         this.clear();
 
         combination = mainGame.getCombination();
+        gameScreen.gameplayButtonTable.removeAnimalsButton.setDisabled(combination.isOverPop());
 
         for (int i = 0; i <combination.getWildcards().length; i++) {
             int index = i;
 
             Image wildcard = new Image(combination.getWildcards()[i].getImage());
             wildcardImg[i] = wildcard;
-            wildcardIsDisabled = false;
             wildcard.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
@@ -52,9 +55,8 @@ public class CombinationTable extends Table {
             this.add(wildcard).width(87).height(100).padBottom(10).padTop(10);
 
 
-            Image animal = new Image(combination.getAnimals()[i].getImg());
+            Image animal = new Image(combination.getAnimals()[i].getImage());
             animalImg[i] = animal;
-            //animalIsDisabled = false;
             animal.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
@@ -65,7 +67,7 @@ public class CombinationTable extends Table {
                     }
                 }
             });
-            this.add(animal).width(60).height(60).pad(25, 30, 25, 0);
+            this.add(animal).width(87).height(100).pad(10, 0, 10, 0);
             this.row();
         }
     }
