@@ -60,13 +60,11 @@ public class MainGame {
     }
 
     public void setNextPlayerId() {
-        if (rounds > 0) {
-            if (idCurrentPlayer == players.length-1) {
-                idCurrentPlayer = 0;
-                rounds--;
-            } else {
-                this.idCurrentPlayer++;
-            }
+        if (idCurrentPlayer == players.length-1) {
+            idCurrentPlayer = 0;
+            rounds--;
+        } else {
+            this.idCurrentPlayer++;
         }
     }
     public Player getCurrentPlayer() {

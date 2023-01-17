@@ -14,6 +14,9 @@ public class MapTable extends Table {
     private Stack[][] mapTiles;
     private boolean[][] wildcardOn;
     private boolean[][] animalOn;
+    public int wildcardIndex = -1;
+    public int animalIndex = wildcardIndex;
+    private int[] lastPosition;
 
 
     public MapTable(MainGame mainGame, GameScreen gameScreen, Player player) {
@@ -55,23 +58,15 @@ public class MapTable extends Table {
         stack.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                int wildcardIndex = gameScreen.combinationTable.getWildcardIndex();
-                int animalIndex = gameScreen.combinationTable.getAnimalIndex();
                 int posX = getTilePosition(stack)[0];
                 int posY = getTilePosition(stack)[1];
+                //if position is allowed than ...
                 System.out.println("Tile clicked " + posX + " " + posY);
 
-
-                if (wildcardIndex >= 0 && wildcardOn[posX][posY]==false ) { //ToDo: function to proof if position is neighbour to the placed ones
+                if (wildcardIndex >= 0 && wildcardOn[posX][posY]==false ) {
                     setWildcard(wildcardIndex, posX, posY);
-                    gameScreen.combinationTable.setWildcardIndex(-1);
-                    gameScreen.combinationTable.setWildcardIsDisabled(true);
-                    gameScreen.combinationTable.setAnimalDisabled(false);
                 } else if (animalIndex >= 0 && wildcardOn[posX][posY]==true && animalOn[posX][posY]==false) {
                     setAnimal(animalIndex, posX, posY);
-                    gameScreen.gameplayButtonTable.nextPlayerButton.setDisabled(false);
-                    gameScreen.combinationTable.setAnimalIndex(-1);
-                    gameScreen.combinationTable.setAnimalDisabled(true);
                 } else if (wildcardIndex == -1 || animalIndex == -1) {
                     System.out.println("Nothing selected");
                 }
@@ -83,6 +78,66 @@ public class MapTable extends Table {
         stack.add(tile);
         return stack;
     }
+    private void setStartcard(Startcard startcard) {
+        int x = 14;
+        int y = 15;
+
+        mapTiles[x][y].add(new Image(startcard.getWildcard(0).getImage()));
+        wildcardOn[x][y] = true;
+        mapTiles[x+1][y-1].add(new Image(startcard.getWildcard(1).getImage()));
+        wildcardOn[x+1][y-1] = true;
+        mapTiles[x+1][y].add(new Image(startcard.getWildcard(2).getImage()));
+        wildcardOn[x+1][y] = true;
+    }
+
+
+
+    private void setWildcard(int index, int posX, int posY) {
+        mapTiles[posX][posY].add(gameScreen.combinationTable.getWildcardImg(index));
+        lastPosition = new int[]{posX, posY};
+        gameScreen.combinationTable.setWildcardIsDisabled(true);
+        gameScreen.boardTable.rotateButton.setDisabled(false);
+        gameScreen.boardTable.confirmButton.setDisabled(false);
+        gameScreen.gameplayButtonTable.undoButton.setDisabled(false);
+    }
+
+    public void setWildcardOnBoard() {
+        int x = lastPosition[0];
+        int y = lastPosition[1];
+        player.getBoard().setWildcard(mainGame.getCombination().getWildcard(wildcardIndex), x, x);
+        wildcardOn[x][y] = true;
+    }
+
+    public void rotate() {
+        mainGame.getCombination().wildcards[wildcardIndex].rotate();
+        int x = lastPosition[0];
+        int y = lastPosition[1];
+        mapTiles[x][y].getChild(1).setOrigin(27,31);
+        mapTiles[x][y].getChild(1).rotateBy(-60);
+
+        for (int i = 0; i < 6; i++) {
+            System.out.println(mainGame.getCombination().wildcards[wildcardIndex].getAreas()[i]);
+        }
+    }
+    private void setAnimal(int index, int posX, int posY) {
+        mapTiles[posX][posY].add(gameScreen.combinationTable.getAnimalImg(index));
+        lastPosition = new int[]{posX, posY};
+        gameScreen.boardTable.confirmButton.setDisabled(false);
+        gameScreen.gameplayButtonTable.undoButton.setDisabled(false);
+    }
+
+    public void setAnimalOnBoard() {
+        int x = lastPosition[0];
+        int y = lastPosition[1];
+        player.getBoard().setAnimal(mainGame.getCombination().getAnimal(animalIndex), x, x);
+        animalOn[x][y] = true;
+    }
+
+
+    public Player getPlayer() {
+        return player;
+    }
+
     private int[] getTilePosition(Stack tile) {
         int[] position = new int[2];
         for (int x = 0; x < 30; x++) {
@@ -96,34 +151,5 @@ public class MapTable extends Table {
         }
         return position;
     }
-    private void setStartcard(Startcard startcard) {
-        int x = 14;
-        int y = 15;
-
-        mapTiles[x][y].add(new Image(startcard.getWildcard(0).getImage()));
-        wildcardOn[x][y] = true;
-        mapTiles[x+1][y-1].add(new Image(startcard.getWildcard(1).getImage()));
-        wildcardOn[x+1][y-1] = true;
-        mapTiles[x+1][y].add(new Image(startcard.getWildcard(2).getImage()));
-        wildcardOn[x+1][y] = true;
-    }
-    private void setWildcard(int index, int posX, int posY) {
-        mapTiles[posX][posY].add(gameScreen.combinationTable.getWildcardImg(index));
-        player.getBoard().setWildcard(mainGame.getCombination().getWildcard(index), posX, posY);
-        wildcardOn[posX][posY] = true;
-        gameScreen.combinationTable.setWildcardIsDisabled(true);
-        gameScreen.combinationTable.setAnimalDisabled(false);
-    }
-    private void setAnimal(int index, int posX, int posY) {
-        mapTiles[posX][posY].add(gameScreen.combinationTable.getAnimalImg(index));
-        player.getBoard().setAnimal(mainGame.getCombination().getAnimal(index), posX, posY);
-        animalOn[posX][posY] = true;
-        gameScreen.combinationTable.setAnimalDisabled(true);
-    }
-
-    public Player getPlayer() {
-        return player;
-    }
-
 
 }

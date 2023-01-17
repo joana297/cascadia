@@ -73,9 +73,10 @@ public class Wildcard extends Actor {
     public void rotate() {
         AreasEnum[] areaRotate = new AreasEnum[areas.length];
 
+
         areaRotate[0] = areas[areas.length - 1];
-        for (int i = 1; i < areas.length - 1; i++) {
-            areaRotate[i] = areas[i - 1];
+        for (int i = 1; i < areas.length; i++) {
+            areaRotate[i] = areas[i-1];
         }
         for (int i = 0; i < areaRotate.length; i++) {
             this.areas[i] = areaRotate[i];
