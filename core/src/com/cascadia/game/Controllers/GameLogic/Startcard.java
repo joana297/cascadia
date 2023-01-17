@@ -14,8 +14,8 @@ public class Startcard {
     public Startcard(int cardNum) {
         String pathDir = "Startcards/Startcard" + cardNum + "/";
         wildcards[0] = createCardOne(pathDir);
-        wildcards[1] = createCardThree(pathDir);
-        wildcards[2] = createCardTwo(pathDir);
+        wildcards[1] = createCardTwo(pathDir);
+        wildcards[2] = createCardThree(pathDir);
     }
 
 
@@ -49,44 +49,8 @@ public class Startcard {
      * @param pathDir
      * @return
      */
+
     private Wildcard createCardTwo(String pathDir) {
-        Wildcard wildcard = null;
-
-        AreasEnum[] outputArea = new AreasEnum[2];
-        AnimalsEnum[] outputAnimal = new  AnimalsEnum[2];
-
-        for (AreasEnum area : AreasEnum.values()) {
-            for (int i = 0; i < AreasEnum.values().length; i++) {
-                for (AnimalsEnum animal : AnimalsEnum.values()) {
-                    for (int j = 0; j < AnimalsEnum.values().length; j++) {
-                        outputArea[0] = area;
-                        outputArea[1] = AreasEnum.values()[i];
-
-                        outputAnimal[0] = animal;
-                        outputAnimal[1] = AnimalsEnum.values()[j];
-
-                        String path = pathDir + 3 + "_" + outputArea[0] + outputArea[1] + "_" + outputAnimal[0] + outputAnimal[1] + ".png";
-                        if (new File(path).isFile()) {
-                            wildcard = new Wildcard(id, outputArea, outputAnimal, false, new Texture(path));
-                            id++;
-                        }
-                    }
-                }
-            }
-        }
-        for (int i = 0; i < 4; i++) {
-            wildcard.rotate();
-        }
-        return wildcard;
-    }
-
-
-    /**
-     * creates the third Wildcard of the Startcard = the one on the right
-     * @param pathDir
-     * @return
-     */
-    private Wildcard createCardThree(String pathDir) {
         Wildcard wildcard = null;
 
         AreasEnum[] outputArea = new AreasEnum[2];
@@ -108,6 +72,7 @@ public class Startcard {
                             String path = pathDir + 2 + "_" + outputArea[0] + outputArea[1] + "_" + outputAnimal[0] + outputAnimal[1] + outputAnimal[2] + ".png";
                             if (new File(path).isFile()) {
                                 wildcard = new Wildcard(id, outputArea, outputAnimal, false, new Texture(path));
+                                wildcard.rotate();
                                 id++;
                             }
                         }
@@ -115,8 +80,42 @@ public class Startcard {
                 }
             }
         }
-        for (int i = 0; i < 5; i++) {
-            wildcard.rotate();
+
+        return wildcard;
+    }
+
+
+    /**
+     * creates the third Wildcard of the Startcard = the one on the right
+     * @param pathDir
+     * @return
+     */
+    private Wildcard createCardThree(String pathDir) {
+        Wildcard wildcard = null;
+
+        AreasEnum[] outputArea = new AreasEnum[2];
+        AnimalsEnum[] outputAnimal = new  AnimalsEnum[2];
+
+        for (AreasEnum area : AreasEnum.values()) {
+            for (int i = 0; i < AreasEnum.values().length; i++) {
+                for (AnimalsEnum animal : AnimalsEnum.values()) {
+                    for (int j = 0; j < AnimalsEnum.values().length; j++) {
+                        outputArea[0] = area;
+                        outputArea[1] = AreasEnum.values()[i];
+
+                        outputAnimal[0] = animal;
+                        outputAnimal[1] = AnimalsEnum.values()[j];
+
+                        String path = pathDir + 3 + "_" + outputArea[0] + outputArea[1] + "_" + outputAnimal[0] + outputAnimal[1] + ".png";
+                        if (new File(path).isFile()) {
+                            wildcard = new Wildcard(id, outputArea, outputAnimal, false, new Texture(path));
+                            wildcard.rotate();
+                            wildcard.rotate();
+                            id++;
+                        }
+                    }
+                }
+            }
         }
         return wildcard;
     }

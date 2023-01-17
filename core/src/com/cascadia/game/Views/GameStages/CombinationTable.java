@@ -6,6 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.*;
+import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Views.GameScreen;
 
 

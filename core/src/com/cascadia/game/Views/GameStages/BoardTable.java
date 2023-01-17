@@ -140,6 +140,7 @@ public class BoardTable extends Table {
                         gameScreen.boardTable.getMainMapTable().animalIndex = -1;
                         gameScreen.combinationTable.setAnimalIndex(-1);
                         gameScreen.gameplayButtonTable.nextPlayerButton.setDisabled(false);
+                        gameScreen.boardTable.getMainMapTable().currentAnimal = null;
                         disposeAnimalButton.setVisible(false);
                         System.out.println("Animal confirmed");
                     }
