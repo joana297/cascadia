@@ -92,7 +92,7 @@ public class GameplayButtonTable extends Table {
                             mainGame.getCombination().refill();
                             gameScreen.update();
                             gameScreen.combinationTable.setWildcardIsDisabled(false);
-                            nextPlayerButton.setDisabled(false);
+                            nextPlayerButton.setDisabled(true);
                         }
                     }
                 }

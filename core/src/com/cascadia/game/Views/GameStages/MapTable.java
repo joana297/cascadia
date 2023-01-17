@@ -7,17 +7,20 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.cascadia.game.Controllers.GameLogic.*;
 import com.cascadia.game.Views.GameScreen;
 
+import java.util.ArrayList;
+
 public class MapTable extends Table {
     private MainGame mainGame;
     private Player player;
     private GameScreen gameScreen;
     private Stack[][] mapTiles;
+    private boolean[][] allowedTiles;
     private boolean[][] wildcardOn;
     private boolean[][] animalOn;
     public int wildcardIndex = -1;
     public int animalIndex = wildcardIndex;
+    private Image currentWildcard;
     private int[] lastPosition;
-
 
     public MapTable(MainGame mainGame, GameScreen gameScreen, Player player) {
         this.mainGame = mainGame;
@@ -27,6 +30,7 @@ public class MapTable extends Table {
         this.setClip(true);
 
         mapTiles = new Stack[30][30];
+        allowedTiles = new boolean[30][30];
         wildcardOn = new boolean[30][30];
         animalOn = new boolean[30][30];
 
@@ -55,27 +59,33 @@ public class MapTable extends Table {
         Stack stack = new Stack();
         stack.setWidth(54);
         stack.setHeight(62);
+        Image tile = new Image(new Texture("mapTile.png"));
+        stack.add(tile);
         stack.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 int posX = getTilePosition(stack)[0];
                 int posY = getTilePosition(stack)[1];
-                //if position is allowed than ...
                 System.out.println("Tile clicked " + posX + " " + posY);
 
-                if (wildcardIndex >= 0 && wildcardOn[posX][posY]==false ) {
-                    setWildcard(wildcardIndex, posX, posY);
-                } else if (wildcardIndex == -1 && animalIndex >= 0 && wildcardOn[posX][posY]==true && animalOn[posX][posY]==false) {
+                if (currentWildcard == null && wildcardIndex >= 0 && !wildcardOn[posX][posY] && allowedTiles[posX][posY]) {
+                    currentWildcard = gameScreen.combinationTable.getWildcardImg(wildcardIndex);
+                    setWildcard(currentWildcard, posX, posY);
+                    System.out.println("Wildcard placed");
+                } else if (currentWildcard != null && wildcardIndex >= 0 && !wildcardOn[posX][posY] && allowedTiles[posX][posY]) {
+                    setWildcard(currentWildcard, posX, posY);
+                } else if (wildcardIndex == -1 && animalIndex >= 0 && wildcardOn[posX][posY] && !animalOn[posX][posY]) {
                     setAnimal(animalIndex, posX, posY);
-                } else if (wildcardIndex == -1 || animalIndex == -1) {
+                    System.out.println("set Animal");
+                } else if (wildcardIndex == -1 && animalIndex == -1) {
                     System.out.println("Nothing selected");
+                } else {
+                    System.out.println("do sth else");
                 }
-
             }
         });
 
-        Image tile = new Image(new Texture("mapTile.png"));
-        stack.add(tile);
+
         return stack;
     }
     private void setStartcard(Startcard startcard) {
@@ -84,16 +94,53 @@ public class MapTable extends Table {
 
         mapTiles[x][y].add(new Image(startcard.getWildcard(0).getImage()));
         wildcardOn[x][y] = true;
+        setAllowedTiles(x, y);
         mapTiles[x+1][y-1].add(new Image(startcard.getWildcard(1).getImage()));
         wildcardOn[x+1][y-1] = true;
+        setAllowedTiles(x+1, y-1);
         mapTiles[x+1][y].add(new Image(startcard.getWildcard(2).getImage()));
         wildcardOn[x+1][y] = true;
+        setAllowedTiles(x+1, y);
     }
 
+    //14,15
 
+    public void setAllowedTiles(int x, int y) {
+        allowedTiles[x][y] = false;
 
-    private void setWildcard(int index, int posX, int posY) {
-        mapTiles[posX][posY].add(gameScreen.combinationTable.getWildcardImg(index));
+        if ((x%2==0) && !wildcardOn[x + 1][y - 1]) {
+            allowedTiles[x+1][y-1] = true;
+        }
+        if (!wildcardOn[x][y - 1]) {
+            allowedTiles[x][y-1] = true;
+        }
+        if ((x%2==0) && !wildcardOn[x - 1][y - 1]) {
+            allowedTiles[x-1][y-1] = true;
+        }
+        if (!wildcardOn[x - 1][y]) {
+            allowedTiles[x-1][y] = true;
+        }
+        if ((x%2!=0) && !wildcardOn[x - 1][y + 1]) {
+            allowedTiles[x-1][y+1] = true;
+        }
+        if (!wildcardOn[x][y + 1]) {
+            allowedTiles[x][y+1] = true;
+        }
+        if ((x%2!=0) && !wildcardOn[x + 1][y + 1]) {
+            allowedTiles[x+1][y+1] = true;
+        }
+        if (!wildcardOn[x + 1][y]) {
+            allowedTiles[x+1][y] = true;
+        }
+
+    }
+
+    public boolean[][] getAllowedTiles() {
+        return allowedTiles;
+    }
+
+    private void setWildcard(Image img, int posX, int posY) {
+        mapTiles[posX][posY].add(img);
         lastPosition = new int[]{posX, posY};
         gameScreen.combinationTable.setWildcardIsDisabled(true);
         gameScreen.boardTable.rotateButton.setDisabled(false);
@@ -106,6 +153,7 @@ public class MapTable extends Table {
         int y = lastPosition[1];
         player.getBoard().setWildcard(mainGame.getCombination().getWildcard(wildcardIndex), x, x);
         wildcardOn[x][y] = true;
+        setAllowedTiles(x, y);
     }
 
     public void rotate() {
@@ -141,7 +189,6 @@ public class MapTable extends Table {
                 if (tile == mapTiles[x][y]) {
                     position[0] = x;
                     position[1] = y;
-                    System.out.println("Tile Index: " + x + " " + y);
                 }
             }
         }
