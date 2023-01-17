@@ -65,7 +65,7 @@ public class MapTable extends Table {
 
                 if (wildcardIndex >= 0 && wildcardOn[posX][posY]==false ) {
                     setWildcard(wildcardIndex, posX, posY);
-                } else if (animalIndex >= 0 && wildcardOn[posX][posY]==true && animalOn[posX][posY]==false) {
+                } else if (wildcardIndex == -1 && animalIndex >= 0 && wildcardOn[posX][posY]==true && animalOn[posX][posY]==false) {
                     setAnimal(animalIndex, posX, posY);
                 } else if (wildcardIndex == -1 || animalIndex == -1) {
                     System.out.println("Nothing selected");
@@ -114,10 +114,6 @@ public class MapTable extends Table {
         int y = lastPosition[1];
         mapTiles[x][y].getChild(1).setOrigin(27,31);
         mapTiles[x][y].getChild(1).rotateBy(-60);
-
-        for (int i = 0; i < 6; i++) {
-            System.out.println(mainGame.getCombination().wildcards[wildcardIndex].getAreas()[i]);
-        }
     }
     private void setAnimal(int index, int posX, int posY) {
         mapTiles[posX][posY].add(gameScreen.combinationTable.getAnimalImg(index));

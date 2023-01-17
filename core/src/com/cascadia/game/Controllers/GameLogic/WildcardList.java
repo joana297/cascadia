@@ -96,7 +96,7 @@ public class WildcardList {
     private void sort() {
         ArrayList<Wildcard> temp = new ArrayList<>();
         while (wildcards.size() > 0) {
-            int index = (int) ((wildcards.size()-1) * Math.random());
+            int index = (int) ((wildcards.size()) * Math.random());
             temp.add(wildcards.get(index));
             wildcards.remove(index);
         }

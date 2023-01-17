@@ -19,7 +19,7 @@ public class StartcardList {
     private void sort() {
         ArrayList<Startcard> temp = new ArrayList<Startcard>();
         while (startcards.size() > 0) {
-            int index = (int) ((startcards.size()-1) * Math.random());
+            int index = (int) ((startcards.size()) * Math.random());
             temp.add(startcards.get(index));
             startcards.remove(index);
         }
@@ -33,5 +33,9 @@ public class StartcardList {
      */
     public Startcard getStartcard() {
         return startcards.remove(startcards.size() - 1);
+    }
+
+    public ArrayList<Startcard> getAllStartcards() {
+        return startcards;
     }
 }
