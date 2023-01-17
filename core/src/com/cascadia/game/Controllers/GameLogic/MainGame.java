@@ -30,7 +30,10 @@ public class MainGame {
 
         this.startcardList = new StartcardList();
         this.wildcardList = new WildcardList();
-        this.bag = new Bag(20,cascadia.mode);
+
+        //TODO is null
+
+        this.bag = new Bag(20);
 
         combination = new Combination(wildcardList, bag);
 

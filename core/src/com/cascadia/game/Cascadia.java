@@ -22,6 +22,7 @@ public class Cascadia extends Game {
 
     public MainMenuScreen mainMenuScreen;
     public SettingsScreen settingsScreen;
+
     @Override
     public void create() {
         this.assests = new Assests();
