@@ -52,6 +52,7 @@ public class CombinationTable extends Table {
                         gameScreen.boardTable.getMainMapTable().animalIndex = wildcardIndex;
                         combination.setAnimalsIndex(wildcardIndex);
                         System.out.println("WildcardIndex: " + wildcardIndex);
+                        gameScreen.boardTable.getMainMapTable().allowedTilesVisible(true);
                     }
                 }
             });

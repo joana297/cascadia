@@ -130,6 +130,8 @@ public class BoardTable extends Table {
                         gameScreen.boardTable.getMainMapTable().wildcardIndex = -1;
                         gameScreen.combinationTable.setWildcardIndex(-1);
                         gameScreen.boardTable.rotateButton.setDisabled(true);
+                        gameScreen.boardTable.getMainMapTable().allowedTilesVisible(false);
+                        gameScreen.boardTable.getMainMapTable().currentWildcard = null;
                         System.out.println("Wildcard confirmed");
                     } else if (animalIndex >= 0) {
                         mainMapTable.setAnimalOnBoard();

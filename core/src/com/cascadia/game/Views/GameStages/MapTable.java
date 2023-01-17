@@ -19,7 +19,7 @@ public class MapTable extends Table {
     private boolean[][] animalOn;
     public int wildcardIndex = -1;
     public int animalIndex = wildcardIndex;
-    private Image currentWildcard;
+    public Image currentWildcard;
     private int[] lastPosition;
 
     public MapTable(MainGame mainGame, GameScreen gameScreen, Player player) {
@@ -60,7 +60,10 @@ public class MapTable extends Table {
         stack.setWidth(54);
         stack.setHeight(62);
         Image tile = new Image(new Texture("mapTile.png"));
+        Image overlay = new Image(new Texture("Map/mapTileOverlay.png"));
+        overlay.setVisible(false);
         stack.add(tile);
+        stack.add(overlay);
         stack.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -135,8 +138,14 @@ public class MapTable extends Table {
 
     }
 
-    public boolean[][] getAllowedTiles() {
-        return allowedTiles;
+    public void allowedTilesVisible(boolean isVisible) {
+        for (int i = 0; i < 30; i++) {
+            for (int j = 0; j < 30; j++) {
+                if (allowedTiles[i][j]) {
+                    mapTiles[i][j].getChild(1).setVisible(isVisible);
+                }
+            }
+        }
     }
 
     private void setWildcard(Image img, int posX, int posY) {
@@ -160,8 +169,8 @@ public class MapTable extends Table {
         mainGame.getCombination().wildcards[wildcardIndex].rotate();
         int x = lastPosition[0];
         int y = lastPosition[1];
-        mapTiles[x][y].getChild(1).setOrigin(27,31);
-        mapTiles[x][y].getChild(1).rotateBy(-60);
+        mapTiles[x][y].getChild(2).setOrigin(27,31);
+        mapTiles[x][y].getChild(2).rotateBy(-60);
     }
     private void setAnimal(int index, int posX, int posY) {
         mapTiles[posX][posY].add(gameScreen.combinationTable.getAnimalImg(index));
