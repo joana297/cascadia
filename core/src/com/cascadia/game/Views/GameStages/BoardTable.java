@@ -29,6 +29,7 @@ public class BoardTable extends Table {
     public Label roundsLeft;
     public TextButton rotateButton;
     public TextButton confirmButton;
+    public TextButton disposeAnimalButton;
 
     private Table[] otherOverlays;
 
@@ -132,16 +133,34 @@ public class BoardTable extends Table {
                         gameScreen.boardTable.rotateButton.setDisabled(true);
                         gameScreen.boardTable.getMainMapTable().allowedTilesVisible(false);
                         gameScreen.boardTable.getMainMapTable().currentWildcard = null;
+                        disposeAnimalButton.setVisible(true);
                         System.out.println("Wildcard confirmed");
                     } else if (animalIndex >= 0) {
                         mainMapTable.setAnimalOnBoard();
                         gameScreen.boardTable.getMainMapTable().animalIndex = -1;
                         gameScreen.combinationTable.setAnimalIndex(-1);
                         gameScreen.gameplayButtonTable.nextPlayerButton.setDisabled(false);
+                        disposeAnimalButton.setVisible(false);
                         System.out.println("Animal confirmed");
                     }
 
                 }
+            }
+        });
+
+
+        disposeAnimalButton = new TextButton("dispose", gameScreen.getSkin());
+        disposeAnimalButton.setVisible(false);
+        disposeAnimalButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                int animalIndex = gameScreen.boardTable.getMainMapTable().animalIndex;
+                mainGame.getBag().addAnimal(mainGame.getCombination().getAnimal(animalIndex));
+                gameScreen.combinationTable.disposeAnimal(animalIndex);
+                gameScreen.boardTable.getMainMapTable().animalIndex = -1;
+                gameScreen.combinationTable.setAnimalIndex(-1);
+                gameScreen.gameplayButtonTable.nextPlayerButton.setDisabled(false);
+                disposeAnimalButton.setVisible(false);
             }
         });
 
@@ -152,6 +171,8 @@ public class BoardTable extends Table {
         mainOverlayTable.add(rotateButton).left().padTop(20);
         mainOverlayTable.row();
         mainOverlayTable.add(confirmButton).left().padTop(10);
+        mainOverlayTable.row();
+        mainOverlayTable.add(disposeAnimalButton).left().padTop(10);
         return mainOverlayTable;
     }
 

@@ -93,6 +93,9 @@ public class MainGame {
         return rounds;
     }
 
+    public Bag getBag() {
+        return bag;
+    }
 
     public int getSpikes() {
         return spikes;

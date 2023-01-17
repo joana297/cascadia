@@ -91,6 +91,12 @@ public class CombinationTable extends Table {
         this.animalIsDisabled = disabled;
     }
 
+    /**
+     * returns the image of the animal from the combination table on the specified index,
+     * sets the image in the combination table at this index to null
+     * @param index
+     * @return
+     */
     public Image getWildcardImg(int index) {
         Image img = wildcardImg[index];
         wildcardImg[index] = null;
@@ -100,5 +106,8 @@ public class CombinationTable extends Table {
         Image img = animalImg[index];
         animalImg[index] = null;
         return img;
+    }
+    public void disposeAnimal(int index) {
+        animalImg[index].remove();
     }
 }

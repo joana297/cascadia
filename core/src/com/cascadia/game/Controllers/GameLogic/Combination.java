@@ -115,6 +115,13 @@ public class Combination {
     public Animal[] getAnimals() {
         return animals;
     }
+
+    /**
+     * returns the animal from the combination on the specified index,
+     * sets the animal in the combination at this index to null
+     * @param i
+     * @return
+     */
     public Animal getAnimal(int i) {
         Animal animal = animals[i];
         animals[i] = null;

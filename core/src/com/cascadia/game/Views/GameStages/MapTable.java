@@ -79,6 +79,7 @@ public class MapTable extends Table {
                     setWildcard(currentWildcard, posX, posY);
                 } else if (wildcardIndex == -1 && animalIndex >= 0 && wildcardOn[posX][posY] && !animalOn[posX][posY]) {
                     setAnimal(animalIndex, posX, posY);
+                    gameScreen.boardTable.disposeAnimalButton.setVisible(false);
                     System.out.println("set Animal");
                 } else if (wildcardIndex == -1 && animalIndex == -1) {
                     System.out.println("Nothing selected");
