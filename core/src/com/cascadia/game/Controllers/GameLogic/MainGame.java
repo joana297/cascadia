@@ -2,17 +2,13 @@ package com.cascadia.game.Controllers.GameLogic;
 
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Enum.ModeEnum;
-import com.cascadia.game.Views.GameScreen;
 
 public class MainGame {
-
-    private Cascadia cascadia;
     private Player[] players;
 
     //CurrentPlayer & Board
     private int idCurrentPlayer = 0;
     private Player currentPlayer;
-    private Board currentBoard;
     private StartcardList startcardList;
 
     //Combination
@@ -26,17 +22,12 @@ public class MainGame {
 
 
     public MainGame(Cascadia cascadia) {
-        this.cascadia = cascadia;
 
         this.startcardList = new StartcardList();
         this.wildcardList = new WildcardList();
-
-        //TODO is null
-
         this.bag = new Bag(20);
 
         combination = new Combination(wildcardList, bag);
-
         //orderPlayers(players);
     }
 
@@ -68,7 +59,7 @@ public class MainGame {
         return newOrder;
     }
 
-    public void setNextPlayer() {
+    public void setNextPlayerId() {
         if (rounds > 0) {
             if (idCurrentPlayer == players.length-1) {
                 idCurrentPlayer = 0;
@@ -78,21 +69,17 @@ public class MainGame {
             }
         }
     }
-
     public Player getCurrentPlayer() {
         return this.players[this.idCurrentPlayer];
     }
-
     public Combination getCombination() {
         return combination;
     }
 
 
-
     public void setPlayers(Player[] players) {
         this.players = players;
     }
-
     public Player[] getPlayers() {
         return players;
     }
@@ -100,7 +87,6 @@ public class MainGame {
     public void setMode(ModeEnum mode) {
         this.mode = mode;
     }
-
     public ModeEnum getMode() {
         return mode;
     }
@@ -108,6 +94,7 @@ public class MainGame {
     public int getRounds() {
         return rounds;
     }
+
 
     public int getSpikes() {
         return spikes;

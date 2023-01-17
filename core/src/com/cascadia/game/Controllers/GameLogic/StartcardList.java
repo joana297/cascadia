@@ -1,7 +1,5 @@
 package com.cascadia.game.Controllers.GameLogic;
 
-import com.badlogic.gdx.graphics.Texture;
-import java.io.File;
 import java.util.ArrayList;
 
 public class StartcardList {

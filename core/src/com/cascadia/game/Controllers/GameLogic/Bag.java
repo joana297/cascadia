@@ -3,20 +3,14 @@ package com.cascadia.game.Controllers.GameLogic;
 import com.badlogic.gdx.graphics.Texture;
 import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Enum.ModeEnum;
-
 import java.util.HashMap;
 
 
 public class Bag {
-
     private HashMap<Animal, Integer> animalHashMap;
-    ModeEnum mode;
-
-
-    public Bag(int amount, ModeEnum mode) {
+    public Bag(int amount) {
         // fill the Bag
         createAnimals(amount);
-        this.mode=mode;
     }
 
     /**
@@ -26,7 +20,7 @@ public class Bag {
     private void createAnimals(int amount) {
         animalHashMap = new HashMap<>();
         for (AnimalsEnum a : AnimalsEnum.values()) {
-            animalHashMap.put(new Animal(a, new Texture("Animal/" + a + "/tile.png"),mode), amount);
+            animalHashMap.put(new Animal(a, new Texture("Animal/" + a + "/tile.png")), amount);
         }
     }
 

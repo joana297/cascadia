@@ -20,6 +20,7 @@ public class Player {
         return name;
     }
 
+
     public void subRoundsLeft() {
         if (roundsLeft > 0) {
             this.roundsLeft--;
@@ -44,9 +45,6 @@ public class Player {
 
     public Board getBoard() {
         return board;
-    }
-    public void setBoard(Board board) {
-        this.board = board;
     }
 }
 

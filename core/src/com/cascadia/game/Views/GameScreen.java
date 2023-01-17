@@ -17,6 +17,7 @@ import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Views.GameStages.*;
+import com.cascadia.game.Views.MainMenuScreens.CreditsScreen;
 import com.cascadia.game.test.Assests;
 
 public class GameScreen extends ScreenAdapter {
@@ -35,17 +36,13 @@ public class GameScreen extends ScreenAdapter {
     //Tables
     public GameplayButtonTable gameplayButtonTable;
     public CombinationTable combinationTable;
+    public BoardTable boardTable;
     public RuleCardTable ruleCardTable;
 
 
-    //Player infos
+    //current Player infos
     private Player currentPlayer;
     private Player[] otherPlayers;
-
-    //Board Tables
-    private BoardStack[] boardsStacks;
-    private BoardStack mainBoard;
-    private BoardStack[] otherBoards;
 
 
     public GameScreen(Cascadia cascadia) {
@@ -58,30 +55,13 @@ public class GameScreen extends ScreenAdapter {
 
         //Tables
         gameplayButtonTable = new GameplayButtonTable(cascadia, this);
-        combinationTable = new CombinationTable(cascadia);
+        boardTable = new BoardTable(cascadia, this);
+        combinationTable = new CombinationTable(cascadia, this);
         ruleCardTable = new RuleCardTable(cascadia);
-
-        //Players
-        otherPlayers = new Player[mainGame.getPlayers().length-1];
-        otherBoards = new BoardStack[otherPlayers.length];
-
     }
 
     public void update() {
-        for (int i = 0; i < otherPlayers.length; i++) {
-            if (mainGame.getCurrentPlayer() == otherPlayers[i]) {
-                Player playerTemp = currentPlayer;
-                currentPlayer = otherPlayers[i];
-                otherPlayers[i] = playerTemp;
-            }
-        }
-        for (int i = 0; i < otherPlayers.length; i++) {
-            if (currentPlayer == otherPlayers[i]) {
-                BoardStack boardTemp = mainBoard;
-                mainBoard = otherBoards[i];
-                otherBoards[i] = boardTemp;
-            }
-        }
+        boardTable.update();
         combinationTable.getCombination();
         show();
     }
@@ -102,40 +82,23 @@ public class GameScreen extends ScreenAdapter {
         stage.addActor(mainTable);
 
 
+
         // Table First Row
-        mainTable.add();
+        mainTable.add(addMenueButtonsLeft());
         mainTable.add(addLogo()).width(250).height(81).padBottom(20);
-        mainTable.add();
-        mainTable.add();
-        addButton("Quit").addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                Gdx.app.exit();
-            }
-        });
+        mainTable.add(addMenueButtonsRight());
         mainTable.row();
 
         //Table Second Row
         mainTable.add();
         mainTable.add(gameplayButtonTable);
         mainTable.add();
-        mainTable.add();
-        addButton("Save").addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                System.out.println("Game saved");
-            }
-        });
         mainTable.row();
 
         //Table Third Row
         mainTable.add(combinationTable);
-        mainTable.add(addBoards());
-        mainTable.add();
-        mainTable.add();
+        mainTable.add(boardTable);
         mainTable.add(ruleCardTable);
-        mainTable.row();
-
     }
 
     @Override
@@ -146,7 +109,6 @@ public class GameScreen extends ScreenAdapter {
         stage.act();
         stage.draw();
     }
-
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height);
@@ -155,39 +117,52 @@ public class GameScreen extends ScreenAdapter {
     public Skin getSkin() {
         return skin;
     }
-    private TextButton addButton(String name) {
-        TextButton button = new TextButton(name, skin);
-        mainTable.add(button).center();
-        return button;
-    }
-
     private Image addLogo() {
         Image logo = new Image(new Texture("Logo.jpg"));
         return logo;
     }
-
-    private Table addBoards() {
-        boardsStacks = new BoardStack[mainGame.getPlayers().length];
-        for (int i = 0; i < mainGame.getPlayers().length; i++) {
-            boardsStacks[i] = new BoardStack(cascadia, this, mainGame.getPlayers()[i]);
-        }
-
-        Table boardTable = new Table().pad(20);
-        Table otherBoardsTable = new Table();
-
-        boardTable.add(boardsStacks[mainGame.getCurrentPlayer().getId()]).width(640).height(400).pad(0, 5, 0, 5);
-        boardTable.row();
-
-        int index = 0;
-        for (int i = 0; i < mainGame.getPlayers().length; i++) {
-            if (mainGame.getPlayers()[index] != mainGame.getCurrentPlayer()) {
-                otherBoardsTable.add(boardsStacks[index]).width(200).height(100).pad(0,5,0,5);
+    private Table addMenueButtonsLeft() {
+        Table buttonTable = new Table();
+        TextButton menueButton = new TextButton("Menue", skin);
+        menueButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                cascadia.setScreen(new MainMenuScreen(cascadia));
             }
-            index++;
-        }
-        boardTable.add(otherBoardsTable).fill();
-        return boardTable;
+        });
+        buttonTable.add(menueButton).left().padBottom(20);
+        buttonTable.row();
+        TextButton creditsButton = new TextButton("Credits", skin);
+        creditsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Credits clicked");
+                cascadia.setScreen(new CreditsScreen(cascadia));
+            }
+        });
+        buttonTable.add(creditsButton).left();
+        return buttonTable;
+    }
+    private Table addMenueButtonsRight() {
+        Table buttonTable = new Table();
+        TextButton saveButton = new TextButton("Save", skin);
+        saveButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Saved Game");
+            }
+        });
+        buttonTable.add(saveButton).right().padBottom(20);
+        buttonTable.row();
+        TextButton quitButton = new TextButton("Quit", skin);
+        quitButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                Gdx.app.exit();
+            }
+        });
+        buttonTable.add(quitButton).right();
+        return buttonTable;
     }
 
-    //To Do: function to fill the boards in the table
 }

@@ -16,13 +16,13 @@ public class Cascadia extends Game {
     public Music gameMusic;
     public Sound clickSound;
     public boolean musicOn = true;
+    public boolean soundOn = true;
 
     public Assests assests;
     private MainGame mainGame;
 
     public MainMenuScreen mainMenuScreen;
     public SettingsScreen settingsScreen;
-
     @Override
     public void create() {
         this.assests = new Assests();

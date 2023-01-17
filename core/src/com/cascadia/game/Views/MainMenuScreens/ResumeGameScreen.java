@@ -3,117 +3,94 @@ package com.cascadia.game.Views.MainMenuScreens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Views.MainMenuScreen;
+import com.cascadia.game.Views.NewGameScreens.PlayerNumberScreen;
+import com.cascadia.game.test.Assests;
 
 import java.util.ArrayList;
 
 import static com.badlogic.gdx.net.HttpRequestBuilder.json;
 
-public class ResumeGameScreen implements Screen {
-    public final Cascadia cascadia;
-    Stage stage;
-    TextButton backButton;
-    TextButton[] games;
+public class ResumeGameScreen extends ScreenAdapter {
+    final Cascadia cascadia;
+    private Stage stage;
+    private Viewport viewport;
+    private AssetManager assetManager;
+    private Skin skin;
+    private Table mainTable;
 
-    public void readJsonFile()
-    {
-//        ArrayList<String> list = json.fromJson(ArrayList.class,
-//                Gdx.files.internal("SavedGames/games.json"));
-//        for (String v : list) {
-//            System.out.println(list);
-        //}
-    }
     public ResumeGameScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
-
-        stage = new Stage(new ScreenViewport());
-        //backButton = cascadia.createButton("Back", stage);
-        //stage.getRoot().setPosition((cascadia.CANVAS_WIDTH / 2) - (backButton.getWidth() / 2), cascadia.CANVAS_HEIGHT / 2);
-        backButton.setPosition(0, 0);
-        games = new TextButton[2];
-        createGames();
-        addEvent();
-        readJsonFile();
-    }
-
-    private void addEvent() {
-        Gdx.input.setInputProcessor(new InputAdapter() {
-            @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
-                if ((x <= stage.getRoot().getX() + backButton.getWidth()) && (x>=stage.getRoot().getX() )) {
-                    if ((y <= stage.getRoot().getY()) && (y >= stage.getRoot().getY() - backButton.getHeight()))
-                        cascadia.setScreen(new MainMenuScreen(cascadia));
-                }
-                float startY=stage.getRoot().getY()-backButton.getHeight()-10;
-                float endY=stage.getRoot().getY()-backButton.getHeight()-10-games[0].getHeight();
-                for(int i=0;i<games.length;i++)
-                {
-                    if ((x <= stage.getRoot().getX() + games[i].getWidth()) && (x>=stage.getRoot().getX() )) {
-                        if ((y <= startY) && (y >= endY))
-                            System.out.println("u clikced on the "+i+" item");
-                        //    cascadia.setScreen(new MainMenuScreen(cascadia));
-                        startY-=games[i].getHeight()-10;
-                        endY-=games[i].getHeight()-10;
-                    }
-                }
-                dispose();
-                return true;
-            }
-        });
-    }
-
-    public void createGames() {
-        int y = (int) (backButton.getHeight() + 10);
-        for (int i = 0; i < games.length; i++) {
-            //games[i] = cascadia.createButton("Game date or name", stage);
-
-            games[i].setPosition(0, y);
-
-            y += games[i].getHeight() + 10;
-        }
+        this.assetManager = cascadia.assests.getAssetManager();
+        skin = assetManager.get(Assests.SKIN);
     }
 
     @Override
     public void show() {
+        viewport = new ExtendViewport(1280, 700);
+        stage = new Stage(viewport);
+        Gdx.input.setInputProcessor(stage);
+
+        mainTable = new Table();
+        mainTable.setFillParent(true);
+        stage.addActor(mainTable);
+
+        mainTable.add(new Label("RESUME GAME", skin, "title")).padBottom(10);
+        mainTable.row();
+        addBackButton("Back").addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                cascadia.setScreen(new MainMenuScreen(cascadia));
+            }
+        });
 
     }
 
+
+    private TextButton addButton(String name) {
+        TextButton button = new TextButton(name, skin);
+        mainTable.add(button).fillX().padBottom(10);
+        mainTable.row();
+        return button;
+    }
+
+    private TextButton addBackButton(String name) {
+        TextButton button = new TextButton(name, skin);
+        mainTable.add(button).width(100).padTop(50);
+        mainTable.row();
+        return button;
+    }
+
+
     @Override
-    public void render(float v) {
-       cascadia.setBackground();
-        //cascadia.batch.begin();
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0.2f, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        stage.act();
         stage.draw();
-        //cascadia.batch.end();
-    }
-
-    @Override
-    public void resize(int i, int i1) {
 
     }
 
     @Override
-    public void pause() {
-
-    }
-
-    @Override
-    public void resume() {
-
-    }
-
-    @Override
-    public void hide() {
-
-    }
-
-    @Override
-    public void dispose() {
-
+    public void resize(int width, int height) {
+        viewport.update(width, height);
     }
 }

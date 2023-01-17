@@ -1,9 +1,12 @@
 package com.cascadia.game.Controllers.GameLogic;
 
+import java.util.ArrayList;
+
 public class Board {
     private Startcard startcard;
     private Wildcard[][] wildcards;
     private Animal[][] animals;
+
 
 
     public Board(Startcard startcard)  {
@@ -37,6 +40,15 @@ public class Board {
     }
     public Animal getAnimal(Animal animal, int posX, int posY) {
         return animals[posX][posY];
+    }
+
+
+    public void getWildcards() {
+        for (int i = 0; i < 30; i++) {
+            for (int j = 0; j < 30; j++) {
+                System.out.println(wildcards[i][j]);
+            }
+        }
     }
 
 }

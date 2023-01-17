@@ -58,6 +58,7 @@ public class PlayerNumberScreen extends ScreenAdapter {
         addBackButton("Back").addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                cascadia.setMainGame(null);
                 cascadia.setScreen(new MainMenuScreen(cascadia));
             }
         });

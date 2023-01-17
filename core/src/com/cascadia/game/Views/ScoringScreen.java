@@ -30,10 +30,6 @@ public class ScoringScreen extends ScreenAdapter {
 
     public GameplayButtonTable gameplayButtonTable;
     public CombinationTable combinationTable;
-
-
-    public MenuStage menuStage;
-    //public RuleCardsStage ruleCardsStage;
     public GameplayButtonTable playMenuStage;
 
 
