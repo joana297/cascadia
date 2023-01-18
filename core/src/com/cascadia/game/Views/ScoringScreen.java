@@ -96,7 +96,6 @@ private void PlayerScoring(){
         scoringTable.add(new Label(new String(String.valueOf(riverScoring)), skin, "default"));
         scoringTable.row();
         scoringTable.add(new Label(new String(String.valueOf(wetLandScoring)), skin, "default"));
-        scoringTable.row();
     }
 }
     private void setPlayerScoring(int index) {

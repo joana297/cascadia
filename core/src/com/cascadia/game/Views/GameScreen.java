@@ -74,7 +74,6 @@ public class GameScreen extends ScreenAdapter {
 
         //stage.setDebugAll(true);
 
-
         mainTable = new Table();
         mainTable.setFillParent(true);
         mainTable.center();
