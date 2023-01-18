@@ -17,7 +17,7 @@ public class MainGame {
     private Bag bag;
 
     private ModeEnum mode;
-    private int rounds = 20;
+    private int rounds = 2;
     private int spikes = 25;
 
 

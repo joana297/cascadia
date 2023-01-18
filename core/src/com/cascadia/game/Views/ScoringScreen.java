@@ -52,6 +52,7 @@ public class ScoringScreen extends ScreenAdapter {
     public CombinationTable combinationTable;
     public GameplayButtonTable playMenuStage;
 
+    private Table scoringTable;
 
     public ScoringScreen(Cascadia cascadia) {
         this.cascadia = cascadia;
@@ -59,9 +60,10 @@ public class ScoringScreen extends ScreenAdapter {
         this.assetManager = cascadia.assests.getAssetManager();
         skin = assetManager.get(Assests.SKIN);
 
+
         players=mainGame.getPlayers();
         scorings = mainGame.getScoring();
-        PlayerScoring();
+
         //Tables
         //gameplayButtonTable = new GameplayButtonTable(cascadia, this);
         //combinationTable = new CombinationTable(cascadia);
@@ -72,13 +74,29 @@ public class ScoringScreen extends ScreenAdapter {
         // playMenuStage = new PlayMenuStage(cascadia, this);
         // playersBoardsStage = new PlayersBoardsStage(cascadia, this);
 
+
     }
 private void PlayerScoring(){
     for (int i = 0; i < players.length; i++) {
        String playerName= players[i].getName();
        int spikes= players[i].getSpikes();
         setPlayerScoring(i);
-
+        scoringTable.add(new Label(playerName, skin, "title"));
+    }
+    scoringTable.row();
+    for (int i = 0; i < players.length; i++) {
+        scoringTable.add(new Label(new String(String.valueOf(dessertScoring)), skin, "default"));
+        scoringTable.row();
+        scoringTable.add(new Label(new String(String.valueOf(forestScroing)), skin, "default"));
+        scoringTable.row();
+        scoringTable.add(new Label(new String(String.valueOf(mountainScoring)), skin, "default"));
+        scoringTable.row();
+        scoringTable.add(new Label(new String(String.valueOf(dessertScoring)), skin, "default"));
+        scoringTable.row();
+        scoringTable.add(new Label(new String(String.valueOf(riverScoring)), skin, "default"));
+        scoringTable.row();
+        scoringTable.add(new Label(new String(String.valueOf(wetLandScoring)), skin, "default"));
+        scoringTable.row();
     }
 }
     private void setPlayerScoring(int index) {
@@ -108,6 +126,10 @@ private void PlayerScoring(){
 
         stage.setDebugAll(true);
 
+        //put the two methods from the constructor to show function
+        scoringTable = new Table();
+        PlayerScoring();
+
         mainTable = new Table();
         mainTable.setFillParent(true);
 
@@ -122,19 +144,20 @@ private void PlayerScoring(){
 
         //Table Second Row
         mainTable.add();
-        mainTable.add(gameplayButtonTable);
+        mainTable.add();
         mainTable.add();
         mainTable.add();
         mainTable.row();
 
         //Table Third Row
-        mainTable.add(combinationTable);
+        mainTable.add();
         mainTable.add();
         mainTable.add();
         mainTable.add();
         mainTable.row();
 
-        mainTable.add();
+        //Table Fourth Row
+        mainTable.add(scoringTable);
         mainTable.add();
         mainTable.add();
         mainTable.add();
