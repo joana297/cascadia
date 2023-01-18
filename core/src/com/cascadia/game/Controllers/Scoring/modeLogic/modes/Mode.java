@@ -1,4 +1,4 @@
-package com.cascadia.game.Controllers.Scoring.modeLogic;
+package com.cascadia.game.Controllers.Scoring.modeLogic.modes;
 
 import com.cascadia.game.Controllers.GameLogic.Animal;
 
@@ -8,7 +8,7 @@ public  abstract class Mode {
   protected Mode(Animal[][] animals)
   {
     this.animals=animals;
-    System.out.println("kjkejb");
+
   }
 
   public abstract   int getBearScore();
