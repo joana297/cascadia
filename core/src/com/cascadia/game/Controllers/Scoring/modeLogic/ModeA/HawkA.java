@@ -1,7 +1,7 @@
-package com.cascadia.game.Controllers.GameLogic.modeLogic.ModeA;
+package com.cascadia.game.Controllers.Scoring.modeLogic.ModeA;
 
 import com.cascadia.game.Controllers.GameLogic.Animal;
-import com.cascadia.game.Controllers.GameLogic.modeLogic.Mode;
+import com.cascadia.game.Controllers.Scoring.modeLogic.Mode;
 
 public class HawkA extends Mode {
     boolean hasHawkNeighbor()

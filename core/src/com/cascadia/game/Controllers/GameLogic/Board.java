@@ -46,5 +46,8 @@ public class Board {
     public Wildcard[][] getWildcards() {
         return wildcards;
     }
+    public Animal[][] getAnimals(){
+        return animals;
+    }
 
 }

@@ -1,4 +1,4 @@
-package com.cascadia.game.Controllers.GameLogic.modeLogic;
+package com.cascadia.game.Controllers.Scoring.modeLogic;
 
 import com.cascadia.game.Controllers.GameLogic.Animal;
 

@@ -1,11 +1,11 @@
 package com.cascadia.game.Controllers.GameLogic;
 
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Controllers.Scoring.modeLogic.Scoring;
 import com.cascadia.game.Enum.ModeEnum;
 
 public class MainGame {
     private Player[] players;
-
     //CurrentPlayer & Board
     private int idCurrentPlayer = 0;
     private Player currentPlayer;
@@ -30,7 +30,15 @@ public class MainGame {
         combination = new Combination(wildcardList, bag);
         //orderPlayers(players);
     }
-
+    public Scoring[] Score()
+    {
+        Scoring[] scorings=new Scoring[players.length];
+        for(int i=0;i< scorings.length;i++)
+        {
+            scorings[i]=new Scoring(players[i]);
+        }
+       return scorings;
+    }
     public Player[] createPlayers(int num) {
         players = new Player[num];
         return players;

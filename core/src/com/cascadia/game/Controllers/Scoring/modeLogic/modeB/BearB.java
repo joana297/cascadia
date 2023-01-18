@@ -1,7 +1,7 @@
-package com.cascadia.game.Controllers.GameLogic.modeLogic.modeB;
+package com.cascadia.game.Controllers.Scoring.modeLogic.modeB;
 
 import com.cascadia.game.Controllers.GameLogic.Animal;
-import com.cascadia.game.Controllers.GameLogic.modeLogic.Mode;
+import com.cascadia.game.Controllers.Scoring.modeLogic.Mode;
 
 public class BearB extends Mode {
     @Override
