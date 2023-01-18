@@ -61,7 +61,7 @@ public class ScoringScreen extends ScreenAdapter {
         skin = assetManager.get(Assests.SKIN);
 
 
-        players=mainGame.getPlayers();
+        players = mainGame.getPlayers();
         scorings = mainGame.getScoring();
 
         //Tables
@@ -76,45 +76,47 @@ public class ScoringScreen extends ScreenAdapter {
 
 
     }
-private void PlayerScoring(){
-    for (int i = 0; i < players.length; i++) {
-       String playerName= players[i].getName();
-       int spikes= players[i].getSpikes();
-        setPlayerScoring(i);
-        scoringTable.add(new Label(playerName, skin, "title"));
+
+    private void PlayerScoring() {
+        for (int i = 0; i < players.length; i++) {
+            String playerName = players[i].getName();
+            int spikes = players[i].getSpikes();
+            setPlayerScoring(i);
+            scoringTable.add(new Label(playerName, skin, "title"));
+        }
+        scoringTable.row();
+        for (int i = 0; i < players.length; i++) {
+            scoringTable.add(new Label(new String(String.valueOf(dessertScoring)), skin, "default"));
+            scoringTable.row();
+            scoringTable.add(new Label(new String(String.valueOf(forestScroing)), skin, "default"));
+            scoringTable.row();
+            scoringTable.add(new Label(new String(String.valueOf(mountainScoring)), skin, "default"));
+            scoringTable.row();
+            scoringTable.add(new Label(new String(String.valueOf(dessertScoring)), skin, "default"));
+            scoringTable.row();
+            scoringTable.add(new Label(new String(String.valueOf(riverScoring)), skin, "default"));
+            scoringTable.row();
+            scoringTable.add(new Label(new String(String.valueOf(wetLandScoring)), skin, "default"));
+        }
     }
-    scoringTable.row();
-    for (int i = 0; i < players.length; i++) {
-        scoringTable.add(new Label(new String(String.valueOf(dessertScoring)), skin, "default"));
-        scoringTable.row();
-        scoringTable.add(new Label(new String(String.valueOf(forestScroing)), skin, "default"));
-        scoringTable.row();
-        scoringTable.add(new Label(new String(String.valueOf(mountainScoring)), skin, "default"));
-        scoringTable.row();
-        scoringTable.add(new Label(new String(String.valueOf(dessertScoring)), skin, "default"));
-        scoringTable.row();
-        scoringTable.add(new Label(new String(String.valueOf(riverScoring)), skin, "default"));
-        scoringTable.row();
-        scoringTable.add(new Label(new String(String.valueOf(wetLandScoring)), skin, "default"));
-    }
-}
+
     private void setPlayerScoring(int index) {
         //Animals
-         bearScoring=scorings[index].getBearScore();
-         buzzardScoring=scorings[index].getBuzzardScore();
-         deerScoring=scorings[index].getDeerScore();
-         foxScoring=scorings[index].getFoxScore();
-         salmonScoring=scorings[index].getSalmonScore();
-         totalAnimalsScoring=scorings[index].getTotalAnimalsScore();
+        bearScoring = scorings[index].getBearScore();
+        buzzardScoring = scorings[index].getBuzzardScore();
+        deerScoring = scorings[index].getDeerScore();
+        foxScoring = scorings[index].getFoxScore();
+        salmonScoring = scorings[index].getSalmonScore();
+        totalAnimalsScoring = scorings[index].getTotalAnimalsScore();
         //WildCards
-         dessertScoring=scorings[index].getDesertScore();
-         forestScroing=scorings[index].getForestScore();
-         mountainScoring=scorings[index].getMountainScore();
-         riverScoring=scorings[index].getRiverScore();
-         wetLandScoring=scorings[index].getWetLandScore();
-         totalWildCardScoing=scorings[index].getTotalWildCardsScore();
+        dessertScoring = scorings[index].getDesertScore();
+        forestScroing = scorings[index].getForestScore();
+        mountainScoring = scorings[index].getMountainScore();
+        riverScoring = scorings[index].getRiverScore();
+        wetLandScoring = scorings[index].getWetLandScore();
+        totalWildCardScoing = scorings[index].getTotalWildCardsScore();
         //total scoring
-         totalScoring=scorings[index].getTotalScore();
+        totalScoring = scorings[index].getTotalScore();
     }
 
     @Override

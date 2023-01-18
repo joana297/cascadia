@@ -1,5 +1,6 @@
 package com.cascadia.game.Views.MainMenuScreens;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
@@ -12,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
+import com.cascadia.game.Views.GameScreen;
 import com.cascadia.game.Views.MainMenuScreen;
 import com.cascadia.game.test.Assests;
 
@@ -24,13 +26,16 @@ public class CreditsScreen extends ScreenAdapter {
     private Table mainTable;
     private Label headlineLabel;
     private Label textLabel;
+     String backTo;
 
-    public CreditsScreen(Cascadia cascadia) {
+    public CreditsScreen(Cascadia cascadia,String backTO) {
         this.cascadia = cascadia;
         this.assetManager = cascadia.assests.getAssetManager();
+        this.backTo=backTO;
         skin = assetManager.get(Assests.SKIN);
         createText();
     }
+
     @Override
     public void show() {
         viewport = new ExtendViewport(1280, 700);
@@ -48,7 +53,13 @@ public class CreditsScreen extends ScreenAdapter {
         addBackButton("Back").addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                //TODO
+                if(backTo=="Main menu")
                 cascadia.setScreen(new MainMenuScreen(cascadia));
+                else
+                    cascadia.setScreen(new GameScreen(cascadia));
+
+
             }
         });
 

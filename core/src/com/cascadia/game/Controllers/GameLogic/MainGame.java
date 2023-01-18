@@ -30,15 +30,15 @@ public class MainGame {
         combination = new Combination(wildcardList, bag);
         //orderPlayers(players);
     }
-    public Scoring[] getScoring()
-    {
-        Scoring[] scorings=new Scoring[players.length];
-        for(int i=0;i< scorings.length;i++)
-        {
-            scorings[i]=new Scoring(players[i],mode);
+
+    public Scoring[] getScoring() {
+        Scoring[] scorings = new Scoring[players.length];
+        for (int i = 0; i < scorings.length; i++) {
+            scorings[i] = new Scoring(players[i], mode);
         }
-       return scorings;
+        return scorings;
     }
+
     public Player[] createPlayers(int num) {
         players = new Player[num];
         return players;
@@ -59,7 +59,7 @@ public class MainGame {
         Player[] newOrder = new Player[length];
         int i = 0;
         while (length > 0) {
-            int index = (int) (Math.random()*length-1);
+            int index = (int) (Math.random() * length - 1);
             newOrder[i] = players[index];
             i++;
             length--;
@@ -68,16 +68,18 @@ public class MainGame {
     }
 
     public void setNextPlayerId() {
-        if (idCurrentPlayer == players.length-1) {
+        if (idCurrentPlayer == players.length - 1) {
             idCurrentPlayer = 0;
             rounds--;
         } else {
             this.idCurrentPlayer++;
         }
     }
+
     public Player getCurrentPlayer() {
         return this.players[this.idCurrentPlayer];
     }
+
     public Combination getCombination() {
         return combination;
     }
@@ -86,6 +88,7 @@ public class MainGame {
     public void setPlayers(Player[] players) {
         this.players = players;
     }
+
     public Player[] getPlayers() {
         return players;
     }
@@ -93,6 +96,7 @@ public class MainGame {
     public void setMode(ModeEnum mode) {
         this.mode = mode;
     }
+
     public ModeEnum getMode() {
         return mode;
     }
@@ -108,9 +112,11 @@ public class MainGame {
     public int getSpikes() {
         return spikes;
     }
+
     public void addSpike() {
         this.spikes++;
     }
+
     public void subSpike() {
         if (spikes > 0) {
             this.spikes--;
