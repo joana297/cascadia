@@ -1,10 +1,14 @@
 package com.cascadia.game.Controllers.Scoring.modeLogic.modes;
 
+import com.cascadia.game.Controllers.GameLogic.Animal;
 import com.cascadia.game.Controllers.Scoring.modeLogic.Mode;
 import com.cascadia.game.Controllers.Scoring.modeLogic.modes.ModeALogic.*;
 
 public class ModeA extends Mode {
 
+public ModeA(Animal[][] animals){
+    super(animals);
+}
     @Override
     public int getBearScore() {
         BearA bearA=new BearA();

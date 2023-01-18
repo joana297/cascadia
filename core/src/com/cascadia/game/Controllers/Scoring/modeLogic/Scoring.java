@@ -25,11 +25,11 @@ public class Scoring {
         switch (m)
         {
 
-            case A:{mode=new ModeA(); break;}
-            case B:{mode=new ModeB(); break;}
-            case C:{mode=new ModeC(); break;}
-            case D:{mode=new ModeD(); break;}
-            case EASY:{mode=new ModeEasy(); break;}
+            case A:{mode=new ModeA(animals); break;}
+            case B:{mode=new ModeB(animals); break;}
+            case C:{mode=new ModeC(animals); break;}
+            case D:{mode=new ModeD(animals); break;}
+            case EASY:{mode=new ModeEasy(animals); break;}
             default:
                 System.out.println("no matching mode");
 
