@@ -26,12 +26,12 @@ public class CreditsScreen extends ScreenAdapter {
     private Table mainTable;
     private Label headlineLabel;
     private Label textLabel;
-     String backTo;
+     GameScreen gameScreen;
 
-    public CreditsScreen(Cascadia cascadia,String backTO) {
+    public CreditsScreen(Cascadia cascadia,GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.assetManager = cascadia.assests.getAssetManager();
-        this.backTo=backTO;
+        this.gameScreen=gameScreen;
         skin = assetManager.get(Assests.SKIN);
         createText();
     }
@@ -54,10 +54,10 @@ public class CreditsScreen extends ScreenAdapter {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 //TODO
-                if(backTo=="Main menu")
+               if(gameScreen==null)
                 cascadia.setScreen(new MainMenuScreen(cascadia));
                 else
-                    cascadia.setScreen(new GameScreen(cascadia));
+                    cascadia.setScreen(gameScreen);
 
 
             }

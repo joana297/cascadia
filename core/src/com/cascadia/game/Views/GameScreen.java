@@ -132,12 +132,13 @@ public class GameScreen extends ScreenAdapter {
         buttonTable.add(menueButton).left().padBottom(20);
         buttonTable.row();
         TextButton creditsButton = new TextButton("Credits", skin);
+        GameScreen gameScreen=this;
         creditsButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 System.out.println("Credits clicked");
                 //TODO
-                cascadia.setScreen(new CreditsScreen(cascadia,"GameScreen"));
+                cascadia.setScreen(new CreditsScreen(cascadia,gameScreen));
             }
         });
         buttonTable.add(creditsButton).left();
