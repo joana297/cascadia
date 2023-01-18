@@ -6,6 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.*;
+import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Views.GameScreen;
 
 
@@ -19,7 +20,7 @@ public class CombinationTable extends Table {
     private Image[] animalImg = {null, null, null, null};
 
     private int wildcardIndex = -1;
-    private int animalIndex = -1;
+    private int animalIndex = wildcardIndex;
     public boolean wildcardIsDisabled = false;
     public boolean animalIsDisabled = true;
 
@@ -34,7 +35,7 @@ public class CombinationTable extends Table {
         this.clear();
 
         combination = mainGame.getCombination();
-        gameScreen.gameplayButtonTable.removeAnimalsButton.setDisabled(combination.isOverPop());
+        gameScreen.gameplayButtonTable.removeAnimalsButton.setDisabled(!combination.isOverPop());
 
         for (int i = 0; i <combination.getWildcards().length; i++) {
             int index = i;
@@ -46,12 +47,16 @@ public class CombinationTable extends Table {
                 public void clicked(InputEvent event, float x, float y) {
                     if (!wildcardIsDisabled) {
                         setWildcardIndex(index);
-                        combination.setWildcardIndex(index);
+                        gameScreen.boardTable.getMainMapTable().wildcardIndex = wildcardIndex;
+                        combination.setWildcardIndex(wildcardIndex);
+                        setAnimalIndex(wildcardIndex);
+                        gameScreen.boardTable.getMainMapTable().animalIndex = wildcardIndex;
+                        combination.setAnimalsIndex(wildcardIndex);
                         System.out.println("WildcardIndex: " + wildcardIndex);
+                        gameScreen.boardTable.getMainMapTable().allowedTilesVisible(true);
                     }
                 }
             });
-
             this.add(wildcard).width(87).height(100).padBottom(10).padTop(10);
 
 
@@ -62,7 +67,8 @@ public class CombinationTable extends Table {
                 public void clicked(InputEvent event, float x, float y) {
                     if (!animalIsDisabled) {
                         setAnimalIndex(index);
-                        combination.setAnimalsIndex(index);
+                        gameScreen.boardTable.getMainMapTable().animalIndex = animalIndex;
+                        combination.setAnimalsIndex(animalIndex);
                         System.out.println("AnimalIndex: " + animalIndex);
                     }
                 }
@@ -72,14 +78,8 @@ public class CombinationTable extends Table {
         }
     }
 
-    public int getWildcardIndex() {
-        return wildcardIndex;
-    }
     public void setWildcardIndex(int i) {
         wildcardIndex = i;
-    }
-    public int getAnimalIndex() {
-        return animalIndex;
     }
     public void setAnimalIndex(int i) {
         animalIndex = i;
@@ -92,6 +92,12 @@ public class CombinationTable extends Table {
         this.animalIsDisabled = disabled;
     }
 
+    /**
+     * returns the image of the animal from the combination table on the specified index,
+     * sets the image in the combination table at this index to null
+     * @param index
+     * @return
+     */
     public Image getWildcardImg(int index) {
         Image img = wildcardImg[index];
         wildcardImg[index] = null;
@@ -101,5 +107,8 @@ public class CombinationTable extends Table {
         Image img = animalImg[index];
         animalImg[index] = null;
         return img;
+    }
+    public void disposeAnimal(int index) {
+        animalImg[index].remove();
     }
 }

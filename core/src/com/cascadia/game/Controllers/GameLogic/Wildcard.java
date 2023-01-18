@@ -17,7 +17,7 @@ public class Wildcard extends Actor {
     public Wildcard(int id, AreasEnum[] areas, AnimalsEnum[] animals, boolean spike, Texture img) {
         this.id = id;
         setAreas(areas);
-        this.animals = animals;
+        setAnimals(animals);
         this.hasSpike = spike;
         this.image = img;
     }
@@ -52,6 +52,14 @@ public class Wildcard extends Actor {
     }
 
 
+    private void setAnimals(AnimalsEnum[] animals) {
+        this.animals = new AnimalsEnum[animals.length];
+
+        for (int i = 0; i < animals.length; i++) {
+            this.animals[i] = animals[i];
+        }
+    }
+
     /**
      * placing an Animal on the Wildcard
      * only allowed when there is no Animal already on the Card
@@ -73,9 +81,10 @@ public class Wildcard extends Actor {
     public void rotate() {
         AreasEnum[] areaRotate = new AreasEnum[areas.length];
 
+
         areaRotate[0] = areas[areas.length - 1];
-        for (int i = 1; i < areas.length - 1; i++) {
-            areaRotate[i] = areas[i - 1];
+        for (int i = 1; i < areas.length; i++) {
+            areaRotate[i] = areas[i-1];
         }
         for (int i = 0; i < areaRotate.length; i++) {
             this.areas[i] = areaRotate[i];
@@ -87,6 +96,11 @@ public class Wildcard extends Actor {
     public AreasEnum[] getAreas() {
         return areas;
     }
+
+    public AnimalsEnum[] getAnimals() {
+        return animals;
+    }
+
     public Animal getAnimal() {
        return placedAnimal;
     }

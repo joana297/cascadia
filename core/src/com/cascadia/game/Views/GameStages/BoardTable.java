@@ -27,8 +27,9 @@ public class BoardTable extends Table {
     private Table mainOverlay;
     public Label currentPlayerName;
     public Label roundsLeft;
-    private TextButton rotateButton;
-    private TextButton confirmButton;
+    public TextButton rotateButton;
+    public TextButton confirmButton;
+    public TextButton disposeAnimalButton;
 
     private Table[] otherOverlays;
 
@@ -84,16 +85,16 @@ public class BoardTable extends Table {
     private void addBoardsToTable() {
         //this.clear();
 
-        this.add(mainStack).width(640).height(400);
+        this.add(mainStack).width(640).height(400).pad(0,5,0,5);
         this.row();
-        this.add(createOtherBoards()).width(640).height(100).padTop(20);
+        this.add(createOtherBoards()).width(640).height(100).pad(20,-5,0,-5);
     }
 
     //sets the Boards of the not current Players to the horizontal table on the bottom
     private Table createOtherBoards() {
         Table others = new Table();
         for (int i = 0; i < otherStacks.length; i++) {
-            others.add(otherStacks[i]).width(200).height(100);
+            others.add(otherStacks[i]).width(200).height(100).pad(0,10,0,10);
         }
         return others;
     }
@@ -108,9 +109,11 @@ public class BoardTable extends Table {
         rotateButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                mainGame.getCombination().getWildcard(mainGame.getCombination().getWildcardIndex()).rotate();
-                //Board Tile um xy Grad drehen
-                System.out.println("Rotate clicked");
+                if (!rotateButton.isDisabled()) {
+                    mainMapTable.rotate();
+                    update();
+                    System.out.println("Rotate clicked");
+                }
             }
         });
 
@@ -119,17 +122,58 @@ public class BoardTable extends Table {
         confirmButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                System.out.println("Tile confirmed");
+                if (!confirmButton.isDisabled()) {
+                    int wildcardIndex = gameScreen.boardTable.getMainMapTable().wildcardIndex;
+                    int animalIndex = gameScreen.boardTable.getMainMapTable().animalIndex;
+                    if (wildcardIndex >= 0) {
+                        mainMapTable.setWildcardOnBoard();
+                        gameScreen.combinationTable.setAnimalIndex(wildcardIndex);
+                        gameScreen.boardTable.getMainMapTable().wildcardIndex = -1;
+                        gameScreen.combinationTable.setWildcardIndex(-1);
+                        gameScreen.boardTable.rotateButton.setDisabled(true);
+                        gameScreen.boardTable.getMainMapTable().allowedTilesVisible(false);
+                        gameScreen.boardTable.getMainMapTable().currentWildcard = null;
+                        disposeAnimalButton.setVisible(true);
+                        System.out.println("Wildcard confirmed");
+                    } else if (animalIndex >= 0) {
+                        mainMapTable.setAnimalOnBoard();
+                        gameScreen.boardTable.getMainMapTable().animalIndex = -1;
+                        gameScreen.combinationTable.setAnimalIndex(-1);
+                        gameScreen.gameplayButtonTable.nextPlayerButton.setDisabled(false);
+                        gameScreen.boardTable.getMainMapTable().currentAnimal = null;
+                        disposeAnimalButton.setVisible(false);
+                        System.out.println("Animal confirmed");
+                    }
+
+                }
             }
         });
 
-        Table mainOverlayTable = new Table().align(Align.topLeft);
+
+        disposeAnimalButton = new TextButton("dispose", gameScreen.getSkin());
+        disposeAnimalButton.setVisible(false);
+        disposeAnimalButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                int animalIndex = gameScreen.boardTable.getMainMapTable().animalIndex;
+                mainGame.getBag().addAnimal(mainGame.getCombination().getAnimal(animalIndex));
+                gameScreen.combinationTable.disposeAnimal(animalIndex);
+                gameScreen.boardTable.getMainMapTable().animalIndex = -1;
+                gameScreen.combinationTable.setAnimalIndex(-1);
+                gameScreen.gameplayButtonTable.nextPlayerButton.setDisabled(false);
+                disposeAnimalButton.setVisible(false);
+            }
+        });
+
+        Table mainOverlayTable = new Table().align(Align.topLeft).padLeft(10);
         mainOverlayTable.add(currentPlayerName).left();
         mainOverlayTable.add(roundsLeft).padLeft(20);
         mainOverlayTable.row();
         mainOverlayTable.add(rotateButton).left().padTop(20);
         mainOverlayTable.row();
-        mainOverlayTable.add(confirmButton).left().padTop(20);
+        mainOverlayTable.add(confirmButton).left().padTop(10);
+        mainOverlayTable.row();
+        mainOverlayTable.add(disposeAnimalButton).left().padTop(10);
         return mainOverlayTable;
     }
 
@@ -141,6 +185,9 @@ public class BoardTable extends Table {
     }
 
 
+    public MapTable getMainMapTable() {
+        return mainMapTable;
+    }
 
     //gets the current Player with its Board, RoundsLeft, Spikes, etc.
     public void update() {

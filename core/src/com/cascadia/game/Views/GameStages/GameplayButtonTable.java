@@ -1,33 +1,31 @@
 package com.cascadia.game.Views.GameStages;
 
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
-import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Views.GameScreen;
-import com.cascadia.game.Views.MainMenuScreen;
+import com.cascadia.game.Views.ScoringScreen;
 
 public class GameplayButtonTable extends Table {
 
+    Cascadia cascadia;
     GameScreen gameScreen;
     MainGame mainGame;
-    private int spikes;
-
     public TextButton undoButton;
     public TextButton removeAnimalsButton;
     public TextButton useSpikeButton;
     public TextButton nextPlayerButton;
+    public TextButton scoreButton;
 
 
     public GameplayButtonTable(Cascadia cascadia, GameScreen gameScreen) {
+        this.cascadia = cascadia;
         this.mainGame = cascadia.getMainGame();
         this.gameScreen = gameScreen;
         createButtons();
-        removeAnimalsButton.setDisabled(true);
     }
 
     private void createButtons() {
@@ -46,34 +44,32 @@ public class GameplayButtonTable extends Table {
 
 
         removeAnimalsButton = new TextButton("Remove Animals", gameScreen.getSkin());
-        if (!removeAnimalsButton.isDisabled()) {
-            removeAnimalsButton.addListener(new ClickListener() {
-                @Override
-                public void clicked(InputEvent event, float x, float y) {
+        removeAnimalsButton.setDisabled(true);
+        removeAnimalsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (!removeAnimalsButton.isDisabled()) {
                     mainGame.getCombination().removeAnimals();
                     gameScreen.combinationTable.getCombination();
                     System.out.println("Remove Animals Button clicked");
                 }
-            });
-        } else {
-            removeAnimalsButton.setDisabled(true);
-        }
+            }
+        });
         this.add(removeAnimalsButton).pad(10);
 
 
-        useSpikeButton = new TextButton("Use spike: " + spikes, gameScreen.getSkin());
+        //calls either a function "changeAnimals()" or "selectNoCombination"
+        useSpikeButton = new TextButton("Use spike: " + mainGame.getCurrentPlayer().getSpikes(), gameScreen.getSkin());
         useSpikeButton.setDisabled(true);
-        if (spikes > 0) {
-            useSpikeButton.setDisabled(false);
-            useSpikeButton.addListener(new ClickListener() {
-                @Override
-                public void clicked(InputEvent event, float x, float y) {
-                    System.out.println("Use spike Button clicked");
+        useSpikeButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (mainGame.getCurrentPlayer().getSpikes() > 0) {
+                    //To Do: function that displays a stage where the player can choose its spike options
+                    System.out.println("Spike is used");
                 }
-            });
-        } else {
-            useSpikeButton.setDisabled(true);
-        }
+            }
+        });
         this.add(useSpikeButton).pad(10);
 
 
@@ -82,22 +78,38 @@ public class GameplayButtonTable extends Table {
         nextPlayerButton.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
-                    mainGame.getCurrentPlayer().subRoundsLeft();
-                    mainGame.setNextPlayerId();
-
-                    if (mainGame.getRounds() > 0) {
-                        mainGame.getCombination().refill();
-                        gameScreen.update();
-
-                        gameScreen.combinationTable.setWildcardIsDisabled(false);
-
+                    if (!nextPlayerButton.isDisabled()) {
+                        if (mainGame.getRounds() == 1 && mainGame.getCurrentPlayer().getId() == mainGame.getPlayers().length-1) {
+                            mainGame.setNextPlayerId();
+                            nextPlayerButton.remove();
+                            addScoreButton();
+                            mainGame.getCombination().refill();
+                            gameScreen.update();
+                            System.out.println("Keine Runden mehr. Spiel ist vorbei");
                         } else {
-                        nextPlayerButton.setText("Score");
-                        System.out.println("Keine Runden mehr. Spiel ist vorbei");
+                            mainGame.getCurrentPlayer().subRoundsLeft();
+                            mainGame.setNextPlayerId();
+                            mainGame.getCombination().refill();
+                            gameScreen.update();
+                            gameScreen.combinationTable.setWildcardIsDisabled(false);
+                            nextPlayerButton.setDisabled(true);
                         }
                     }
+                }
             });
         this.add(nextPlayerButton).pad(10);
+    }
+
+    private void addScoreButton() {
+        scoreButton = new TextButton("Score", gameScreen.getSkin());
+        scoreButton.setDisabled(true);
+        scoreButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                cascadia.setScreen(new ScoringScreen(cascadia));
+            }
+        });
+        this.add(scoreButton).pad(10);
     }
 
 }

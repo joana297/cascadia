@@ -46,7 +46,12 @@ public class ModeScreen extends ScreenAdapter {
 
 
         for (ModeEnum mode : ModeEnum.values()) {
-            String s = "Mode: " + mode.toString();
+            String s;
+            if (mode == ModeEnum.EASY) {
+                s = "Mode: easy";
+            } else {
+                s = "Mode: " + mode.toString();
+            }
             addButton(s).addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {

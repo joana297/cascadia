@@ -17,7 +17,7 @@ public class MainGame {
     private Bag bag;
 
     private ModeEnum mode;
-    private int rounds = 2;
+    private int rounds = 20;
     private int spikes = 25;
 
 
@@ -60,13 +60,11 @@ public class MainGame {
     }
 
     public void setNextPlayerId() {
-        if (rounds > 0) {
-            if (idCurrentPlayer == players.length-1) {
-                idCurrentPlayer = 0;
-                rounds--;
-            } else {
-                this.idCurrentPlayer++;
-            }
+        if (idCurrentPlayer == players.length-1) {
+            idCurrentPlayer = 0;
+            rounds--;
+        } else {
+            this.idCurrentPlayer++;
         }
     }
     public Player getCurrentPlayer() {
@@ -95,6 +93,9 @@ public class MainGame {
         return rounds;
     }
 
+    public Bag getBag() {
+        return bag;
+    }
 
     public int getSpikes() {
         return spikes;
