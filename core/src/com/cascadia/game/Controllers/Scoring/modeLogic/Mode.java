@@ -2,9 +2,12 @@ package com.cascadia.game.Controllers.Scoring.modeLogic;
 
 import com.cascadia.game.Controllers.GameLogic.Animal;
 
-public abstract class Mode {
+public  abstract class Mode {
   public   static int count=0;
-    public abstract boolean insert(Animal animal);
-    public abstract int scoring();
 
+  public abstract   int getBearScore();
+  public abstract int getBuzzardScore();
+  public abstract int getDeerScore();
+  public abstract int getFoxScore();
+  public abstract int getSalmonScore();
 }

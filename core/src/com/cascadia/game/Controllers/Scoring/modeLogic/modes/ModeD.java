@@ -1,0 +1,37 @@
+package com.cascadia.game.Controllers.Scoring.modeLogic.modes;
+
+import com.cascadia.game.Controllers.Scoring.modeLogic.Mode;
+import com.cascadia.game.Controllers.Scoring.modeLogic.modes.ModeDLogic.*;
+
+public class ModeD extends Mode {
+
+    @Override
+    public int getBearScore() {
+        BearD bearD=new BearD();
+        return bearD.score;
+    }
+
+    @Override
+    public int getBuzzardScore() {
+        BuzzardD buzzardD=new BuzzardD();
+        return buzzardD.score;
+    }
+
+    @Override
+    public int getDeerScore() {
+        DeerD deerD=new DeerD();
+        return deerD.score;
+    }
+
+    @Override
+    public int getFoxScore() {
+        FoxD foxD=new FoxD();
+        return foxD.score;
+    }
+
+    @Override
+    public int getSalmonScore() {
+        SalmonD salmonD=new SalmonD();
+        return salmonD.score;
+    }
+}

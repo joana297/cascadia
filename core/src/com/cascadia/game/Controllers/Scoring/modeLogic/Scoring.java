@@ -3,40 +3,57 @@ package com.cascadia.game.Controllers.Scoring.modeLogic;
 import com.cascadia.game.Controllers.GameLogic.Animal;
 import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Controllers.GameLogic.Wildcard;
+import com.cascadia.game.Controllers.Scoring.modeLogic.modes.*;
+import com.cascadia.game.Enum.ModeEnum;
 
 public class Scoring {
     Wildcard[][] wildcards;
     Animal[][] animals;
+
     int spikes;
     int totalScore;
-    public Scoring(Player players)
+    Mode mode;
+    public Scoring(Player players, ModeEnum mode)
     {
         this.wildcards= players.getBoard().getWildcards();
         this.animals=players.getBoard().getAnimals();
         spikes=players.getSpikes();
+        switchMode(mode);
         totalScore=getTotalScore();
-
     }
+    private void switchMode(ModeEnum m){
+        switch (m)
+        {
 
+            case A:{mode=new ModeA(); break;}
+            case B:{mode=new ModeB(); break;}
+            case C:{mode=new ModeC(); break;}
+            case D:{mode=new ModeD(); break;}
+            case EASY:{mode=new ModeEasy(); break;}
+            default:
+                System.out.println("no matching mode");
+
+        }
+    }
     public int getBearScore()
     {
-        return 0;
+        return mode.getBearScore();
     }
     public int getBuzzardScore()
     {
-        return 0;
+        return mode.getBuzzardScore();
     }
     public int getDeerScore()
     {
-        return 0;
+        return mode.getDeerScore();
     }
     public int getFoxScore()
     {
-        return 0;
+        return mode.getFoxScore();
     }
     public int getSalmonScore()
     {
-        return 0;
+        return mode.getSalmonScore();
     }
     public int getTotalAnimalsScore(){
         return getBearScore()+getBuzzardScore()+getDeerScore()+getFoxScore()+getSalmonScore();
@@ -67,6 +84,6 @@ public class Scoring {
     }
 
     public int getTotalScore(){
-        return getTotalAnimalsScore()+getTotalWildCardsScore();
+        return getTotalAnimalsScore()+getTotalWildCardsScore()+spikes;
     }
 }

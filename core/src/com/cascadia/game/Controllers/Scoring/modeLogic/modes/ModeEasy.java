@@ -1,8 +1,36 @@
-package com.cascadia.game.Controllers.Scoring.modeLogic;
+package com.cascadia.game.Controllers.Scoring.modeLogic.modes;
 
-import com.cascadia.game.Controllers.GameLogic.Animal;
+import com.cascadia.game.Controllers.Scoring.modeLogic.Mode;
 
-public class Easymode {
+public class ModeEasy extends Mode {
+    @Override
+    public int getBearScore() {
+        return 0;
+    }
+
+    @Override
+    public int getBuzzardScore() {
+        return 0;
+    }
+
+    @Override
+    public int getDeerScore() {
+        return 0;
+    }
+
+    @Override
+    public int getFoxScore() {
+        return 0;
+    }
+
+    @Override
+    public int getSalmonScore() {
+        return 0;
+    }
+
+
+
+
 //    Animal[][] animals;
 //
 //

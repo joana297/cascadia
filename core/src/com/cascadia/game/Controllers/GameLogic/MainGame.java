@@ -35,7 +35,7 @@ public class MainGame {
         Scoring[] scorings=new Scoring[players.length];
         for(int i=0;i< scorings.length;i++)
         {
-            scorings[i]=new Scoring(players[i]);
+            scorings[i]=new Scoring(players[i],mode);
         }
        return scorings;
     }
