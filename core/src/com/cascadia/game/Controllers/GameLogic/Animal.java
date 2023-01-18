@@ -8,7 +8,7 @@ import com.cascadia.game.Enum.ModeEnum;
 public class Animal extends Actor {
     private AnimalsEnum type;
     private Texture image;
-    private boolean isCounted = false;
+    public boolean isCounted = false;
 
 
     public Animal(AnimalsEnum type, Texture image) {
