@@ -30,7 +30,7 @@ public class MainGame {
         combination = new Combination(wildcardList, bag);
         //orderPlayers(players);
     }
-    public Scoring[] Score()
+    public Scoring[] getScoring()
     {
         Scoring[] scorings=new Scoring[players.length];
         for(int i=0;i< scorings.length;i++)

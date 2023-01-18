@@ -11,6 +11,8 @@ import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
+import com.cascadia.game.Controllers.GameLogic.Player;
+import com.cascadia.game.Controllers.Scoring.modeLogic.Scoring;
 import com.cascadia.game.Views.GameStages.*;
 import com.cascadia.game.test.Assests;
 
@@ -25,6 +27,24 @@ public class ScoringScreen extends ScreenAdapter {
     private Skin skin;
     private Table mainTable;
 
+    Player[] players;
+    Scoring[] scorings;
+    //Animals
+    int bearScoring;
+    int buzzardScoring;
+    int deerScoring;
+    int foxScoring;
+    int salmonScoring;
+    int totalAnimalsScoring;
+    //WildCards
+    int dessertScoring;
+    int forestScroing;
+    int mountainScoring;
+    int riverScoring;
+    int wetLandScoring;
+    int totalWildCardScoing;
+    //total scoring
+    int totalScoring;
 
     //Tables
 
@@ -39,16 +59,45 @@ public class ScoringScreen extends ScreenAdapter {
         this.assetManager = cascadia.assests.getAssetManager();
         skin = assetManager.get(Assests.SKIN);
 
+        players=mainGame.getPlayers();
+        scorings = mainGame.getScoring();
+        PlayerScoring();
         //Tables
         //gameplayButtonTable = new GameplayButtonTable(cascadia, this);
         //combinationTable = new CombinationTable(cascadia);
-       // mainBoardTable = new MainBoardTable(cascadia, this);
+        // mainBoardTable = new MainBoardTable(cascadia, this);
 
         //menuStage = new MenuStage(cascadia, this);
         // ruleCardsStage = new RuleCardsStage(cascadia, this);
         // playMenuStage = new PlayMenuStage(cascadia, this);
         // playersBoardsStage = new PlayersBoardsStage(cascadia, this);
 
+    }
+private void PlayerScoring(){
+    for (int i = 0; i < players.length; i++) {
+       String playerName= players[i].getName();
+       int spikes= players[i].getSpikes();
+        setPlayerScoring(i);
+
+    }
+}
+    private void setPlayerScoring(int index) {
+        //Animals
+         bearScoring=scorings[index].getBearScore();
+         buzzardScoring=scorings[index].getBuzzardScore();
+         deerScoring=scorings[index].getDeerScore();
+         foxScoring=scorings[index].getFoxScore();
+         salmonScoring=scorings[index].getSalmonScore();
+         totalAnimalsScoring=scorings[index].getTotalAnimalsScore();
+        //WildCards
+         dessertScoring=scorings[index].getDesertScore();
+         forestScroing=scorings[index].getForestScore();
+         mountainScoring=scorings[index].getMountainScore();
+         riverScoring=scorings[index].getRiverScore();
+         wetLandScoring=scorings[index].getWetLandScore();
+         totalWildCardScoing=scorings[index].getTotalWildCardsScore();
+        //total scoring
+         totalScoring=scorings[index].getTotalScore();
     }
 
     @Override

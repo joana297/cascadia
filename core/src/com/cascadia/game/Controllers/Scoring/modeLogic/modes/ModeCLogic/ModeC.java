@@ -1,6 +1,7 @@
-package com.cascadia.game.Controllers.Scoring.modeLogic.modes;
+package com.cascadia.game.Controllers.Scoring.modeLogic.modes.ModeCLogic;
 
 import com.cascadia.game.Controllers.GameLogic.Animal;
+import com.cascadia.game.Controllers.Scoring.modeLogic.modes.Mode;
 import com.cascadia.game.Controllers.Scoring.modeLogic.modes.ModeCLogic.*;
 
 public class ModeC extends Mode {

@@ -4,14 +4,16 @@ import com.cascadia.game.Controllers.GameLogic.Animal;
 import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Controllers.GameLogic.Wildcard;
 import com.cascadia.game.Controllers.Scoring.modeLogic.modes.*;
+import com.cascadia.game.Controllers.Scoring.modeLogic.modes.ModeALogic.ModeA;
+import com.cascadia.game.Controllers.Scoring.modeLogic.modes.ModeBLogic.ModeB;
+import com.cascadia.game.Controllers.Scoring.modeLogic.modes.ModeCLogic.ModeC;
+import com.cascadia.game.Controllers.Scoring.modeLogic.modes.ModeDLogic.ModeD;
 import com.cascadia.game.Controllers.Scoring.modeLogic.wildCards.WildCardScoring;
 import com.cascadia.game.Enum.ModeEnum;
 
 public class Scoring {
     Wildcard[][] wildcards;
     Animal[][] animals;
-
-
     int spikes;
     int totalScore;
     Mode mode;
