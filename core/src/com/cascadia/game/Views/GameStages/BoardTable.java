@@ -133,6 +133,7 @@ public class BoardTable extends Table {
                         gameScreen.boardTable.rotateButton.setDisabled(true);
                         gameScreen.boardTable.getMainMapTable().allowedTilesVisible(false);
                         gameScreen.boardTable.getMainMapTable().currentWildcard = null;
+                        confirmButton.setDisabled(true);
                         disposeAnimalButton.setVisible(true);
                         System.out.println("Wildcard confirmed");
                     } else if (animalIndex >= 0) {
@@ -144,7 +145,6 @@ public class BoardTable extends Table {
                         disposeAnimalButton.setVisible(false);
                         System.out.println("Animal confirmed");
                     }
-
                 }
             }
         });
@@ -162,6 +162,7 @@ public class BoardTable extends Table {
                 gameScreen.combinationTable.setAnimalIndex(-1);
                 gameScreen.gameplayButtonTable.nextPlayerButton.setDisabled(false);
                 disposeAnimalButton.setVisible(false);
+                //currentAnimal
             }
         });
 

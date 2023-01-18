@@ -13,29 +13,43 @@ public class Player {
         this.board = new Board(startcard);
     }
 
+    //getter and setter
     public int getId() {
         return id;
     }
     public String getName() {
         return name;
     }
+    public int getRoundsLeft() {
+        return roundsLeft;
+    }
+    public int getSpikes() {
+        return spikes;
+    }
+    public Board getBoard() {
+        return board;
+    }
 
 
+    /**
+     * reduces the amount of rounds left by 1, if not 0
+     */
     public void subRoundsLeft() {
         if (roundsLeft > 0) {
             this.roundsLeft--;
         }
     }
-    public int getRoundsLeft() {
-        return roundsLeft;
-    }
 
-    public int getSpikes() {
-        return spikes;
-    }
+    /**
+     * increases the amount of spikes by 1
+     */
     public void addSpike() {
         this.spikes++;
     }
+
+    /**
+     * reduces the amount of spikes by 1
+     */
     public void subSpike() {
         if (spikes > 0) {
             this.spikes--;
@@ -43,8 +57,6 @@ public class Player {
     }
 
 
-    public Board getBoard() {
-        return board;
-    }
+
 }
 

@@ -11,10 +11,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Controllers.GameLogic.Player;
-import com.cascadia.game.Views.MainMenuScreen;
 import com.cascadia.game.test.Assests;
-import com.sun.tools.javac.comp.Enter;
-import com.sun.tools.javac.util.Context;
 
 public class PlayerNameScreen extends ScreenAdapter {
     final Cascadia cascadia;
@@ -44,11 +41,20 @@ public class PlayerNameScreen extends ScreenAdapter {
     public void show() {
         viewport = new ExtendViewport(1280, 700);
         stage = new Stage(viewport);
+        Gdx.input.setInputProcessor(stage);
+
+        //adds a Table to the stage
         mainTable = new Table();
-
         mainTable.setFillParent(true);
-
         stage.addActor(mainTable);
+
+        mainTable.add(new Label("ENTER PLAYER NAMES", skin, "title")).padBottom(20);
+        mainTable.row();
+
+        for (int i = 0; i < playerNumber; i++) {
+            String s = "Player " + (i+1);
+            textFields[i] = addTextField(s);
+        }
 
         addButton("Next").addListener(new ClickListener() {
             @Override
@@ -56,49 +62,40 @@ public class PlayerNameScreen extends ScreenAdapter {
                 for (int i = 0; i < playerNumber; i++) {
                     mainGame.createNewPlayer(i, textFields[i].getText(), mainGame.getStartcardList().getStartcard());
                 }
-
-                //TO DO: for-Schleife nur zum Testen
-                for (int i = 0; i < players.length; i++) {
-                    System.out.println(mainGame.getPlayers()[i].getName());
-                }
-
                 cascadia.setScreen(new ModeScreen(cascadia));
             }
         });
 
-        for (int i = 0; i < playerNumber; i++) {
-            String s = "Player " + (i+1);
-            textFields[i] = addTextField(s);
-        }
-
-        addBackButton("Back").addListener(new ClickListener() {
+        addButton("Back").addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 cascadia.setScreen(new PlayerNumberScreen(cascadia));
             }
         });
 
-        Gdx.input.setInputProcessor(stage);
+
     }
 
-
+    /**
+     * adds a TextButton to the mainTable of the Screen
+     * @param name
+     * @return
+     */
     private TextButton addButton(String name) {
         TextButton button = new TextButton(name, skin);
-        mainTable.add(button).fillX().padBottom(50);
+        mainTable.add(button).width(150).padTop(20);
         mainTable.row();
         return button;
     }
 
-    private TextButton addBackButton(String name) {
-        TextButton button = new TextButton(name, skin);
-        mainTable.add(button).fillX().padTop(50);
-        mainTable.row();
-        return button;
-    }
-
+    /**
+     * adds a TextField to the mainTable of the Screen
+     * @param name
+     * @return
+     */
     private TextField addTextField(String name) {
         TextField field = new TextField(name, skin);
-        mainTable.add(field).fillX().padBottom(10);
+        mainTable.add(field).width(150).padBottom(10);
         mainTable.row();
         return field;
     }

@@ -20,15 +20,20 @@ public class Combination {
         refill();
     }
 
+    /**
+     * just a method for testing
+     * @param a
+     * @param b
+     * @return
+     */
     public int sum(int a ,int b) {
         return  a+b;
     }
 
     /**
-     * get four combination
-     * refills Wildcards and Animals at any point in the array where it's null
+     * get four combination,
+     * refills Wildcards and Animals on any position in the array where the value is null
      */
-
     public void refill() {
         for (int i = 0; i < 4; i++) {
             if (wildcards[i] == null) {
@@ -42,10 +47,10 @@ public class Combination {
     }
 
     /**
-     * check if animals are overpopulated and saves the indexes of the equal ones in an Array
-     * if four equal animals --> removed and refilled automatically
+     * check if animals are overpopulated and saves the indexes of the equal ones in the indexSameAnimals-Array,
+     * if four equal animals --> all are removed and refilled automatically,
      * if three equal animals --> set overPop=true, enable Button "remove equal Animals"
-     * Player can choose if he wants to remove them
+     * (Player can choose now if he wants to remove them)
      * if two equal animal or all different --> no further options
      */
     private void checkOverPopulation() {
@@ -82,12 +87,12 @@ public class Combination {
             overPop = true;
         }
     }
+
     /**
-     * setIndexSameAnimals() needs to be set before to hand over an int-Array with the indexes of the selected Animals
-     * puts them bag in the bag and get new Animals
+     * setIndexSameAnimals() needs to be set before to hand over an int-Array with the indexes of the selected Animals!
+     * The method puts the animals in the Array back in the bag and gets new Animals,
      * Player can call the function if overPop=true or if he uses a spike
      */
-
     public void removeAnimals() {
         for (int i = 0; i < indexSameAnimals.length; i++) {
             bag.addAnimal(animals[indexSameAnimals[i]]);
@@ -99,28 +104,45 @@ public class Combination {
     }
 
     /**
-     * for Clickevent --> the indexes of all clicked / selected Animals are saved in this array
+     * is used in checkOverPopulation() or
+     * for Clickevent in the Screen after using a spike --> the indexes of all clicked / selected Animals are saved in this array
      * @param indexSameAnimals
      */
     public void setIndexSameAnimals(int[] indexSameAnimals) {
         this.indexSameAnimals = indexSameAnimals;
     }
 
+    /**
+     * returns all four Wildcards from the current Combination
+     * @return
+     */
     public Wildcard[] getWildcards() {
         return wildcards;
     }
+
+    /**
+     * returns the Wildcard on the specified index of the Combination
+     * and removes it from the Combination (sets Wildcard on the index to null)
+     * @param i
+     * @return
+     */
     public Wildcard getWildcard(int i) {
         Wildcard wildcardTemp = wildcards[i];
         wildcards[i] = null;
         return wildcardTemp;
     }
+
+    /**
+     * returns all four Animals from the current Combination
+     * @return
+     */
     public Animal[] getAnimals() {
         return animals;
     }
 
     /**
-     * returns the animal from the combination on the specified index,
-     * sets the animal in the combination at this index to null
+     * returns the Animal on the specified index of the Combination
+     * and removes it from the Combination (sets Animal on the index to null)
      * @param i
      * @return
      */
@@ -129,26 +151,32 @@ public class Combination {
         animals[i] = null;
         return animal;
     }
+
+    /**
+     * returns the Type of the Animal on the specified index
+     * @param index
+     * @return
+     */
     public AnimalsEnum getAnimalType (int index) {
         return animals[index].getType();
     }
+
 
     public boolean isOverPop() {
         return overPop;
     }
 
+
+    //getter und setter
     public int getWildcardIndex() {
         return wildcardIndex;
     }
-
     public void setWildcardIndex(int wildcardIndex) {
         this.wildcardIndex = wildcardIndex;
     }
-
     public int getAnimalsIndex() {
         return animalIndex;
     }
-
     public void setAnimalsIndex(int animalIndex) {
         this.animalIndex = animalIndex;
     }

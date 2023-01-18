@@ -4,18 +4,16 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
-import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Views.MainMenuScreen;
 import com.cascadia.game.test.Assests;
 
@@ -37,12 +35,17 @@ public class PlayerNumberScreen extends ScreenAdapter {
     public void show() {
         viewport = new ExtendViewport(1280, 700);
         stage = new Stage(viewport);
+        Gdx.input.setInputProcessor(stage);
+
+        //adds a Table to the stage
         mainTable = new Table();
-
         mainTable.setFillParent(true);
-
         stage.addActor(mainTable);
 
+        mainTable.add(new Label("SELECT NUMBER OF PLAYERS", skin, "title")).padBottom(20);
+        mainTable.row();
+
+        //adds TextButtons to the mainTable for the allowed amount of players
         for (int i = 2; i < 5; i++) {
             int num = i;
             addButton(num + " Player").addListener(new ClickListener() {
@@ -62,21 +65,28 @@ public class PlayerNumberScreen extends ScreenAdapter {
                 cascadia.setScreen(new MainMenuScreen(cascadia));
             }
         });
-
-        Gdx.input.setInputProcessor(stage);
     }
 
-
+    /**
+     * adds a TextButton to the mainTable of the Screen
+     * @param name
+     * @return
+     */
     private TextButton addButton(String name) {
         TextButton button = new TextButton(name, skin);
-        mainTable.add(button).fillX().padBottom(10);
+        mainTable.add(button).width(150).padBottom(10);
         mainTable.row();
         return button;
     }
 
+    /**
+     * adds a TextButton (with more Padding on the top) to the mainTable of the Screen
+     * @param name
+     * @return
+     */
     private TextButton addBackButton(String name) {
         TextButton button = new TextButton(name, skin);
-        mainTable.add(button).fillX().padTop(50);
+        mainTable.add(button).width(150).padTop(50);
         mainTable.row();
         return button;
     }

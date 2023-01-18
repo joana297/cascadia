@@ -12,13 +12,16 @@ public class WildcardList {
 
     public WildcardList() {
         wildcards = new ArrayList<>();
-        // fill the WildCardList
         createCardsOneArea();
         createCardsTwoAreasTwoAnimals();
         createCardsTwoAreasThreeAnimals();
 
         sort();
     }
+
+    /**
+     * creates Wildcards if there is a corresponding file
+     */
     private void createCardsOneArea() {
         AreasEnum[] outputArea = new AreasEnum[1];
         AnimalsEnum[] outputAnimal = new AnimalsEnum[1];
@@ -39,6 +42,10 @@ public class WildcardList {
             }
         }
     }
+
+    /**
+     * creates Wildcards if there is a corresponding file
+     */
     private void createCardsTwoAreasTwoAnimals() {
         AreasEnum[] outputArea = new AreasEnum[2];
         AnimalsEnum[] outputAnimal = new AnimalsEnum[2];
@@ -68,6 +75,10 @@ public class WildcardList {
             }
         }
     }
+
+    /**
+     * creates Wildcards if there is a corresponding file
+     */
     private void createCardsTwoAreasThreeAnimals() {
         AreasEnum[] outputArea=new AreasEnum[2];
         AnimalsEnum[] outputAnimal=new AnimalsEnum[3];
@@ -97,7 +108,7 @@ public class WildcardList {
     }
 
     /**
-     * change the order of the cards, that it isn't the same for each game
+     * changes the order of the cards
      */
     private void sort() {
         ArrayList<Wildcard> temp = new ArrayList<>();
@@ -111,15 +122,11 @@ public class WildcardList {
 
 
     /**
-     * removes a Wildcard from the WildcardList (for example to put it in the Combination)
+     * removes a Wildcard from the WildcardList (for example to put it in the Combination),
      * this Wildcard can't be got from the list again
      * @return
      */
     public Wildcard getWildcard() {
         return wildcards.remove(wildcards.size() - 1);
-    }
-
-    public int getSize() {
-        return wildcards.size();
     }
 }

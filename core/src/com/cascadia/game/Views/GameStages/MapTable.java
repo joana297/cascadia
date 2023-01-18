@@ -80,10 +80,24 @@ public class MapTable extends Table {
                 } else if (currentWildcard != null && wildcardIndex >= 0 && !wildcardOn[posX][posY] && allowedTiles[posX][posY]) {
                     setWildcard(currentWildcard, posX, posY);
                 } else if (currentAnimal == null && wildcardIndex == -1 && animalIndex >= 0 && wildcardOn[posX][posY] && !animalOn[posX][posY]) {
-                    currentAnimal = gameScreen.combinationTable.getAnimalImg(animalIndex);
-                    checkAnimals(posX, posY);
+                    AnimalsEnum[] animals = player.getBoard().getWildcard(posX, posY).getAnimals();
+                    for (AnimalsEnum a : animals) {
+                        if (mainGame.getCombination().getAnimalType(animalIndex) == a) {
+                            currentAnimal = gameScreen.combinationTable.getAnimalImg(animalIndex);
+                            setAnimal(currentAnimal, posX, posY);
+                            gameScreen.boardTable.disposeAnimalButton.setVisible(false);
+                            System.out.println("set Animal");
+                        }
+                    }
                 } else if (currentAnimal != null && wildcardIndex == -1 && animalIndex >= 0 && wildcardOn[posX][posY] && !animalOn[posX][posY]) {
-                    checkAnimals(posX, posY);
+                    AnimalsEnum[] animals = player.getBoard().getWildcard(posX, posY).getAnimals();
+                    for (AnimalsEnum a : animals) {
+                        if (mainGame.getCombination().getAnimalType(animalIndex) == a) {
+                            setAnimal(currentAnimal, posX, posY);
+                            gameScreen.boardTable.disposeAnimalButton.setVisible(false);
+                            System.out.println("set Animal");
+                        }
+                    }
                 } else if (wildcardIndex == -1 && animalIndex == -1) {
                     System.out.println("Nothing selected");
                 } else {
@@ -96,16 +110,6 @@ public class MapTable extends Table {
         return stack;
     }
 
-    private void checkAnimals(int posX, int posY) {
-        AnimalsEnum[] animals = player.getBoard().getWildcard(posX, posY).getAnimals();
-        for (AnimalsEnum a : animals) {
-            if (mainGame.getCombination().getAnimalType(animalIndex) == a) {
-                setAnimal(currentAnimal, posX, posY);
-                gameScreen.boardTable.disposeAnimalButton.setVisible(false);
-                System.out.println("set Animal");
-            }
-        }
-    }
 
     private void setStartcard(Startcard startcard) {
         int x = 14;
@@ -198,8 +202,16 @@ public class MapTable extends Table {
     public void setAnimalOnBoard() {
         int x = lastPosition[0];
         int y = lastPosition[1];
-        player.getBoard().setAnimal(mainGame.getCombination().getAnimal(animalIndex), x, y);
+        Animal animal = mainGame.getCombination().getAnimal(animalIndex);
+        player.getBoard().setAnimal(animal, x, y);
         animalOn[x][y] = true;
+        Wildcard wildcard = player.getBoard().getWildcard(x,y);
+        wildcard.setAnimalOn(animal);
+        if (wildcard.hasSpike()) {
+            mainGame.subSpike();
+            player.addSpike();
+        }
+        gameScreen.gameplayButtonTable.useSpikeButton.setText("Use spike: " + mainGame.getCurrentPlayer().getSpikes());
     }
 
 

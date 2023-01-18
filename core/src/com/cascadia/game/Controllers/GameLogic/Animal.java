@@ -3,7 +3,6 @@ package com.cascadia.game.Controllers.GameLogic;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.cascadia.game.Enum.AnimalsEnum;
-import com.cascadia.game.Enum.ModeEnum;
 
 public class Animal extends Actor {
     private AnimalsEnum type;
@@ -18,25 +17,25 @@ public class Animal extends Actor {
 
 
     /**
-     * for Scoring
-     * @param isCounted
-     */
-    public void setCounted(boolean isCounted) {
-        this.isCounted = isCounted;
-    }
-
-    /**
-     * for Scoring
+     * returns the type of the Animal
      * @return
      */
-    public boolean isCounted() {
-        return isCounted;
-    }
-
     public AnimalsEnum getType() {
         return type;
     }
+
+    /**
+     * returns the Image (= Texture) of the Animal
+     * @return
+     */
     public Texture getImage() {
         return image;
+    }
+
+    public boolean isCounted() {
+        return isCounted;
+    }
+    public void setCounted(boolean counted) {
+        isCounted = counted;
     }
 }

@@ -4,14 +4,12 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
@@ -42,10 +40,9 @@ public class MainMenuScreen extends ScreenAdapter {
         stage = new Stage(viewport);
         Gdx.input.setInputProcessor(stage);
 
+        //adds a Table to the stage
         mainTable = new Table();
-
         mainTable.setFillParent(true);
-
         stage.addActor(mainTable);
 
         addButton("Play").addListener(new ClickListener() {
@@ -88,6 +85,11 @@ public class MainMenuScreen extends ScreenAdapter {
     }
 
 
+    /**
+     * adds a TextButton to the mainTable of the Screen
+     * @param name
+     * @return
+     */
     private TextButton addButton(String name) {
         TextButton button = new TextButton(name, skin);
         mainTable.add(button).fillX().padBottom(10);

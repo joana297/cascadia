@@ -2,19 +2,17 @@ package com.cascadia.game.Controllers.GameLogic;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.cascadia.game.Enum.AnimalsEnum;
-import com.cascadia.game.Enum.ModeEnum;
 import java.util.HashMap;
 
 
 public class Bag {
     private HashMap<Animal, Integer> animalHashMap;
     public Bag(int amount) {
-        // fill the Bag
         createAnimals(amount);
     }
 
     /**
-     * creates for each Type in AnimalsEnum a number (=amount) of Animals
+     * fills the bag, creates for each Type in AnimalsEnum a number (=amount) of Animals
      * @param amount
      */
     private void createAnimals(int amount) {
@@ -26,10 +24,9 @@ public class Bag {
 
     /**
      * returns random an Animal from the bag --> reduces the amount of this Animal in the bag by 1
-     * only possible if amount of the Animal isn't 0
+     * and isonly possible if amount of the Animal isn't 0
      * @return
      */
-
     public Animal getRandomAnimal() {
         int random = (int) ((animalHashMap.size()-1)*Math.random());
         AnimalsEnum animalType = AnimalsEnum.values()[random];
@@ -53,11 +50,10 @@ public class Bag {
     }
 
     /**
-     * put Animal bag in the Bag --> increases the amount of this Animal in the bag by 1
-     *  is used if Animals are removed from the combination or the player choose, one he can't place
+     * puts Animal back in the Bag --> increases the amount of this Animal in the bag by 1
+     * and is used if Animals are removed from the combination or the player choose, one he can't place
      * @param a
      */
-
     public void addAnimal(Animal a) {
         int i = animalHashMap.get(a);
         i++;

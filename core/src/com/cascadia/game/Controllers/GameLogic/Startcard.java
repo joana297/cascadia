@@ -3,7 +3,6 @@ package com.cascadia.game.Controllers.GameLogic;
 import com.badlogic.gdx.graphics.Texture;
 import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Enum.AreasEnum;
-
 import java.io.File;
 
 public class Startcard {
@@ -49,7 +48,6 @@ public class Startcard {
      * @param pathDir
      * @return
      */
-
     private Wildcard createCardTwo(String pathDir) {
         Wildcard wildcard = null;
 

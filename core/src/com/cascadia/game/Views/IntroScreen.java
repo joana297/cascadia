@@ -40,8 +40,6 @@ public class IntroScreen extends ScreenAdapter {
 
         stage.addActor(mainTable);
 
-        //mainTable.setBackground(new TextureRegionDrawable(new Texture("MainImage.jpg")));
-
         Image img = new Image(new Texture("Logo.jpg"));
         mainTable.add(img).fillX();
 

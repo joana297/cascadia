@@ -34,6 +34,7 @@ public class SettingsScreen extends ScreenAdapter {
         stage = new Stage(viewport);
         Gdx.input.setInputProcessor(stage);
 
+        //adds a Table to the stage
         mainTable = new Table(skin);
         mainTable.setFillParent(true);
         stage.addActor(mainTable);

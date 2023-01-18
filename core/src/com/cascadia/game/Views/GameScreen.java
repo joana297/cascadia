@@ -15,7 +15,6 @@ import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
-import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Views.GameStages.*;
 import com.cascadia.game.Views.MainMenuScreens.CreditsScreen;
 import com.cascadia.game.test.Assests;
@@ -38,11 +37,6 @@ public class GameScreen extends ScreenAdapter {
     public CombinationTable combinationTable;
     public BoardTable boardTable;
     public RuleCardTable ruleCardTable;
-
-
-    //current Player infos
-    private Player currentPlayer;
-    private Player[] otherPlayers;
 
 
     public GameScreen(Cascadia cascadia) {
@@ -79,7 +73,6 @@ public class GameScreen extends ScreenAdapter {
         mainTable.center();
         mainTable.pad(20);
         stage.addActor(mainTable);
-
 
 
         // Table First Row
@@ -166,4 +159,26 @@ public class GameScreen extends ScreenAdapter {
         return buttonTable;
     }
 
+    private HorizontalGroup addSpikeButtons() {
+        HorizontalGroup group = new HorizontalGroup();
+        TextButton disposeButton = new TextButton("Dispose Animals", skin);
+        disposeButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Dispose Animals");
+            }
+        });
+        group.addActor(disposeButton);
+
+        TextButton noCombiButton = new TextButton("Resolve combi", skin);
+        noCombiButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Dispose Animals");
+            }
+        });
+        group.addActor(noCombiButton);
+        group.space(5);
+        return group;
+    }
 }

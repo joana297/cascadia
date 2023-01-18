@@ -65,6 +65,10 @@ com.badlogic.gdx.scenes.scene2d.ui.Skin$TintedDrawable: {
 		name: button
 		color: color
 	}
+	button-c-new: {
+		name: button
+		color: gray
+	}
 	button-close-c: {
 		name: button-close
 		color: color
@@ -76,6 +80,10 @@ com.badlogic.gdx.scenes.scene2d.ui.Skin$TintedDrawable: {
 	button-h: {
 		name: button
 		color: highlight
+	}
+	button-h-new: {
+		name: button
+		color: white
 	}
 	checkbox-c: {
 		name: checkbox
@@ -216,6 +224,10 @@ com.badlogic.gdx.scenes.scene2d.ui.Skin$TintedDrawable: {
 	button-p: {
 		name: button
 		color: pressed
+	}
+	button-p-new: {
+		name: button
+		color: gray
 	}
 	slider-fancy-p: {
 		name: slider-fancy
@@ -412,6 +424,15 @@ com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle: {
 		up: button-c
 		down: button-p
 		over: button-h
+	}
+	sub: {
+		font: button
+		fontColor: white
+		downFontColor: white
+		overFontColor: gray
+		up: button-c-new
+		down: button-p-new
+		over: button-h-new
 	}
 }
 com.badlogic.gdx.scenes.scene2d.ui.TextField$TextFieldStyle: {

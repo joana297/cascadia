@@ -23,7 +23,7 @@ public class Wildcard extends Actor {
     }
 
     /**
-     * set areas of the card depending on how many different there are
+     * sets areas of the card depending on how many different there are
      * @param areas
      */
     private void setAreas(AreasEnum[] areas) {
@@ -52,6 +52,10 @@ public class Wildcard extends Actor {
     }
 
 
+    /**
+     * sets animals of the card depending on how many there are
+     * @param animals
+     */
     private void setAnimals(AnimalsEnum[] animals) {
         this.animals = new AnimalsEnum[animals.length];
 
@@ -61,12 +65,12 @@ public class Wildcard extends Actor {
     }
 
     /**
-     * placing an Animal on the Wildcard
+     * placing an Animal on the Wildcard,
      * only allowed when there is no Animal already on the Card
      * and the Animal is allowed to be on the Card (check if it is in the Animal-Array)
      * @param animal
      */
-    public void setAnimal(Animal animal) {
+    public void setAnimalOn(Animal animal) {
         for (AnimalsEnum a : animals) {
             if (animal.getType() == a && placedAnimal == null) {
                 this.placedAnimal = animal;
@@ -81,7 +85,6 @@ public class Wildcard extends Actor {
     public void rotate() {
         AreasEnum[] areaRotate = new AreasEnum[areas.length];
 
-
         areaRotate[0] = areas[areas.length - 1];
         for (int i = 1; i < areas.length; i++) {
             areaRotate[i] = areas[i-1];
@@ -92,16 +95,14 @@ public class Wildcard extends Actor {
     }
 
 
-    // some get-Functions
+    //getter and setter
     public AreasEnum[] getAreas() {
         return areas;
     }
-
     public AnimalsEnum[] getAnimals() {
         return animals;
     }
-
-    public Animal getAnimal() {
+    public Animal getAnimalOn() {
        return placedAnimal;
     }
     public int getId() {
@@ -110,7 +111,6 @@ public class Wildcard extends Actor {
     public Texture getImage() {
         return image;
     }
-
     public boolean hasSpike() {
         return hasSpike;
     }
@@ -118,7 +118,6 @@ public class Wildcard extends Actor {
     public boolean isCounted() {
         return isCounted;
     }
-
     public void setCounted(boolean counted) {
         isCounted = counted;
     }
