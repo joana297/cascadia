@@ -4,8 +4,7 @@ import com.cascadia.game.Controllers.GameLogic.Animal;
 import com.cascadia.game.Enum.AnimalsEnum;
 
 public class ModeEasy extends Mode {
-    int count;
-    //TODO
+
     int posXNeighbor1 = -1;
     int posYNeighbor1 = -1;
     String neighbor1Orientation = "";
@@ -16,34 +15,78 @@ public class ModeEasy extends Mode {
 
     public ModeEasy(Animal[][] animals) {
         super(animals);
-
     }
 
     @Override
     public int getBearScore() {
-        return 0;
+        return getTotalAnimalScore(AnimalsEnum.BEAR);
     }
 
     @Override
     public int getBuzzardScore() {
-        return 0;
+        return getTotalAnimalScore(AnimalsEnum.BUZZARD);
     }
 
     @Override
     public int getDeerScore() {
-        return 0;
+        return getTotalAnimalScore(AnimalsEnum.DEER);
     }
 
     @Override
     public int getFoxScore() {
-        return 0;
+        return getTotalAnimalScore(AnimalsEnum.FOX);
     }
 
     @Override
     public int getSalmonScore() {
+        return getTotalAnimalScore(AnimalsEnum.SALMON);
+    }
+    public int getTotalAnimalScore(AnimalsEnum type)
+    {
+        int result=0;
+        for (int i = 0; i < 32; i++) {
+            for (int j = 0; j < 32; j++) {
+                if (animals[i][j]!=null)
+                result+=getAnimalScore(i,j,type);
+            }
+
+        }
+        return result;
+    }
+    /**
+     * an a giver x and y of an animal and its type return the score
+     * @param x
+     * @param y
+     * @param animalType
+     * @return
+     */
+    int getAnimalScore(int x, int y, AnimalsEnum animalType) {
+        if ((animals[x][y] != null) &&(0<= x && x<32)&&(0<=y && y <32)){
+            if (!animals[x][y].isCounted) {
+                animals[x][y].isCounted=true;
+                int nbNeighbors = neighbors(x, y, animalType);
+                if (nbNeighbors == 0) {
+                    return 2;
+                }
+                if ((nbNeighbors == 1) && (!HasNeighbor(posXNeighbor1, posYNeighbor1, neighbor1Orientation, animalType))) {
+                    return 5;
+                }
+                if ((nbNeighbors == 2) && (!HasNeighbor(posXNeighbor1, posYNeighbor1, neighbor1Orientation, animalType)) && (!HasNeighbor(posXNeighbor2, posYNeighbor2, neighbor2Orientation, animalType))) {
+                    return 9;
+                }
+            }
+
+        }
         return 0;
     }
 
+    /**
+     * if has neighbor set the neighbor positions and its orientation (depending on the animal that we want to score)
+     * @param x
+     * @param y
+     * @param orientation
+     * @param nbNeighbors
+     */
     void setNeighborPosition(int x, int y, String orientation, int nbNeighbors) {
         if (nbNeighbors == 0) {
             posXNeighbor1 = x;
@@ -54,8 +97,19 @@ public class ModeEasy extends Mode {
             posYNeighbor2 = y;
             neighbor2Orientation = orientation;
         }
+        animals[x][y].isCounted=true;
     }
 
+    /**
+     * check if the animal that we want to score has neighbors
+     * check the 6 neighbor if its has animal and the type of the animal is the same type as the animal that we want to score
+     * save the position of the animal and its orientation and also set isCounted to true
+     * and increase the neighbors number
+     * @param x
+     * @param y
+     * @param animalType
+     * @return
+     */
     int neighbors(int x, int y, AnimalsEnum animalType) {
         int nbNeighbors = 0;
         //up right
@@ -93,25 +147,14 @@ public class ModeEasy extends Mode {
 
     }
 
-    int score(int x, int y, AnimalsEnum animalType) {
-        if (animals[x][y] != null) {
-            if (!animals[x][y].isCounted) {
-                int nbNeighbors = neighbors(x, y, animalType);
-                if (nbNeighbors == 0) {
-                    return 2;
-                }
-                if ((nbNeighbors == 1) && (!HasNeighbor(posXNeighbor1, posYNeighbor1, neighbor1Orientation, animalType))) {
-                    return 5;
-                }
-                if ((nbNeighbors == 2) && (!HasNeighbor(posXNeighbor1, posYNeighbor1, neighbor1Orientation, animalType)) && (!HasNeighbor(posXNeighbor2, posYNeighbor2, neighbor2Orientation, animalType))) {
-                    return 9;
-                }
-            }
-
-        }
-        return 0;
-    }
-
+    /**
+     * Check if the neighbor has neighbor of the same animal
+     * @param posXNeighbor
+     * @param posYNeighbor
+     * @param neighborOrientation
+     * @param animalType
+     * @return
+     */
     boolean HasNeighbor(int posXNeighbor, int posYNeighbor, String neighborOrientation, AnimalsEnum animalType) {
         switch (neighborOrientation) {
             case "up right":
@@ -130,25 +173,47 @@ public class ModeEasy extends Mode {
         return false;
     }
 
+    /**
+     * check if animal has the same type that we r searching
+     * if null return true
+     * if same animal return false and set isCounted to true
+     * else return false
+     * @param x
+     * @param y
+     * @param type
+     * @return
+     */
     boolean checkIfNullOrHasNotSameAnimal(int x, int y, AnimalsEnum type) {
 
-        if (animals[x][y] != null) {
-            return (animals[x][y].getType() != type);
+
+        if ((animals[x][y] != null)&&(0<= x && x<32)&&(0<=y && y <32)) {
+            if (animals[x][y].getType() == type) {
+                animals[x][y].isCounted=true;
+                return true;
+            }
+            else
+                return false;
 
         }
-        return true;
+        return false;
 
     }
 
-    //TODO
+    /**
+     *  if any of the 3 other neightbor has the same animal return true
+     * @param x
+     * @param y
+     * @param type
+     * @return
+     */
     boolean checkUpRight(int x, int y, AnimalsEnum type) {
-        return checkIfNullOrHasNotSameAnimal(x - 1, y, type) || checkIfNullOrHasNotSameAnimal(x, y + 1, type) || checkIfNullOrHasNotSameAnimal(x + 1, y, type);
+        return checkIfNullOrHasNotSameAnimal(x , y-1, type) || checkIfNullOrHasNotSameAnimal(x-1, y - 1, type) || checkIfNullOrHasNotSameAnimal(x - 1, y, type);
 
     }
 
-    //TODO
+
     boolean checkUpLeft(int x, int y, AnimalsEnum type) {
-        return checkIfNullOrHasNotSameAnimal(x - 1, y, type) || checkIfNullOrHasNotSameAnimal(x, y + 1, type) || checkIfNullOrHasNotSameAnimal(x + 1, y, type);
+        return checkIfNullOrHasNotSameAnimal(x - 1, y-1, type) || checkIfNullOrHasNotSameAnimal(x-1, y , type) || checkIfNullOrHasNotSameAnimal(x , y+1, type);
 
     }
 
@@ -156,14 +221,14 @@ public class ModeEasy extends Mode {
         return checkIfNullOrHasNotSameAnimal(x - 1, y, type) || checkIfNullOrHasNotSameAnimal(x, y + 1, type) || checkIfNullOrHasNotSameAnimal(x + 1, y, type);
     }
 
-    //TODO
+
     boolean checkDownLeft(int x, int y, AnimalsEnum type) {
-        return checkIfNullOrHasNotSameAnimal(x - 1, y, type) || checkIfNullOrHasNotSameAnimal(x, y + 1, type) || checkIfNullOrHasNotSameAnimal(x + 1, y, type);
+        return checkIfNullOrHasNotSameAnimal(x , y+1, type) || checkIfNullOrHasNotSameAnimal(x+1, y , type) || checkIfNullOrHasNotSameAnimal(x + 1, y-1, type);
     }
 
-    //TODO
+
     boolean checkDownRight(int x, int y, AnimalsEnum type) {
-        return checkIfNullOrHasNotSameAnimal(x - 1, y, type) || checkIfNullOrHasNotSameAnimal(x, y + 1, type) || checkIfNullOrHasNotSameAnimal(x + 1, y, type);
+        return checkIfNullOrHasNotSameAnimal(x , y-1, type) || checkIfNullOrHasNotSameAnimal(x+1, y - 1, type) || checkIfNullOrHasNotSameAnimal(x + 1, y, type);
     }
 
     boolean checkRight(int x, int y, AnimalsEnum type) {
