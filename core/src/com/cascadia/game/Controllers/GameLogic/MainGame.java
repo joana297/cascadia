@@ -18,7 +18,7 @@ public class MainGame {
 
     //Other infos
     private ModeEnum mode;
-    private int rounds = 2;
+    private int rounds = 5;
     private int spikes = 25;
 
 

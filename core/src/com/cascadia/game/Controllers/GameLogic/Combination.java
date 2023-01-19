@@ -95,8 +95,10 @@ public class Combination {
      */
     public void removeAnimals() {
         for (int i = 0; i < indexSameAnimals.length; i++) {
-            bag.addAnimal(animals[indexSameAnimals[i]]);
-            animals[indexSameAnimals[i]] = bag.getRandomAnimal();
+            if (indexSameAnimals[i] != -1) {
+                bag.addAnimal(animals[indexSameAnimals[i]]);
+                animals[indexSameAnimals[i]] = bag.getRandomAnimal();
+            }
         }
         this.indexSameAnimals = new int[0];
         this.overPop = false;

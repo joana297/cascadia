@@ -49,7 +49,6 @@ public class GameplayButtonTable extends Table {
         this.add();
         this.add(addSpikeButtons()).colspan(3);
     }
-
     private void createUndoButton() {
         undoButton = new TextButton("Undo step", gameScreen.getSkin());
         undoButton.setDisabled(true);
@@ -69,9 +68,26 @@ public class GameplayButtonTable extends Table {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 if (!removeAnimalsButton.isDisabled()) {
-                    mainGame.getCombination().removeAnimals();
-                    gameScreen.combinationTable.getCombination();
-                    System.out.println("Remove Animals Button clicked");
+                    //spike is used
+                    if (gameScreen.combinationTable.spikeChangeAnimals) {
+                        //Game Logic
+                        mainGame.getCombination().setIndexSameAnimals(gameScreen.combinationTable.indexOfAnimalsToChange);
+                        mainGame.getCombination().removeAnimals();
+                        mainGame.addSpike();
+                        mainGame.getCurrentPlayer().subSpike();
+
+                        //Screen Functions
+                        gameScreen.combinationTable.getCombination();
+                        gameScreen.gameplayButtonTable.spikeGroup.setVisible(false);
+                        gameScreen.combinationTable.reset();
+                        gameScreen.gameplayButtonTable.useSpikeButton.setText(String.valueOf(mainGame.getCurrentPlayer().getSpikes()));
+
+                    }
+                    //spike is not used
+                    else {
+                        mainGame.getCombination().removeAnimals();
+                        gameScreen.combinationTable.getCombination();
+                    }
                 }
             }
         });
@@ -99,9 +115,13 @@ public class GameplayButtonTable extends Table {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!nextPlayerButton.isDisabled()) {
+                        //if no rounds left change button to "score" and go to ScoringScreen
                         if (mainGame.getRounds() == 1 && mainGame.getCurrentPlayer().getId() == mainGame.getPlayers().length-1) {
+                            //Game Logic
                             mainGame.getCurrentPlayer().subRoundsLeft();
                             mainGame.setNextPlayerId();
+
+                            //Screen Functions
                             createScoreButton();
                             Cell cell = gameScreen.gameplayButtonTable.getCell(nextPlayerButton);
                             nextPlayerButton.remove();
@@ -109,15 +129,21 @@ public class GameplayButtonTable extends Table {
                             mainGame.getCombination().refill();
                             gameScreen.update();
                             useSpikeButton.setText(String.valueOf(mainGame.getCurrentPlayer().getSpikes()));
-                            System.out.println("Keine Runden mehr. Spiel ist vorbei");
-                        } else {
+                        }
+                        //if still rounds left set next player to current
+                        else {
+                            //Game Logic
                             mainGame.getCurrentPlayer().subRoundsLeft();
                             mainGame.setNextPlayerId();
                             mainGame.getCombination().refill();
+
+                            //Screen Functions
                             gameScreen.update();
-                            gameScreen.combinationTable.setWildcardIsDisabled(false);
-                            gameScreen.gameplayButtonTable.useSpikeButton.setDisabled(false);
+                            gameScreen.combinationTable.wildcardIsDisabled = false;
+                            useSpikeButton.setDisabled(false);
                             useSpikeButton.setText(String.valueOf(mainGame.getCurrentPlayer().getSpikes()));
+                            gameScreen.combinationTable.spikeChangeAnimals = false;
+                            gameScreen.combinationTable.spikeNoCombi = false;
                             nextPlayerButton.setDisabled(true);
                         }
                     }
@@ -134,6 +160,10 @@ public class GameplayButtonTable extends Table {
         });
     }
 
+    /**
+     * creates the horizontal group with buttons to choose the special spike function, like a spike sub menue
+     * @return
+     */
     private HorizontalGroup addSpikeButtons() {
         spikeGroup = new HorizontalGroup();
 
@@ -149,6 +179,11 @@ public class GameplayButtonTable extends Table {
         spikeGroup.setVisible(false);
         return spikeGroup;
     }
+
+    /**
+     * button to close the spike sub menue
+     * @return
+     */
     private TextButton createCloseButton() {
         TextButton closeButton = new TextButton("X", gameScreen.getSkin(), "sub");
         closeButton.addListener(new ClickListener() {
@@ -159,21 +194,30 @@ public class GameplayButtonTable extends Table {
         });
         return closeButton;
     }
+
+    /**
+     * button to resolve the combination (pick any wildcard and any animal you want)
+     */
     private void createNoCombiButton() {
-        noCombiButton = new TextButton("Resolve combi", gameScreen.getSkin(), "sub");
+        noCombiButton = new TextButton("Resolve combination", gameScreen.getSkin(), "sub");
         noCombiButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                System.out.println("Resolve combi");
+                gameScreen.combinationTable.spikeNoCombi = true;
+                gameScreen.combinationTable.spikeChangeAnimals = false;
             }
         });
     }
+
+    /**
+     * button to select certain Animals and change them
+     */
     private void createChangeAnimalsButton() {
         changeAnimalsButton = new TextButton("Change Animals", gameScreen.getSkin(), "sub");
         changeAnimalsButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                System.out.println("Change Animals");
+                gameScreen.combinationTable.changeAnimals();
             }
         });
     }
