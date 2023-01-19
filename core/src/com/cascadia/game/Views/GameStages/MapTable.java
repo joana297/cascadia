@@ -77,8 +77,10 @@ public class MapTable extends Table {
                     setWildcard(currentWildcard, posX, posY);
                     gameScreen.gameplayButtonTable.removeAnimalsButton.setDisabled(true);
                     System.out.println("Wildcard placed");
+
                 } else if (currentWildcard != null && wildcardIndex >= 0 && !wildcardOn[posX][posY] && allowedTiles[posX][posY]) {
                     setWildcard(currentWildcard, posX, posY);
+
                 } else if (currentAnimal == null && wildcardIndex == -1 && animalIndex >= 0 && wildcardOn[posX][posY] && !animalOn[posX][posY]) {
                     AnimalsEnum[] animals = player.getBoard().getWildcard(posX, posY).getAnimals();
                     for (AnimalsEnum a : animals) {

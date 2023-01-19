@@ -15,6 +15,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Views.GameScreen;
 import com.cascadia.game.Views.MainMenuScreen;
+import com.cascadia.game.Views.ScoringScreen;
 import com.cascadia.game.test.Assests;
 
 public class CreditsScreen extends ScreenAdapter {
@@ -27,11 +28,20 @@ public class CreditsScreen extends ScreenAdapter {
     private Label headlineLabel;
     private Label textLabel;
      GameScreen gameScreen;
+     ScoringScreen scoringScreen;
 
     public CreditsScreen(Cascadia cascadia,GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.assetManager = cascadia.assests.getAssetManager();
         this.gameScreen=gameScreen;
+        skin = assetManager.get(Assests.SKIN);
+        createText();
+    }
+
+    public CreditsScreen(Cascadia cascadia, ScoringScreen scoringScreen) {
+        this.cascadia = cascadia;
+        this.assetManager = cascadia.assests.getAssetManager();
+        this.scoringScreen=scoringScreen;
         skin = assetManager.get(Assests.SKIN);
         createText();
     }
@@ -54,10 +64,14 @@ public class CreditsScreen extends ScreenAdapter {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 //TODO
-               if(gameScreen==null)
-                cascadia.setScreen(new MainMenuScreen(cascadia));
-                else
-                    cascadia.setScreen(gameScreen);
+               if (gameScreen==null && scoringScreen == null) {
+                   cascadia.setScreen(new MainMenuScreen(cascadia));
+               } else if (gameScreen != null && scoringScreen == null) {
+                   cascadia.setScreen(gameScreen);
+               } else if (scoringScreen != null) {
+                   cascadia.setScreen(scoringScreen);
+               }
+
 
 
             }

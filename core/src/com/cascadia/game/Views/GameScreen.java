@@ -71,7 +71,7 @@ public class GameScreen extends ScreenAdapter {
         mainTable = new Table();
         mainTable.setFillParent(true);
         mainTable.center();
-        mainTable.pad(20);
+        mainTable.pad(50);
         stage.addActor(mainTable);
 
 

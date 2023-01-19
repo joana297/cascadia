@@ -10,13 +10,13 @@ import com.cascadia.game.Controllers.GameLogic.WildcardList;
 import com.cascadia.game.Controllers.GameLogic.Bag;
 import com.cascadia.game.Enum.AnimalsEnum;
 
-class CombinationTest {
+public class CombinationTest {
     WildcardList wildcardList = new WildcardList();
     Bag bag = new Bag(20);
     Combination combination = new Combination(wildcardList, bag);
 
     @Test
-    void testSum() {
+    public void testSum() {
         int result = combination.sum(2, 3);
         assertEquals(5, result);
     }

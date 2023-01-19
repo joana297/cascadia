@@ -5,8 +5,10 @@ import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.cascadia.game.Cascadia;
@@ -14,11 +16,13 @@ import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Controllers.GameLogic.Player;
 import com.cascadia.game.Controllers.Scoring.modeLogic.Scoring;
 import com.cascadia.game.Views.GameStages.*;
+import com.cascadia.game.Views.MainMenuScreens.CreditsScreen;
+import com.cascadia.game.Views.ScoringStages.ScoringTable;
 import com.cascadia.game.test.Assests;
 
 public class ScoringScreen extends ScreenAdapter {
     final Cascadia cascadia;
-
+    private GameScreen gameScreen;
     private MainGame mainGame;
 
     public Stage stage;
@@ -46,23 +50,24 @@ public class ScoringScreen extends ScreenAdapter {
     //total scoring
     int totalScoring;
 
-    //Tables
-
     public GameplayButtonTable gameplayButtonTable;
-    public CombinationTable combinationTable;
-    public GameplayButtonTable playMenuStage;
+    public BoardTable boardTable;
+    public RuleCardTable ruleCardTable;
+    private ScoringTable scoringTable;
 
-    private Table scoringTable;
-
-    public ScoringScreen(Cascadia cascadia) {
+    public ScoringScreen(Cascadia cascadia, GameScreen gameScreen) {
         this.cascadia = cascadia;
         this.mainGame = cascadia.getMainGame();
+        this.gameScreen = gameScreen;
         this.assetManager = cascadia.assests.getAssetManager();
         skin = assetManager.get(Assests.SKIN);
 
 
         players = mainGame.getPlayers();
         scorings = mainGame.getScoring();
+
+        boardTable = gameScreen.boardTable;
+        ruleCardTable = gameScreen.ruleCardTable;
 
         //Tables
         //gameplayButtonTable = new GameplayButtonTable(cascadia, this);
@@ -77,26 +82,13 @@ public class ScoringScreen extends ScreenAdapter {
 
     }
 
+
+
     private void PlayerScoring() {
         for (int i = 0; i < players.length; i++) {
             String playerName = players[i].getName();
             int spikes = players[i].getSpikes();
             setPlayerScoring(i);
-            scoringTable.add(new Label(playerName, skin, "title"));
-        }
-        scoringTable.row();
-        for (int i = 0; i < players.length; i++) {
-            scoringTable.add(new Label(new String(String.valueOf(dessertScoring)), skin, "default"));
-            scoringTable.row();
-            scoringTable.add(new Label(new String(String.valueOf(forestScroing)), skin, "default"));
-            scoringTable.row();
-            scoringTable.add(new Label(new String(String.valueOf(mountainScoring)), skin, "default"));
-            scoringTable.row();
-            scoringTable.add(new Label(new String(String.valueOf(dessertScoring)), skin, "default"));
-            scoringTable.row();
-            scoringTable.add(new Label(new String(String.valueOf(riverScoring)), skin, "default"));
-            scoringTable.row();
-            scoringTable.add(new Label(new String(String.valueOf(wetLandScoring)), skin, "default"));
         }
     }
 
@@ -125,44 +117,33 @@ public class ScoringScreen extends ScreenAdapter {
         stage = new Stage(viewport);
         Gdx.input.setInputProcessor(stage);
 
-        stage.setDebugAll(true);
+        //stage.setDebugAll(true);
+
+        scoringTable = new ScoringTable(cascadia, this);
 
         //put the two methods from the constructor to show function
-        scoringTable = new Table();
         PlayerScoring();
 
         mainTable = new Table();
         mainTable.setFillParent(true);
-
         stage.addActor(mainTable);
 
         // Table First Row
-        mainTable.add();
-        mainTable.add(addLogo()).width(250).height(81);
-        mainTable.add();
-        mainTable.add();
+        mainTable.add(addMenueButtonsLeft());
+        mainTable.add(addLogo()).width(250).height(81).padBottom(20);
+        mainTable.add(addMenueButtonsRight());
         mainTable.row();
 
         //Table Second Row
         mainTable.add();
-        mainTable.add();
-        mainTable.add();
+        mainTable.add(gameplayButtonTable);
         mainTable.add();
         mainTable.row();
 
         //Table Third Row
-        mainTable.add();
-        mainTable.add();
-        mainTable.add();
-        mainTable.add();
-        mainTable.row();
-
-        //Table Fourth Row
         mainTable.add(scoringTable);
-        mainTable.add();
-        mainTable.add();
-        mainTable.add();
-        mainTable.row();
+        mainTable.add(boardTable);
+        mainTable.add(ruleCardTable);
 
     }
 
@@ -181,20 +162,56 @@ public class ScoringScreen extends ScreenAdapter {
         viewport.update(width, height);
     }
 
-
-    private TextButton addButton(String name) {
-        TextButton button = new TextButton(name, skin);
-        mainTable.add(button).padBottom(10).padLeft(5).padRight(5);
-        return button;
+    public Skin getSkin() {
+        return skin;
     }
-
     private Image addLogo() {
         Image logo = new Image(new Texture("Logo.jpg"));
         return logo;
     }
-
-
-    public Skin getSkin() {
-        return skin;
+    private Table addMenueButtonsLeft() {
+        Table buttonTable = new Table();
+        TextButton menueButton = new TextButton("Menue", skin);
+        menueButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                cascadia.setScreen(new MainMenuScreen(cascadia));
+            }
+        });
+        buttonTable.add(menueButton).left().padBottom(20);
+        buttonTable.row();
+        TextButton creditsButton = new TextButton("Credits", skin);
+        ScoringScreen scoringScreen = this;
+        creditsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Credits clicked");
+                //TODO
+                cascadia.setScreen(new CreditsScreen(cascadia,scoringScreen));
+            }
+        });
+        buttonTable.add(creditsButton).left();
+        return buttonTable;
+    }
+    private Table addMenueButtonsRight() {
+        Table buttonTable = new Table();
+        TextButton saveButton = new TextButton("Save", skin);
+        saveButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                System.out.println("Saved Game");
+            }
+        });
+        buttonTable.add(saveButton).right().padBottom(20);
+        buttonTable.row();
+        TextButton quitButton = new TextButton("Quit", skin);
+        quitButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                Gdx.app.exit();
+            }
+        });
+        buttonTable.add(quitButton).right();
+        return buttonTable;
     }
 }

@@ -102,7 +102,7 @@ public class BoardTable extends Table {
     //creates the main Overlay with all the Buttons to adjust the Map
     private Table createMainOverlayTable() {
         currentPlayerName = new Label(mainGame.getCurrentPlayer().getName(), gameScreen.getSkin(), "title", Color.WHITE);
-        roundsLeft = new Label("Rounds left: " + mainGame.getCurrentPlayer().getRoundsLeft(), gameScreen.getSkin(), "font", Color.WHITE);
+        roundsLeft = new Label("Rounds left: " + mainGame.getCurrentPlayer().getRoundsLeft(), gameScreen.getSkin(), "button", Color.WHITE);
 
         rotateButton = new TextButton("rotate", gameScreen.getSkin());
         rotateButton.setDisabled(true);
@@ -181,7 +181,7 @@ public class BoardTable extends Table {
     //creates an Overlay just with the Playername
     private Table createNameOverlay(String name) {
         Table nameOverlayTable = new Table().align(Align.topLeft);
-        nameOverlayTable.add(new Label(name, gameScreen.getSkin(), "font", Color.WHITE));
+        nameOverlayTable.add(new Label(name, gameScreen.getSkin(), "button", Color.WHITE)).pad(10);
         return nameOverlayTable;
     }
 

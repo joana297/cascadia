@@ -71,7 +71,7 @@ public class MainMenuScreen extends ScreenAdapter {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 System.out.println("Credits clicked");
-                cascadia.setScreen(new CreditsScreen(cascadia,null));
+                cascadia.setScreen(new CreditsScreen(cascadia, (GameScreen) null));
             }
         });
         addButton("Quit").addListener(new ClickListener() {

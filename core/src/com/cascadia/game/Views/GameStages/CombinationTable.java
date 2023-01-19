@@ -6,7 +6,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.*;
-import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Views.GameScreen;
 
 
@@ -53,6 +52,8 @@ public class CombinationTable extends Table {
                         gameScreen.boardTable.getMainMapTable().animalIndex = wildcardIndex;
                         combination.setAnimalsIndex(wildcardIndex);
                         System.out.println("WildcardIndex: " + wildcardIndex);
+                        gameScreen.gameplayButtonTable.useSpikeButton.setDisabled(true);
+                        gameScreen.gameplayButtonTable.spikeGroup.setVisible(false);
                         gameScreen.boardTable.getMainMapTable().allowedTilesVisible(true);
                     }
                 }

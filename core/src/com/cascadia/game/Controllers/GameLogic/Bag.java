@@ -28,7 +28,7 @@ public class Bag {
      * @return
      */
     public Animal getRandomAnimal() {
-        int random = (int) ((animalHashMap.size()-1)*Math.random());
+        int random = (int) ((animalHashMap.size())*Math.random());
         AnimalsEnum animalType = AnimalsEnum.values()[random];
         Animal animal = null;
 

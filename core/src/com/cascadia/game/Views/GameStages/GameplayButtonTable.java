@@ -84,7 +84,7 @@ public class GameplayButtonTable extends Table {
         useSpikeButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                if (mainGame.getCurrentPlayer().getSpikes() > 0) {
+                if (mainGame.getCurrentPlayer().getSpikes() > 0 && !useSpikeButton.isDisabled()) {
                     spikeGroup.setVisible(true);
                     //To Do: function that displays a stage where the player can choose its spike options
                     System.out.println("Spike is used");
@@ -115,6 +115,7 @@ public class GameplayButtonTable extends Table {
                             mainGame.getCombination().refill();
                             gameScreen.update();
                             gameScreen.combinationTable.setWildcardIsDisabled(false);
+                            gameScreen.gameplayButtonTable.useSpikeButton.setDisabled(false);
                             useSpikeButton.setText("Use spike: " + mainGame.getCurrentPlayer().getSpikes());
                             nextPlayerButton.setDisabled(true);
                         }
@@ -127,7 +128,7 @@ public class GameplayButtonTable extends Table {
         scoreButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                cascadia.setScreen(new ScoringScreen(cascadia));
+                cascadia.setScreen(new ScoringScreen(cascadia, gameScreen));
             }
         });
     }
@@ -148,7 +149,7 @@ public class GameplayButtonTable extends Table {
         return spikeGroup;
     }
     private TextButton createCloseButton() {
-        TextButton closeButton = new TextButton("x", gameScreen.getSkin(), "sub");
+        TextButton closeButton = new TextButton("X", gameScreen.getSkin(), "sub");
         closeButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
