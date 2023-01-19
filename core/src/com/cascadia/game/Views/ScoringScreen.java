@@ -23,6 +23,7 @@ import com.cascadia.game.test.Assests;
 public class ScoringScreen extends ScreenAdapter {
     final Cascadia cascadia;
     private GameScreen gameScreen;
+    private ScoringScreen scoringScreen;
     private MainGame mainGame;
 
     public Stage stage;
@@ -50,7 +51,7 @@ public class ScoringScreen extends ScreenAdapter {
     //total scoring
     int totalScoring;
 
-    public GameplayButtonTable gameplayButtonTable;
+    public TextButton nextPlayerButton;
     public BoardTable boardTable;
     public RuleCardTable ruleCardTable;
     private ScoringTable scoringTable;
@@ -59,6 +60,7 @@ public class ScoringScreen extends ScreenAdapter {
         this.cascadia = cascadia;
         this.mainGame = cascadia.getMainGame();
         this.gameScreen = gameScreen;
+        this.scoringScreen = this;
         this.assetManager = cascadia.assests.getAssetManager();
         skin = assetManager.get(Assests.SKIN);
 
@@ -68,20 +70,12 @@ public class ScoringScreen extends ScreenAdapter {
 
         boardTable = gameScreen.boardTable;
         ruleCardTable = gameScreen.ruleCardTable;
-
-        //Tables
-        //gameplayButtonTable = new GameplayButtonTable(cascadia, this);
-        //combinationTable = new CombinationTable(cascadia);
-        // mainBoardTable = new MainBoardTable(cascadia, this);
-
-        //menuStage = new MenuStage(cascadia, this);
-        // ruleCardsStage = new RuleCardsStage(cascadia, this);
-        // playMenuStage = new PlayMenuStage(cascadia, this);
-        // playersBoardsStage = new PlayersBoardsStage(cascadia, this);
-
-
     }
 
+    public void update() {
+        boardTable.update();
+        show();
+    }
 
 
     private void PlayerScoring() {
@@ -136,7 +130,8 @@ public class ScoringScreen extends ScreenAdapter {
 
         //Table Second Row
         mainTable.add();
-        mainTable.add(gameplayButtonTable);
+        createNextPlayerButton();
+        mainTable.add(nextPlayerButton).right();
         mainTable.add();
         mainTable.row();
 
@@ -213,5 +208,16 @@ public class ScoringScreen extends ScreenAdapter {
         });
         buttonTable.add(quitButton).right();
         return buttonTable;
+    }
+
+    private void createNextPlayerButton() {
+        nextPlayerButton = new TextButton("Next Player", scoringScreen.getSkin());
+        nextPlayerButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                mainGame.setNextPlayerId();
+                scoringScreen.update();
+            }
+        });
     }
 }

@@ -58,7 +58,7 @@ public class MainGame {
      * @return
      */
     public Player createNewPlayer(int id, String name, Startcard startcard) {
-        players[id] = new Player(id, name, startcard);
+        players[id] = new Player(id, name, startcard, rounds);
         return players[id];
     }
 

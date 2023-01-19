@@ -7,7 +7,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
 import com.cascadia.game.Controllers.Scoring.modeLogic.Scoring;
-import com.cascadia.game.Enum.AnimalsEnum;
 import com.cascadia.game.Views.ScoringScreen;
 
 public class ScoringTable extends Table {

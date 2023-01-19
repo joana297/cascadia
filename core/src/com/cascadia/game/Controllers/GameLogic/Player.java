@@ -5,11 +5,12 @@ public class Player {
     private String name;
     private int spikes = 0;
     private Board board;
-    private int roundsLeft = 20;
+    private int roundsLeft;
 
-    public Player(int id, String name, Startcard startcard){
+    public Player(int id, String name, Startcard startcard, int rounds){
         this.id = id;
         this.name = name;
+        this.roundsLeft = rounds;
         this.board = new Board(startcard);
     }
 

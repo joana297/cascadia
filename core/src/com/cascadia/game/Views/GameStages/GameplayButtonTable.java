@@ -100,6 +100,7 @@ public class GameplayButtonTable extends Table {
                 public void clicked(InputEvent event, float x, float y) {
                     if (!nextPlayerButton.isDisabled()) {
                         if (mainGame.getRounds() == 1 && mainGame.getCurrentPlayer().getId() == mainGame.getPlayers().length-1) {
+                            mainGame.getCurrentPlayer().subRoundsLeft();
                             mainGame.setNextPlayerId();
                             createScoreButton();
                             Cell cell = gameScreen.gameplayButtonTable.getCell(nextPlayerButton);
