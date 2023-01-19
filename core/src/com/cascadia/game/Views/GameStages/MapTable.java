@@ -213,7 +213,7 @@ public class MapTable extends Table {
             mainGame.subSpike();
             player.addSpike();
         }
-        gameScreen.gameplayButtonTable.useSpikeButton.setText("Use spike: " + mainGame.getCurrentPlayer().getSpikes());
+        gameScreen.gameplayButtonTable.useSpikeButton.setText(String.valueOf(mainGame.getCurrentPlayer().getSpikes()));
     }
 
 

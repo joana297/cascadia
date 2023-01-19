@@ -1,10 +1,8 @@
 package com.cascadia.game.Views.GameStages;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
-import com.badlogic.gdx.scenes.scene2d.ui.Cell;
-import com.badlogic.gdx.scenes.scene2d.ui.HorizontalGroup;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.cascadia.game.Cascadia;
 import com.cascadia.game.Controllers.GameLogic.MainGame;
@@ -18,7 +16,7 @@ public class GameplayButtonTable extends Table {
     MainGame mainGame;
     public TextButton undoButton;
     public TextButton removeAnimalsButton;
-    public TextButton useSpikeButton;
+    public ImageTextButton useSpikeButton;
     public TextButton nextPlayerButton;
     public TextButton scoreButton;
 
@@ -79,7 +77,9 @@ public class GameplayButtonTable extends Table {
         });
     }
     private void createUseSpikeButton() {
-        useSpikeButton = new TextButton("Use spike: " + mainGame.getCurrentPlayer().getSpikes(), gameScreen.getSkin());
+        useSpikeButton = new ImageTextButton(String.valueOf(mainGame.getCurrentPlayer().getSpikes()), gameScreen.getSkin());
+        useSpikeButton.add(new Image(new Texture("Scoring/spike.png"))).padLeft(10);
+
         useSpikeButton.setDisabled(true);
         useSpikeButton.addListener(new ClickListener() {
             @Override
@@ -108,7 +108,7 @@ public class GameplayButtonTable extends Table {
                             cell.setActor(scoreButton);
                             mainGame.getCombination().refill();
                             gameScreen.update();
-                            useSpikeButton.setText("Use spike: " + mainGame.getCurrentPlayer().getSpikes());
+                            useSpikeButton.setText(String.valueOf(mainGame.getCurrentPlayer().getSpikes()));
                             System.out.println("Keine Runden mehr. Spiel ist vorbei");
                         } else {
                             mainGame.getCurrentPlayer().subRoundsLeft();
@@ -117,7 +117,7 @@ public class GameplayButtonTable extends Table {
                             gameScreen.update();
                             gameScreen.combinationTable.setWildcardIsDisabled(false);
                             gameScreen.gameplayButtonTable.useSpikeButton.setDisabled(false);
-                            useSpikeButton.setText("Use spike: " + mainGame.getCurrentPlayer().getSpikes());
+                            useSpikeButton.setText(String.valueOf(mainGame.getCurrentPlayer().getSpikes()));
                             nextPlayerButton.setDisabled(true);
                         }
                     }
